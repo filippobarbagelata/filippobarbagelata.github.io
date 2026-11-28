@@ -89,9 +89,9 @@ window.PORTFOLIO_DATA = {
         timelineTitle: "Formazione & Tappe principali",
         skillsTitle: "Software & Competenze tecniche",
         softTitle: "Competenze trasversali & Lingue",
-        contactTitle: "Parliamone",
-        contactLead: "Interessato a ruoli R&D / simulazione meccanica, progetti di ottimizzazione o opportunità di dottorato in Italia e all'estero.",
-        contactAvailability: "Disponibile per opportunità in Italia e all'estero · Appartenente alle Categorie Protette (ex L. 68/99)",
+        contactTitle: "Contatti",
+        contactLead: "Per informazioni sui progetti presentati, scambi tecnici o contatti professionali.",
+        contactAvailability: "Appartenente alle Categorie Protette (ex L. 68/99)",
         contactPrivacyNote: "Roma, Italia · Contatti diretti via email e LinkedIn."
       },
       filters: {
@@ -181,9 +181,9 @@ window.PORTFOLIO_DATA = {
         timelineTitle: "Education & Milestones",
         skillsTitle: "Software & Technical Skills",
         softTitle: "Soft Skills & Languages",
-        contactTitle: "Let's talk",
-        contactLead: "Open to mechanical R&D, structural/thermal simulation roles, and PhD research opportunities in Italy and abroad.",
-        contactAvailability: "Open to engineering R&D roles and PhD positions in Italy and abroad",
+        contactTitle: "Contact",
+        contactLead: "For inquiries regarding the projects presented, technical discussions, or professional networking.",
+        contactAvailability: "",
         contactPrivacyNote: "Rome, Italy · Direct professional contact details."
       },
       filters: {

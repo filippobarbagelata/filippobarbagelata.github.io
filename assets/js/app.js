@@ -368,6 +368,10 @@
     setTxt("contact-title", ui.sections.contactTitle);
     setTxt("contact-lead", ui.sections.contactLead);
     setTxt("contact-avail-text", ui.sections.contactAvailability);
+    const availBox = document.querySelector(".contact-availability");
+    if (availBox) {
+      availBox.style.display = ui.sections.contactAvailability ? "" : "none";
+    }
     setTxt("contact-privacy", ui.sections.contactPrivacyNote);
     setTxt("contact-email-btn", ui.cta.emailMe);
     setTxt("contact-li-btn", ui.cta.linkedin);
