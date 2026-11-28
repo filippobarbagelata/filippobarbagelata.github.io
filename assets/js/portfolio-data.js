@@ -254,6 +254,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       icon: "R&D",
+      logoImg: "assets/img/logos/torvergata.png",
       period: { it: "2024 – 2026", en: "2024 – 2026" },
       role: { it: "Progetti di ricerca applicata e collaborazioni industriali", en: "Applied Research & Industry Collaborations" },
       org: { it: "Università di Roma Tor Vergata · Piaggio · OMIQ srl", en: "Tor Vergata University of Rome · Piaggio · OMIQ srl" },
@@ -265,6 +266,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       icon: "FSAE",
+      logoImg: "assets/img/logos/stv.png",
       period: { it: "2022 – 2023", en: "2022 – 2023" },
       role: { it: "Reparto Telaio — Membro del team tecnico", en: "Chassis Department — Technical Team Member" },
       org: { it: "Scuderia Tor Vergata · Formula SAE", en: "Scuderia Tor Vergata · Formula SAE" },
@@ -340,14 +342,19 @@ window.PORTFOLIO_DATA = {
      Technical & Soft Skills
      ======================================================================== */
   skills: [
-    { name: "SolidWorks (CAD · Simulation · AM)", pct: 95, label: { it: "Avanzato · 3× Certificato", en: "Advanced · 3× Certified" } },
-    { name: "Fusion 360", pct: 86, label: { it: "Avanzato", en: "Advanced" } },
-    { name: "ANSYS Workbench (Mechanical · APDL · CFX)", pct: 84, label: { it: "Avanzato", en: "Advanced" } },
-    { name: "nTopology (Implicit Modeling · Homogenization)", pct: 80, label: { it: "Avanzato", en: "Advanced" } },
-    { name: "MATLAB & Simulink", pct: 78, label: { it: "Intermedio-Avanzato · Certificato", en: "Upper-Intermediate · Certified" } },
-    { name: "Python (NumPy · Trimesh · Automation)", pct: 70, label: { it: "Intermedio-Avanzato", en: "Upper-Intermediate" } },
-    { name: "CFturbo · Simerics MP+ · modeFRONTIER", pct: 66, label: { it: "Intermedio", en: "Intermediate" } },
-    { name: "RecurDyn · COMSOL · Arduino / Embedded", pct: 60, label: { it: "Intermedio", en: "Intermediate" } }
+    { name: "SolidWorks (CAD · Simulation · AM)", logo: "assets/img/logos/solidworks.png", pct: 95, label: { it: "Avanzato · 3× Certificato", en: "Advanced · 3× Certified" } },
+    { name: "Fusion 360", logo: "assets/img/logos/fusion360.png", pct: 86, label: { it: "Avanzato", en: "Advanced" } },
+    { name: "ANSYS Workbench (Mechanical · APDL · CFX)", logo: "assets/img/logos/ansys.png", pct: 84, label: { it: "Avanzato", en: "Advanced" } },
+    { name: "PrusaSlicer & Slicing FDM / SLA", logo: "assets/img/logos/prusaslicer.png", pct: 84, label: { it: "Avanzato", en: "Advanced" } },
+    { name: "nTopology (Implicit · Homogenization)", logo: "assets/img/logos/ntopology.png", pct: 80, label: { it: "Avanzato", en: "Advanced" } },
+    { name: "MATLAB & Simulink", logo: "assets/img/logos/matlab.png", pct: 78, label: { it: "Intermedio-Avanzato · Certificato", en: "Upper-Intermediate · Certified" } },
+    { name: "Python (NumPy · Trimesh · Automation)", logo: "assets/img/logos/python.png", pct: 72, label: { it: "Intermedio-Avanzato", en: "Upper-Intermediate" } },
+    { name: "modeFRONTIER", logo: "assets/img/logos/modefrontier.png", pct: 68, label: { it: "Intermedio", en: "Intermediate" } },
+    { name: "CFturbo", logo: "assets/img/logos/cfturbo.png", pct: 66, label: { it: "Intermedio", en: "Intermediate" } },
+    { name: "Simerics MP+", logo: "assets/img/logos/simerics.png", pct: 64, label: { it: "Intermedio", en: "Intermediate" } },
+    { name: "COMSOL Multiphysics", logo: "assets/img/logos/comsol.png", pct: 60, label: { it: "Intermedio", en: "Intermediate" } },
+    { name: "RecurDyn (Flex-Multibody)", logo: "assets/img/logos/recurdyn.png", pct: 60, label: { it: "Intermedio", en: "Intermediate" } },
+    { name: "Arduino & Embedded Systems", logo: "assets/img/logos/arduino.png", pct: 60, label: { it: "Intermedio", en: "Intermediate" } }
   ],
 
   softSkills: {
@@ -398,6 +405,7 @@ window.PORTFOLIO_DATA = {
       category: "cad",
       logoClass: "solidworks",
       logoText: "SW",
+      logoImg: "assets/img/logos/solidworks.png",
       issuer: "Dassault Systèmes",
       date: { it: "25 Luglio 2024 · ID C-7W5JTLHM4P", en: "July 25, 2024 · ID C-7W5JTLHM4P" },
       title: {
@@ -416,6 +424,7 @@ window.PORTFOLIO_DATA = {
       category: "sim",
       logoClass: "solidworks",
       logoText: "SW",
+      logoImg: "assets/img/logos/solidworks.png",
       issuer: "Dassault Systèmes",
       date: { it: "27 Luglio 2024 · ID C-2M45FQWGE8", en: "July 27, 2024 · ID C-2M45FQWGE8" },
       title: {
@@ -434,6 +443,7 @@ window.PORTFOLIO_DATA = {
       category: "cad",
       logoClass: "solidworks",
       logoText: "SW",
+      logoImg: "assets/img/logos/solidworks.png",
       issuer: "Dassault Systèmes",
       date: { it: "27 Luglio 2024 · ID C-3ZJSXEY9P5", en: "July 27, 2024 · ID C-3ZJSXEY9P5" },
       title: {
@@ -452,6 +462,7 @@ window.PORTFOLIO_DATA = {
       category: "sim",
       logoClass: "technopole",
       logoText: "UTV",
+      logoImg: "assets/img/logos/torvergata.png",
       issuer: "Rome Technopole · Univ. Tor Vergata",
       date: { it: "Micro-Credenziale · 14 ore", en: "Micro-Credential · 14 hours" },
       title: {
@@ -470,6 +481,7 @@ window.PORTFOLIO_DATA = {
       category: "sim",
       logoClass: "mathworks",
       logoText: "ML",
+      logoImg: "assets/img/logos/matlab.png",
       issuer: "MathWorks Training Services",
       date: { it: "Marzo 2023", en: "March 2023" },
       title: {
@@ -488,6 +500,7 @@ window.PORTFOLIO_DATA = {
       category: "sim",
       logoClass: "mathworks",
       logoText: "SL",
+      logoImg: "assets/img/logos/matlab.png",
       issuer: "MathWorks Training Services",
       date: { it: "Marzo 2023", en: "March 2023" },
       title: {

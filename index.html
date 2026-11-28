@@ -6,9 +6,9 @@
   <meta name="description" content="Portfolio di Ingegneria Meccanica di Filippo Barbagelata — Simulazione FEM/CFD, ottimizzazione termo-strutturale, metamateriali, manifattura additiva e progetti 3D." />
   <title>Filippo Barbagelata — Ingegnere Meccanico · Portfolio</title>
   <script>
-    (function(){try{var t=localStorage.getItem("fb_portfolio_theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}}catch(e){}})();
+    (function(){try{var t=localStorage.getItem("fb_portfolio_theme_v2");document.documentElement.dataset.theme=(t==="dark")?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}})();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=5" />
+  <link rel="stylesheet" href="assets/css/style.css?v=7" />
 </head>
 <body data-page="home">
 
@@ -57,112 +57,6 @@
 
   <!-- Hero Section -->
   <header class="hero">
-    <!-- CAD Technical Blueprint Motif (Millimeter Grid, ISO Centerlines, Pitch Circles & Fiducials) -->
-    <svg class="hero-bg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <pattern id="bp-minor" width="24" height="24" patternUnits="userSpaceOnUse">
-          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#dbeafe" stroke-width="0.6" stroke-opacity="0.09" />
-        </pattern>
-        <pattern id="bp-major" width="120" height="120" patternUnits="userSpaceOnUse">
-          <rect width="120" height="120" fill="url(#bp-minor)" />
-          <path d="M 120 0 L 0 0 0 120" fill="none" stroke="#dbeafe" stroke-width="0.95" stroke-opacity="0.16" />
-        </pattern>
-        <linearGradient id="bp-grid-fade" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48" />
-          <stop offset="42%" stop-color="#ffffff" stop-opacity="0.28" />
-          <stop offset="76%" stop-color="#ffffff" stop-opacity="0.82" />
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="1" />
-        </linearGradient>
-        <mask id="bp-grid-mask">
-          <rect width="1440" height="520" fill="url(#bp-grid-fade)" />
-        </mask>
-      </defs>
-
-      <!-- Millimeter Engineering Grid -->
-      <rect width="1440" height="520" fill="url(#bp-major)" mask="url(#bp-grid-mask)" />
-
-      <!-- Subtle Technical Sheet Border Framing & Scale Ticks -->
-      <g stroke="#dbeafe" fill="none" stroke-linecap="square">
-        <!-- Corner registration brackets -->
-        <path d="M 24 46 L 24 24 L 46 24 M 1394 24 L 1416 24 L 1416 46 M 24 474 L 24 496 L 46 496 M 1394 496 L 1416 496 L 1416 474" stroke-width="1.2" stroke-opacity="0.24" />
-        <!-- Bottom scale ruler ticks -->
-        <line x1="120" y1="504" x2="1320" y2="504" stroke-width="0.7" stroke-opacity="0.14" />
-        <path d="M 120 498 V 504 M 240 499 V 504 M 360 498 V 504 M 480 499 V 504 M 600 496 V 504 M 720 499 V 504 M 840 498 V 504 M 960 499 V 504 M 1080 498 V 504 M 1200 496 V 504 M 1320 498 V 504" stroke-width="0.9" stroke-opacity="0.22" />
-      </g>
-
-      <!-- Fiducial Crosshairs at Major Grid Intersections -->
-      <g stroke="#ffffff" stroke-width="0.9" stroke-opacity="0.24" fill="none">
-        <path d="M 114 120 H 126 M 120 114 V 126" />
-        <path d="M 114 360 H 126 M 120 354 V 366" />
-        <path d="M 474 120 H 486 M 480 114 V 126" />
-        <path d="M 834 120 H 846 M 840 114 V 126" />
-        <path d="M 834 360 H 846 M 840 354 V 366" />
-        <circle cx="840" cy="120" r="4.5" stroke-opacity="0.2" />
-        <circle cx="120" cy="360" r="4.5" stroke-opacity="0.18" />
-      </g>
-
-      <!-- Right-Side Mechanical CAD Blueprint Assembly (Concentric Pitch Circles, ISO Axes & Dimension Lines) -->
-      <g stroke="#ffffff" fill="none">
-        <!-- ISO Symmetry Axes (long-dash dot) -->
-        <line x1="870" y1="260" x2="1436" y2="260" stroke-width="1" stroke-dasharray="22 6 3 6" stroke-opacity="0.26" />
-        <line x1="1190" y1="24" x2="1190" y2="496" stroke-width="1" stroke-dasharray="22 6 3 6" stroke-opacity="0.26" />
-        <line x1="1006" y1="366" x2="1374" y2="154" stroke-width="0.85" stroke-dasharray="16 6 2 6" stroke-opacity="0.15" />
-
-        <!-- Concentric Engineering Rings -->
-        <circle cx="1190" cy="260" r="212" stroke-width="0.8" stroke-dasharray="4 6" stroke-opacity="0.14" />
-        <circle cx="1190" cy="260" r="184" stroke-width="1.25" stroke-opacity="0.24" />
-        <circle cx="1190" cy="260" r="136" stroke-width="1" stroke-dasharray="14 5 2 5" stroke-opacity="0.28" />
-        <circle cx="1190" cy="260" r="76" stroke-width="1.15" stroke-opacity="0.24" />
-        <circle cx="1190" cy="260" r="34" stroke-width="0.95" stroke-dasharray="5 4" stroke-opacity="0.2" />
-        <circle cx="1190" cy="260" r="5" fill="#ffffff" fill-opacity="0.25" stroke="none" />
-
-        <!-- 6 Pitch-Circle Datum Holes (60 deg spacing on r=136) -->
-        <g stroke-width="0.95" stroke-opacity="0.25">
-          <circle cx="1326" cy="260" r="11" />
-          <path d="M 1319 260 H 1333 M 1326 253 V 267" stroke-opacity="0.2" />
-
-          <circle cx="1258" cy="378" r="11" />
-          <path d="M 1251 378 H 1265 M 1258 371 V 385" stroke-opacity="0.2" />
-
-          <circle cx="1122" cy="378" r="11" />
-          <path d="M 1115 378 H 1129 M 1122 371 V 385" stroke-opacity="0.2" />
-
-          <circle cx="1054" cy="260" r="11" />
-          <path d="M 1047 260 H 1061 M 1054 253 V 267" stroke-opacity="0.2" />
-
-          <circle cx="1122" cy="142" r="11" />
-          <path d="M 1115 142 H 1129 M 1122 135 V 149" stroke-opacity="0.2" />
-
-          <circle cx="1258" cy="142" r="11" />
-          <path d="M 1251 142 H 1265 M 1258 135 V 149" stroke-opacity="0.2" />
-        </g>
-
-        <!-- Clean Technical Dimension Lines (Witness lines + Arrows) -->
-        <g stroke-width="0.9" stroke-opacity="0.24">
-          <!-- Top Outer-Diameter Dimension -->
-          <line x1="1006" y1="40" x2="1006" y2="96" stroke-opacity="0.16" />
-          <line x1="1374" y1="40" x2="1374" y2="96" stroke-opacity="0.16" />
-          <line x1="1006" y1="52" x2="1374" y2="52" />
-          <path d="M 1015 48 L 1006 52 L 1015 56 M 1365 48 L 1374 52 L 1365 56" />
-
-          <!-- Left Pitch-Diameter Dimension -->
-          <line x1="956" y1="124" x2="1096" y2="124" stroke-opacity="0.14" />
-          <line x1="956" y1="396" x2="1096" y2="396" stroke-opacity="0.14" />
-          <line x1="968" y1="124" x2="968" y2="396" />
-          <path d="M 964 133 L 968 124 L 972 133 M 964 387 L 968 396 L 972 387" />
-        </g>
-
-        <!-- Discreet ISO First-Angle Projection Symbol (Bottom Right) -->
-        <g transform="translate(1338 468)" stroke-width="0.95" stroke-opacity="0.24">
-          <polygon points="0,-6 22,-11 22,11 0,6" />
-          <line x1="-5" y1="0" x2="54" y2="0" stroke-dasharray="6 3 1.5 3" stroke-opacity="0.2" />
-          <circle cx="40" cy="0" r="11" />
-          <circle cx="40" cy="0" r="5.5" />
-          <line x1="40" y1="-15" x2="40" y2="15" stroke-dasharray="5 2.5 1.5 2.5" stroke-opacity="0.2" />
-        </g>
-      </g>
-    </svg>
-
     <div class="wrap hero-grid">
       <div class="avatar-wrap">
         <img class="avatar" src="assets/img/profile.jpg" alt="Filippo Barbagelata" />
@@ -275,7 +169,6 @@
         <h2 id="contact-title"></h2>
         <p class="contact-lead" id="contact-lead"></p>
         <div class="contact-availability">
-          <span class="dot" aria-hidden="true"></span>
           <span id="contact-avail-text"></span>
         </div>
 
@@ -298,7 +191,7 @@
     <div class="wrap" id="footer-text">© 2026 Filippo Barbagelata</div>
   </footer>
 
-  <script src="assets/js/portfolio-data.js?v=6"></script>
-  <script src="assets/js/app.js?v=6"></script>
+  <script src="assets/js/portfolio-data.js?v=7"></script>
+  <script src="assets/js/app.js?v=7"></script>
 </body>
 </html>

@@ -10,15 +10,12 @@
   const DATA = window.PORTFOLIO_DATA;
   if (!DATA) return;
 
-  // --- Theme Management (Light / Dark) ---
+  // --- Theme Management (Light Default / Optional Dark) ---
   function getInitialTheme() {
     try {
-      const saved = localStorage.getItem("fb_portfolio_theme");
+      const saved = localStorage.getItem("fb_portfolio_theme_v2");
       if (saved === "light" || saved === "dark") return saved;
     } catch (_) {}
-    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    }
     return "light";
   }
 
@@ -29,7 +26,7 @@
     currentTheme = theme;
     document.documentElement.dataset.theme = theme;
     try {
-      localStorage.setItem("fb_portfolio_theme", theme);
+      localStorage.setItem("fb_portfolio_theme_v2", theme);
     } catch (_) {}
     updateThemeButtons();
   }
@@ -98,6 +95,48 @@
       .replace(/\*([^*\n]+)\*/g, "<em>$1</em>")
       .replace(/_\{([^}]+)\}/g, "<sub>$1</sub>")
       .replace(/\^\{([^}]+)\}/g, "<sup>$1</sup>");
+  }
+
+  // --- Software Logo Mapping for Tags & Descriptions ---
+  const TOOL_LOGOS = {
+    "SolidWorks": "assets/img/logos/solidworks.png",
+    "SolidWorks 2022": "assets/img/logos/solidworks.png",
+    "SolidWorks Simulation": "assets/img/logos/solidworks.png",
+    "SolidWorks Motion": "assets/img/logos/solidworks.png",
+    "SolidWorks Design Study": "assets/img/logos/solidworks.png",
+    "ANSYS Workbench": "assets/img/logos/ansys.png",
+    "ANSYS Mechanical": "assets/img/logos/ansys.png",
+    "ANSYS APDL": "assets/img/logos/ansys.png",
+    "APDL": "assets/img/logos/ansys.png",
+    "ANSYS CFX": "assets/img/logos/ansys.png",
+    "ANSYS CFX / APDL": "assets/img/logos/ansys.png",
+    "Fusion 360": "assets/img/logos/fusion360.png",
+    "nTopology": "assets/img/logos/ntopology.png",
+    "MATLAB": "assets/img/logos/matlab.png",
+    "MATLAB & Simulink": "assets/img/logos/matlab.png",
+    "Python": "assets/img/logos/python.png",
+    "NumPy / Tkinter": "assets/img/logos/python.png",
+    "Trimesh / NumPy": "assets/img/logos/python.png",
+    "modeFRONTIER": "assets/img/logos/modefrontier.png",
+    "CFturbo": "assets/img/logos/cfturbo.png",
+    "Simerics MP+": "assets/img/logos/simerics.png",
+    "COMSOL Multiphysics": "assets/img/logos/comsol.png",
+    "RecurDyn": "assets/img/logos/recurdyn.png",
+    "Arduino UNO Q": "assets/img/logos/arduino.png",
+    "PrusaSlicer": "assets/img/logos/prusaslicer.png"
+  };
+
+  const DOC_ICON_SVG =
+    '<svg class="inline-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+  const ZOOM_ICON_SVG =
+    '<svg class="inline-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>';
+
+  function renderChip(tag, cls = "chip") {
+    const logo = TOOL_LOGOS[tag];
+    if (logo) {
+      return `<span class="${cls} has-logo"><img class="chip-logo" src="${esc(logo)}" alt="" loading="lazy" /><span>${esc(tag)}</span></span>`;
+    }
+    return `<span class="${cls}">${esc(tag)}</span>`;
   }
 
   function withLang(url) {
@@ -189,7 +228,7 @@
     const heroTags = document.getElementById("hero-tags");
     if (heroTags) {
       heroTags.innerHTML = p.heroTags
-        .map((tag) => `<span class="hero-tag">${esc(tag)}</span>`)
+        .map((tag) => renderChip(tag, "hero-tag"))
         .join("");
     }
 
@@ -236,7 +275,7 @@
                 .join("")}
             </div>
             <div class="chips">
-              ${feat.tags.map((tg) => `<span class="chip">${esc(tg)}</span>`).join("")}
+              ${feat.tags.map((tg) => renderChip(tg)).join("")}
             </div>
             <span class="featured-link">${esc(ui.cta.readCaseStudy)}</span>
           </div>
@@ -248,11 +287,14 @@
     const expGrid = document.getElementById("exp-grid");
     if (expGrid) {
       expGrid.innerHTML = DATA.experiences
-        .map(
-          (ex) => `
+        .map((ex) => {
+          const iconInner = ex.logoImg
+            ? `<img src="${esc(ex.logoImg)}" alt="${esc(t(ex.org))}" loading="lazy" />`
+            : esc(ex.icon);
+          return `
         <article class="exp-card">
           <div class="exp-top">
-            <div class="exp-icon">${esc(ex.icon)}</div>
+            <div class="exp-icon ${ex.logoImg ? "has-img" : ""}">${iconInner}</div>
             <div class="exp-meta">
               <div class="exp-period">${esc(t(ex.period))}</div>
               <h3>${esc(t(ex.role))}</h3>
@@ -261,10 +303,10 @@
           </div>
           <p>${esc(t(ex.desc))}</p>
           <div class="chips">
-            ${ex.tools.map((tl) => `<span class="chip">${esc(tl)}</span>`).join("")}
+            ${ex.tools.map((tl) => renderChip(tl)).join("")}
           </div>
-        </article>`
-        )
+        </article>`;
+        })
         .join("");
     }
 
@@ -300,7 +342,10 @@
           (s) => `
         <div class="skill-row">
           <div class="skill-top">
-            <span class="skill-name">${esc(s.name)}</span>
+            <span class="skill-name-wrap">
+              ${s.logo ? `<span class="skill-logo-box"><img src="${esc(s.logo)}" alt="" loading="lazy" /></span>` : ""}
+              <span class="skill-name">${esc(s.name)}</span>
+            </span>
             <span class="skill-level">${esc(t(s.label))}</span>
           </div>
           <div class="skill-track" role="progressbar" aria-valuenow="${s.pct}" aria-valuemin="0" aria-valuemax="100">
@@ -427,7 +472,7 @@
             <p>${esc(t(pr.short))}</p>
             <div class="card-foot">
               <div class="chips">
-                ${pr.tags.slice(0, 3).map((tg) => `<span class="chip">${esc(tg)}</span>`).join("")}
+                ${pr.tags.slice(0, 3).map((tg) => renderChip(tg)).join("")}
               </div>
               <span class="card-arrow">→</span>
             </div>
@@ -467,11 +512,14 @@
     );
 
     grid.innerHTML = list
-      .map(
-        (c) => `
+      .map((c) => {
+        const logoInner = c.logoImg
+          ? `<img src="${esc(c.logoImg)}" alt="${esc(c.issuer)}" loading="lazy" />`
+          : esc(c.logoText);
+        return `
       <article class="cert-card">
         <div class="cert-head">
-          <div class="cert-logo ${esc(c.logoClass)}">${esc(c.logoText)}</div>
+          <div class="cert-logo ${esc(c.logoClass)} ${c.logoImg ? "has-img" : ""}">${logoInner}</div>
           <div>
             <div class="cert-issuer">${esc(c.issuer)}</div>
             <div class="cert-date">${esc(t(c.date))}</div>
@@ -483,12 +531,12 @@
           <span class="cert-tag">${esc(t(c.badge))}</span>
           ${
             c.pdf
-              ? `<a class="cert-link" href="${esc(c.pdf)}" target="_blank" rel="noopener">${esc(ui.cta.openPdf)}</a>`
-              : `<span class="cert-date">✓ Verified</span>`
+              ? `<a class="cert-link" href="${esc(c.pdf)}" target="_blank" rel="noopener">${DOC_ICON_SVG} ${esc(ui.cta.openPdf)}</a>`
+              : `<span class="cert-verified">Verified</span>`
           }
         </div>
-      </article>`
-      )
+      </article>`;
+      })
       .join("");
   }
 
@@ -530,16 +578,20 @@
             ${reports
               .map(
                 (r, idx) =>
-                  `<a class="btn ${idx === 0 ? "btn-white" : "btn-ghost"}" href="${esc(r.file)}" target="_blank" rel="noopener">📄 ${esc(t(r.label))} ↗</a>`
+                  `<a class="btn ${idx === 0 ? "btn-primary" : "btn-outline"}" href="${esc(r.file)}" target="_blank" rel="noopener">${DOC_ICON_SVG} ${esc(t(r.label))}</a>`
               )
               .join("")}
           </div>`
+        : "";
+      const toolsRow = pr.tags && pr.tags.length
+        ? `<div class="case-tools-row">${pr.tags.map((tg) => renderChip(tg)).join("")}</div>`
         : "";
       heroEl.innerHTML = `
         <a class="back-link" href="${esc(withLang("index.html#progetti"))}">${esc(ui.cta.allProjects)}</a>
         <div class="case-eyebrow">${esc(pr.year)} · ${esc(originText)} · ${esc(t(pr.domainLabel))}</div>
         <h1>${esc(t(pr.title))}</h1>
         <p class="case-lead">${esc(t(pr.short))}</p>
+        ${toolsRow}
         ${reportBtns}
       `;
     }
@@ -561,7 +613,7 @@
         <figure class="case-figure ${f.cover ? "cover-fit" : ""}">
           <button type="button" class="case-figure-btn" data-zoom-src="${esc(f.src)}" data-zoom-cap="${esc(t(f.caption))}" aria-label="${esc(ui.cta.zoomHint)}">
             <img src="${esc(f.src)}" alt="${esc(plainInline(t(f.caption)))}" loading="lazy" />
-            <span class="case-figure-hint">🔍 ${esc(ui.cta.zoomHint)}</span>
+            <span class="case-figure-hint">${ZOOM_ICON_SVG} ${esc(ui.cta.zoomHint)}</span>
           </button>
           <figcaption>${formatInline(t(f.caption))}</figcaption>
         </figure>`;
@@ -613,7 +665,7 @@
               ${reports
                 .map(
                   (r) =>
-                    `<a class="aside-report-link" href="${esc(r.file)}" target="_blank" rel="noopener"><span>📄 ${esc(t(r.label))}</span><span>↗</span></a>`
+                    `<a class="aside-report-link" href="${esc(r.file)}" target="_blank" rel="noopener"><span>${DOC_ICON_SVG} ${esc(t(r.label))}</span><span>↗</span></a>`
                 )
                 .join("")}
             </div>
@@ -631,7 +683,7 @@
             <div>
               <dt>${esc(cl.tools)}</dt>
               <dd style="margin-top:6px;">
-                <div class="chips">${pr.tags.map((tg) => `<span class="chip">${esc(tg)}</span>`).join("")}</div>
+                <div class="chips">${pr.tags.map((tg) => renderChip(tg)).join("")}</div>
               </dd>
             </div>
           </dl>
@@ -754,7 +806,13 @@
         <div class="cv-block">
           <h2>${esc(ui.cv.skills)}</h2>
           <div class="chips" style="margin-bottom:10px;">
-            ${DATA.skills.map((s) => `<span class="chip">${esc(s.name)}</span>`).join("")}
+            ${DATA.skills
+              .map((s) =>
+                s.logo
+                  ? `<span class="chip has-logo"><img class="chip-logo" src="${esc(s.logo)}" alt="" /><span>${esc(s.name)}</span></span>`
+                  : `<span class="chip">${esc(s.name)}</span>`
+              )
+              .join("")}
           </div>
           <div class="chips">
             ${(DATA.softSkills[currentLang] || []).map((s) => `<span class="soft-pill">${esc(s)}</span>`).join("")}
