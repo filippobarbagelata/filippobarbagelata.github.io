@@ -123,7 +123,8 @@
     "COMSOL Multiphysics": "assets/img/logos/comsol.png",
     "RecurDyn": "assets/img/logos/recurdyn.png",
     "Arduino UNO Q": "assets/img/logos/arduino.png",
-    "PrusaSlicer": "assets/img/logos/prusaslicer.png"
+    "PrusaSlicer": "assets/img/logos/prusaslicer.png",
+    "IELTS Band 8 (C1)": "assets/img/logos/ielts.png"
   };
 
   const DOC_ICON_SVG =

@@ -387,18 +387,19 @@ window.PORTFOLIO_DATA = {
       category: "lang",
       logoClass: "ielts",
       logoText: "IELTS",
-      issuer: "IELTS Academic",
-      date: { it: "Aprile 2026", en: "April 2026" },
+      logoImg: "assets/img/logos/ielts.png",
+      issuer: "British Council · IDP · Cambridge",
+      date: { it: "18 Aprile 2026 · TRF 26IT500007BARF759A", en: "April 18, 2026 · TRF 26IT500007BARF759A" },
       title: {
-        it: "IELTS Academic — Band 8 (Livello CEFR C1)",
-        en: "IELTS Academic — Band 8 (CEFR C1 Level)"
+        it: "IELTS Academic — Overall Band 8.0 (Livello CEFR C1)",
+        en: "IELTS Academic — Overall Band 8.0 (CEFR C1 Level)"
       },
       desc: {
-        it: "Certificazione internazionale di lingua inglese accademica con punteggio Band 8, pienamente adeguata per dottorati di ricerca all'estero e team ingegneristici internazionali.",
-        en: "International academic English proficiency qualification with an overall Band 8 score, suitable for international PhD programs and R&D teams."
+        it: "Punteggio complessivo Band 8.0 (Listening 9.0 · Reading 8.0 · Speaking 7.5 · Writing 7.0), pienamente idoneo per dottorati di ricerca all'estero e team R&D internazionali.",
+        en: "Overall Band 8.0 score (Listening 9.0 · Reading 8.0 · Speaking 7.5 · Writing 7.0), exceeding requirements for international PhD programs and R&D engineering teams."
       },
-      badge: { it: "Band 8 · C1", en: "Band 8 · C1" },
-      pdf: null
+      badge: { it: "Band 8.0 · C1", en: "Band 8.0 · C1" },
+      pdf: "assets/certs/ielts-academic-c1.pdf"
     },
     {
       id: "cswa-cad",
