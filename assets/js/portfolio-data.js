@@ -478,6 +478,25 @@ window.PORTFOLIO_DATA = {
       pdf: "assets/certs/rome-technopole-apd-fem.pdf"
     },
     {
+      id: "rome-technopole-process-tech",
+      category: "cad",
+      logoClass: "technopole",
+      logoText: "UTV",
+      logoImg: "assets/img/logos/torvergata.png",
+      issuer: "Rome Technopole · Univ. Tor Vergata",
+      date: { it: "12 Novembre 2025 · 14 ore", en: "November 12, 2025 · 14 hours" },
+      title: {
+        it: "Tecnologie Innovative di Processo — Micro-Credenziale",
+        en: "Innovative Manufacturing Process Technologies — Micro-Credential"
+      },
+      desc: {
+        it: "Micro-credenziale sul trasferimento tecnologico (NextGenerationEU · Scuola IaD, Resp. Scientifica Prof.ssa F. Trovalusci) dedicata ai processi produttivi avanzati e alle tecnologie manifatturiere innovative.",
+        en: "Technology-transfer micro-credential (NextGenerationEU · Tor Vergata University of Rome, Scientific Lead Prof. F. Trovalusci) covering advanced manufacturing processes and innovative production technologies."
+      },
+      badge: { it: "Processi & Manifattura", en: "Manufacturing Processes" },
+      pdf: "assets/certs/rome-technopole-process-tech.pdf"
+    },
+    {
       id: "matlab-fund",
       category: "sim",
       logoClass: "mathworks",

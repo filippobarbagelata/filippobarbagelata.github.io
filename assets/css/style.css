@@ -4,9 +4,9 @@
    ========================================================================== */
 
 :root {
-  --bg: #f3f5f8;
+  --bg: #f8fafc;
   --surface: #ffffff;
-  --surface-alt: #f8fafc;
+  --surface-alt: #f4f6f9;
   --nav-bg: #ffffff;
   --ink: #111827;
   --ink-soft: #1f2937;
@@ -27,7 +27,7 @@
 
   --track-bg: #e5eaf0;
   --timeline-line: #94a3b8;
-  --thumb-bg: #edf1f6;
+  --thumb-bg: #f1f5f9;
   --plot-frame: #ffffff;
 
   --radius-xs: 2px;
@@ -41,9 +41,9 @@
 }
 
 [data-theme="dark"] {
-  --bg: #0f141b;
+  --bg: #131922;
   --surface: #161d27;
-  --surface-alt: #1d2633;
+  --surface-alt: #1b2430;
   --nav-bg: #131922;
   --ink: #f1f5f9;
   --ink-soft: #d8e1ec;
@@ -119,14 +119,14 @@ button {
   padding: 0 24px;
 }
 
-section {
-  padding: 58px 0;
-  background: var(--bg);
+body[data-page="home"] main > section {
+  padding: 56px 0;
+  background: var(--surface);
   border-bottom: 1px solid var(--border-strong);
 }
 
-section.alt-bg {
-  background: var(--surface);
+body[data-page="home"] main > section.alt-bg {
+  background: var(--bg);
 }
 
 .section-head {
@@ -1066,18 +1066,6 @@ section.alt-bg {
   object-fit: contain;
 }
 
-.cert-logo.ielts {
-  background: #fef2f2;
-  color: #991b1b;
-  border-color: #fca5a5;
-}
-
-[data-theme="dark"] .cert-logo.ielts {
-  background: rgba(239, 68, 68, 0.16);
-  color: #fca5a5;
-  border-color: rgba(239, 68, 68, 0.4);
-}
-
 .cert-issuer {
   font-size: 0.74rem;
   font-weight: 700;
@@ -1546,8 +1534,9 @@ section.alt-bg {
 }
 
 .case-section {
-  margin-bottom: 34px;
-  padding-bottom: 28px;
+  background: transparent;
+  padding: 0 0 28px;
+  margin-bottom: 32px;
   border-bottom: 1px solid var(--divider-soft);
 }
 
