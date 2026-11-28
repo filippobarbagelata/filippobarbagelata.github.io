@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio di Ingegneria Meccanica di Filippo Barbagelata — Simulazione FEM/CFD, ottimizzazione termo-strutturale, metamateriali, manifattura additiva e progetti 3D." />
+  <title>Filippo Barbagelata — Ingegnere Meccanico · Portfolio</title>
+  <script>
+    (function(){try{var t=localStorage.getItem("fb_portfolio_theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css?v=4" />
+</head>
+<body data-page="home">
+
+  <!-- Sticky Navigation -->
+  <nav class="navbar" aria-label="Primary navigation">
+    <div class="wrap nav-inner">
+      <ul class="nav-links">
+        <li><a href="#tesi" data-nav-key="thesis">Tesi</a></li>
+        <li><a href="#esperienze" data-nav-key="experience">Esperienze</a></li>
+        <li><a href="#progetti" data-nav-key="projects">Progetti</a></li>
+        <li><a href="#certificazioni" data-nav-key="certifications">Certificazioni</a></li>
+        <li><a href="#percorso" data-nav-key="profile">Percorso &amp; Skill</a></li>
+        <li><a href="#contatti" data-nav-key="contact">Contatti</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" data-toggle-theme aria-label="Attiva tema scuro" aria-pressed="false"></button>
+
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn on" data-set-lang="it" aria-pressed="true">IT</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <ul>
+      <li><a href="#tesi" data-nav-key="thesis">Tesi</a></li>
+      <li><a href="#esperienze" data-nav-key="experience">Esperienze</a></li>
+      <li><a href="#progetti" data-nav-key="projects">Progetti</a></li>
+      <li><a href="#certificazioni" data-nav-key="certifications">Certificazioni</a></li>
+      <li><a href="#percorso" data-nav-key="profile">Percorso &amp; Skill</a></li>
+      <li><a href="#contatti" data-nav-key="contact">Contatti</a></li>
+    </ul>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <!-- CAD Technical Blueprint Motif (Millimeter Grid, ISO Centerlines, Pitch Circles & Fiducials) -->
+    <svg class="hero-bg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <pattern id="bp-minor" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#dbeafe" stroke-width="0.6" stroke-opacity="0.09" />
+        </pattern>
+        <pattern id="bp-major" width="120" height="120" patternUnits="userSpaceOnUse">
+          <rect width="120" height="120" fill="url(#bp-minor)" />
+          <path d="M 120 0 L 0 0 0 120" fill="none" stroke="#dbeafe" stroke-width="0.95" stroke-opacity="0.16" />
+        </pattern>
+        <linearGradient id="bp-grid-fade" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48" />
+          <stop offset="42%" stop-color="#ffffff" stop-opacity="0.28" />
+          <stop offset="76%" stop-color="#ffffff" stop-opacity="0.82" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="1" />
+        </linearGradient>
+        <mask id="bp-grid-mask">
+          <rect width="1440" height="520" fill="url(#bp-grid-fade)" />
+        </mask>
+      </defs>
+
+      <!-- Millimeter Engineering Grid -->
+      <rect width="1440" height="520" fill="url(#bp-major)" mask="url(#bp-grid-mask)" />
+
+      <!-- Subtle Technical Sheet Border Framing & Scale Ticks -->
+      <g stroke="#dbeafe" fill="none" stroke-linecap="square">
+        <!-- Corner registration brackets -->
+        <path d="M 24 46 L 24 24 L 46 24 M 1394 24 L 1416 24 L 1416 46 M 24 474 L 24 496 L 46 496 M 1394 496 L 1416 496 L 1416 474" stroke-width="1.2" stroke-opacity="0.24" />
+        <!-- Bottom scale ruler ticks -->
+        <line x1="120" y1="504" x2="1320" y2="504" stroke-width="0.7" stroke-opacity="0.14" />
+        <path d="M 120 498 V 504 M 240 499 V 504 M 360 498 V 504 M 480 499 V 504 M 600 496 V 504 M 720 499 V 504 M 840 498 V 504 M 960 499 V 504 M 1080 498 V 504 M 1200 496 V 504 M 1320 498 V 504" stroke-width="0.9" stroke-opacity="0.22" />
+      </g>
+
+      <!-- Fiducial Crosshairs at Major Grid Intersections -->
+      <g stroke="#ffffff" stroke-width="0.9" stroke-opacity="0.24" fill="none">
+        <path d="M 114 120 H 126 M 120 114 V 126" />
+        <path d="M 114 360 H 126 M 120 354 V 366" />
+        <path d="M 474 120 H 486 M 480 114 V 126" />
+        <path d="M 834 120 H 846 M 840 114 V 126" />
+        <path d="M 834 360 H 846 M 840 354 V 366" />
+        <circle cx="840" cy="120" r="4.5" stroke-opacity="0.2" />
+        <circle cx="120" cy="360" r="4.5" stroke-opacity="0.18" />
+      </g>
+
+      <!-- Right-Side Mechanical CAD Blueprint Assembly (Concentric Pitch Circles, ISO Axes & Dimension Lines) -->
+      <g stroke="#ffffff" fill="none">
+        <!-- ISO Symmetry Axes (long-dash dot) -->
+        <line x1="870" y1="260" x2="1436" y2="260" stroke-width="1" stroke-dasharray="22 6 3 6" stroke-opacity="0.26" />
+        <line x1="1190" y1="24" x2="1190" y2="496" stroke-width="1" stroke-dasharray="22 6 3 6" stroke-opacity="0.26" />
+        <line x1="1006" y1="366" x2="1374" y2="154" stroke-width="0.85" stroke-dasharray="16 6 2 6" stroke-opacity="0.15" />
+
+        <!-- Concentric Engineering Rings -->
+        <circle cx="1190" cy="260" r="212" stroke-width="0.8" stroke-dasharray="4 6" stroke-opacity="0.14" />
+        <circle cx="1190" cy="260" r="184" stroke-width="1.25" stroke-opacity="0.24" />
+        <circle cx="1190" cy="260" r="136" stroke-width="1" stroke-dasharray="14 5 2 5" stroke-opacity="0.28" />
+        <circle cx="1190" cy="260" r="76" stroke-width="1.15" stroke-opacity="0.24" />
+        <circle cx="1190" cy="260" r="34" stroke-width="0.95" stroke-dasharray="5 4" stroke-opacity="0.2" />
+        <circle cx="1190" cy="260" r="5" fill="#ffffff" fill-opacity="0.25" stroke="none" />
+
+        <!-- 6 Pitch-Circle Datum Holes (60 deg spacing on r=136) -->
+        <g stroke-width="0.95" stroke-opacity="0.25">
+          <circle cx="1326" cy="260" r="11" />
+          <path d="M 1319 260 H 1333 M 1326 253 V 267" stroke-opacity="0.2" />
+
+          <circle cx="1258" cy="378" r="11" />
+          <path d="M 1251 378 H 1265 M 1258 371 V 385" stroke-opacity="0.2" />
+
+          <circle cx="1122" cy="378" r="11" />
+          <path d="M 1115 378 H 1129 M 1122 371 V 385" stroke-opacity="0.2" />
+
+          <circle cx="1054" cy="260" r="11" />
+          <path d="M 1047 260 H 1061 M 1054 253 V 267" stroke-opacity="0.2" />
+
+          <circle cx="1122" cy="142" r="11" />
+          <path d="M 1115 142 H 1129 M 1122 135 V 149" stroke-opacity="0.2" />
+
+          <circle cx="1258" cy="142" r="11" />
+          <path d="M 1251 142 H 1265 M 1258 135 V 149" stroke-opacity="0.2" />
+        </g>
+
+        <!-- Clean Technical Dimension Lines (Witness lines + Arrows) -->
+        <g stroke-width="0.9" stroke-opacity="0.24">
+          <!-- Top Outer-Diameter Dimension -->
+          <line x1="1006" y1="40" x2="1006" y2="96" stroke-opacity="0.16" />
+          <line x1="1374" y1="40" x2="1374" y2="96" stroke-opacity="0.16" />
+          <line x1="1006" y1="52" x2="1374" y2="52" />
+          <path d="M 1015 48 L 1006 52 L 1015 56 M 1365 48 L 1374 52 L 1365 56" />
+
+          <!-- Left Pitch-Diameter Dimension -->
+          <line x1="956" y1="124" x2="1096" y2="124" stroke-opacity="0.14" />
+          <line x1="956" y1="396" x2="1096" y2="396" stroke-opacity="0.14" />
+          <line x1="968" y1="124" x2="968" y2="396" />
+          <path d="M 964 133 L 968 124 L 972 133 M 964 387 L 968 396 L 972 387" />
+        </g>
+
+        <!-- Discreet ISO First-Angle Projection Symbol (Bottom Right) -->
+        <g transform="translate(1338 468)" stroke-width="0.95" stroke-opacity="0.24">
+          <polygon points="0,-6 22,-11 22,11 0,6" />
+          <line x1="-5" y1="0" x2="54" y2="0" stroke-dasharray="6 3 1.5 3" stroke-opacity="0.2" />
+          <circle cx="40" cy="0" r="11" />
+          <circle cx="40" cy="0" r="5.5" />
+          <line x1="40" y1="-15" x2="40" y2="15" stroke-dasharray="5 2.5 1.5 2.5" stroke-opacity="0.2" />
+        </g>
+      </g>
+    </svg>
+
+    <div class="wrap hero-grid">
+      <div class="avatar-wrap">
+        <img class="avatar" src="assets/img/profile.jpg" alt="Filippo Barbagelata" />
+      </div>
+
+      <div class="hero-content">
+        <h1 id="hero-name">Filippo Barbagelata</h1>
+        <p class="hero-role" id="hero-role"></p>
+        <div class="hero-badge" id="hero-badge"></div>
+        <p class="hero-pitch" id="hero-pitch"></p>
+
+        <div class="hero-ctas">
+          <a class="btn btn-white" href="#progetti" id="cta-projects">Esplora i progetti</a>
+          <a class="btn btn-ghost" href="assets/cv/CV_Filippo_Barbagelata_IT.pdf" target="_blank" rel="noopener" id="cta-cv">Scarica CV (PDF)</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/filippo-barbagelata/" target="_blank" rel="noopener" id="cta-linkedin">LinkedIn</a>
+        </div>
+
+        <div class="hero-tags" id="hero-tags"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Featured Project (MSc Thesis) -->
+    <section id="tesi">
+      <div class="wrap">
+        <div class="eyebrow" id="featured-eyebrow">Progetto in evidenza · Tesi Magistrale 2026</div>
+        <div id="featured-slot"></div>
+      </div>
+    </section>
+
+    <!-- Experience & Collaborations -->
+    <section id="esperienze" class="alt-bg">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow" id="exp-eyebrow"></div>
+          <h2 id="exp-title"></h2>
+          <p class="sub" id="exp-sub"></p>
+        </div>
+        <div class="exp-grid" id="exp-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Projects Gallery -->
+    <section id="progetti">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow" id="proj-eyebrow"></div>
+          <h2 id="proj-title"></h2>
+          <p class="sub" id="proj-sub"></p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" id="cat-filters" role="group" aria-label="Filter by domain"></div>
+          <div class="origin-switch" id="origin-filters" role="group" aria-label="Filter by project origin"></div>
+        </div>
+        <p class="project-count" id="project-count"></p>
+
+        <div class="project-grid" id="project-grid"></div>
+      </div>
+    </section>
+
+    <!-- Dedicated Certifications & Languages Section -->
+    <section id="certificazioni" class="alt-bg">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow" id="cert-eyebrow"></div>
+          <h2 id="cert-title"></h2>
+          <p class="sub" id="cert-sub"></p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" id="cert-filters" role="group" aria-label="Filter certifications"></div>
+        </div>
+
+        <div class="cert-grid" id="cert-grid"></div>
+      </div>
+    </section>
+
+    <!-- Education Timeline & Technical Skills -->
+    <section id="percorso">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow" id="bg-eyebrow"></div>
+          <h2 id="bg-title"></h2>
+          <p class="sub" id="bg-sub"></p>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3 class="col-title" id="timeline-title"></h3>
+            <div class="timeline" id="timeline-list"></div>
+          </div>
+
+          <div>
+            <h3 class="col-title" id="skills-title"></h3>
+            <div class="skills-box">
+              <div class="skill-list" id="skills-list"></div>
+              <div class="soft-title" id="soft-title"></div>
+              <div class="soft-pills" id="soft-pills"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA Band -->
+    <section class="contact-band" id="contatti">
+      <div class="wrap">
+        <h2 id="contact-title"></h2>
+        <p class="contact-lead" id="contact-lead"></p>
+        <div class="contact-availability">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="contact-avail-text"></span>
+        </div>
+
+        <div class="contact-btns">
+          <a class="btn btn-white" id="contact-email-btn" href="mailto:filippobarbagelata07@gmail.com">Scrivimi una mail</a>
+          <a class="btn btn-ghost" id="contact-li-btn" href="https://www.linkedin.com/in/filippo-barbagelata/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" id="contact-cv-btn" href="assets/cv/CV_Filippo_Barbagelata_IT.pdf" target="_blank" rel="noopener">Scarica CV (PDF)</a>
+        </div>
+
+        <p class="contact-meta">
+          <a id="contact-email-inline" href="mailto:filippobarbagelata07@gmail.com">filippobarbagelata07@gmail.com</a>
+          &nbsp;·&nbsp;
+          <span id="contact-privacy"></span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap" id="footer-text">© 2026 Filippo Barbagelata</div>
+  </footer>
+
+  <script src="assets/js/portfolio-data.js?v=5"></script>
+  <script src="assets/js/app.js?v=5"></script>
+</body>
+</html>

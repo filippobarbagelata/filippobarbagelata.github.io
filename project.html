@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caso Studio — Filippo Barbagelata</title>
+  <script>
+    (function(){try{var t=localStorage.getItem("fb_portfolio_theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css?v=4" />
+</head>
+<body data-page="project">
+
+  <!-- Sticky Navigation -->
+  <nav class="navbar" aria-label="Primary navigation">
+    <div class="wrap nav-inner">
+      <ul class="nav-links">
+        <li><a href="index.html#tesi" data-href-base="index.html#tesi" data-nav-key="thesis">Tesi</a></li>
+        <li><a href="index.html#esperienze" data-href-base="index.html#esperienze" data-nav-key="experience">Esperienze</a></li>
+        <li><a href="index.html#progetti" data-href-base="index.html#progetti" data-nav-key="projects" class="active">Progetti</a></li>
+        <li><a href="index.html#certificazioni" data-href-base="index.html#certificazioni" data-nav-key="certifications">Certificazioni</a></li>
+        <li><a href="index.html#percorso" data-href-base="index.html#percorso" data-nav-key="profile">Percorso &amp; Skill</a></li>
+        <li><a href="index.html#contatti" data-href-base="index.html#contatti" data-nav-key="contact">Contatti</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" data-toggle-theme aria-label="Attiva tema scuro" aria-pressed="false"></button>
+
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn on" data-set-lang="it" aria-pressed="true">IT</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <ul>
+      <li><a href="index.html#tesi" data-href-base="index.html#tesi" data-nav-key="thesis">Tesi</a></li>
+      <li><a href="index.html#esperienze" data-href-base="index.html#esperienze" data-nav-key="experience">Esperienze</a></li>
+      <li><a href="index.html#progetti" data-href-base="index.html#progetti" data-nav-key="projects">Progetti</a></li>
+      <li><a href="index.html#certificazioni" data-href-base="index.html#certificazioni" data-nav-key="certifications">Certificazioni</a></li>
+      <li><a href="index.html#percorso" data-href-base="index.html#percorso" data-nav-key="profile">Percorso &amp; Skill</a></li>
+      <li><a href="index.html#contatti" data-href-base="index.html#contatti" data-nav-key="contact">Contatti</a></li>
+    </ul>
+  </div>
+
+  <!-- Case Study Hero Header -->
+  <header class="case-hero">
+    <!-- Coordinated Lighter CAD Blueprint Background -->
+    <svg class="hero-bg case-hero-bg" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <pattern id="cbp-minor" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#dbeafe" stroke-width="0.6" stroke-opacity="0.08" />
+        </pattern>
+        <pattern id="cbp-major" width="120" height="120" patternUnits="userSpaceOnUse">
+          <rect width="120" height="120" fill="url(#cbp-minor)" />
+          <path d="M 120 0 L 0 0 0 120" fill="none" stroke="#dbeafe" stroke-width="0.9" stroke-opacity="0.14" />
+        </pattern>
+        <linearGradient id="cbp-grid-fade" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+          <stop offset="50%" stop-color="#ffffff" stop-opacity="0.34" />
+          <stop offset="85%" stop-color="#ffffff" stop-opacity="0.88" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="1" />
+        </linearGradient>
+        <mask id="cbp-grid-mask">
+          <rect width="1440" height="320" fill="url(#cbp-grid-fade)" />
+        </mask>
+      </defs>
+
+      <rect width="1440" height="320" fill="url(#cbp-major)" mask="url(#cbp-grid-mask)" />
+
+      <!-- Corner Brackets & Fiducials -->
+      <g stroke="#dbeafe" fill="none" stroke-linecap="square">
+        <path d="M 24 44 L 24 22 L 46 22 M 1394 22 L 1416 22 L 1416 44 M 24 276 L 24 298 L 46 298 M 1394 298 L 1416 298 L 1416 276" stroke-width="1.1" stroke-opacity="0.2" />
+        <path d="M 834 120 H 846 M 840 114 V 126 M 954 240 H 966 M 960 234 V 246" stroke-width="0.85" stroke-opacity="0.2" />
+      </g>
+
+      <!-- Lighter Right-Side Blueprint Compass / Datum Rings -->
+      <g stroke="#ffffff" fill="none">
+        <line x1="990" y1="160" x2="1436" y2="160" stroke-width="0.9" stroke-dasharray="20 6 3 6" stroke-opacity="0.22" />
+        <line x1="1235" y1="18" x2="1235" y2="302" stroke-width="0.9" stroke-dasharray="20 6 3 6" stroke-opacity="0.22" />
+        <circle cx="1235" cy="160" r="132" stroke-width="1.1" stroke-opacity="0.2" />
+        <circle cx="1235" cy="160" r="92" stroke-width="0.9" stroke-dasharray="12 5 2 5" stroke-opacity="0.24" />
+        <circle cx="1235" cy="160" r="46" stroke-width="0.95" stroke-opacity="0.2" />
+        <circle cx="1235" cy="160" r="4" fill="#ffffff" fill-opacity="0.22" stroke="none" />
+        <!-- Top Dimension Ticks -->
+        <line x1="1103" y1="22" x2="1103" y2="56" stroke-width="0.8" stroke-opacity="0.14" />
+        <line x1="1367" y1="22" x2="1367" y2="56" stroke-width="0.8" stroke-opacity="0.14" />
+        <line x1="1103" y1="34" x2="1367" y2="34" stroke-width="0.85" stroke-opacity="0.2" />
+        <path d="M 1111 30.5 L 1103 34 L 1111 37.5 M 1359 30.5 L 1367 34 L 1359 37.5" stroke-width="0.85" stroke-opacity="0.2" />
+      </g>
+    </svg>
+    <div class="wrap" id="case-hero-content"></div>
+  </header>
+
+  <!-- 4 Overlapping KPI Cards -->
+  <div class="wrap kpi-strip-wrap">
+    <div class="kpi-strip" id="kpi-strip"></div>
+  </div>
+
+  <!-- 2-Column Case Study Body + Sticky Aside -->
+  <main class="wrap case-layout">
+    <article class="case-article" id="case-article"></article>
+    <aside class="case-aside" id="case-aside" aria-label="Project metadata and table of contents"></aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap" id="footer-text">© 2026 Filippo Barbagelata</div>
+  </footer>
+
+  <!-- Full-Resolution Image Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image zoom">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="assets/js/portfolio-data.js?v=5"></script>
+  <script src="assets/js/app.js?v=5"></script>
+</body>
+</html>

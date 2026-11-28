@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curriculum Vitae — Filippo Barbagelata</title>
+  <script>
+    (function(){try{var t=localStorage.getItem("fb_portfolio_theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css?v=4" />
+</head>
+<body data-page="cv">
+
+  <nav class="navbar" aria-label="Primary navigation">
+    <div class="wrap nav-inner">
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" data-toggle-theme aria-label="Attiva tema scuro" aria-pressed="false"></button>
+
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn on" data-set-lang="it" aria-pressed="true">IT</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="cv-toolbar">
+    <div class="wrap cv-toolbar-inner">
+      <a class="btn btn-outline" id="cv-back-btn" href="index.html">← Torna al portfolio</a>
+      <span id="cv-privacy-note" style="font-size:0.86rem;color:var(--ink-muted);"></span>
+      <button type="button" class="btn btn-primary" id="cv-print-btn">Stampa / Salva PDF</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="cv-sheet" id="cv-sheet"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap" id="footer-text">© 2026 Filippo Barbagelata</div>
+  </footer>
+
+  <script src="assets/js/portfolio-data.js?v=5"></script>
+  <script src="assets/js/app.js?v=5"></script>
+</body>
+</html>
