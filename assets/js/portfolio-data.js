@@ -82,7 +82,7 @@ window.PORTFOLIO_DATA = {
         projSub: "Una selezione dei lavori più significativi tra tesi, collaborazioni aziendali, simulazione computazionale e prototipazione 3D personale. Clicca su ogni scheda per aprire il caso studio completo.",
         certEyebrow: "Credenziali Verificate & Lingue",
         certTitle: "Certificazioni software e linguistiche",
-        certSub: "Certificazioni ufficiali Dassault Systèmes, MathWorks e certificazione linguistica IELTS Academic C1.",
+        certSub: "Certificazioni ufficiali Dassault Systèmes, micro-credenziali Rome Technopole / Tor Vergata, MathWorks e IELTS Academic C1.",
         bgEyebrow: "Formazione & Competenze",
         bgTitle: "Percorso accademico e competenze tecniche",
         bgSub: "Solida preparazione in costruzione di macchine, meccanica computazionale e progettazione assistita, integrata da strumenti di programmazione e manifattura additiva.",
@@ -174,7 +174,7 @@ window.PORTFOLIO_DATA = {
         projSub: "Selected work spanning MSc & BSc theses, industry collaborations, computational mechanics, and personal 3D/embedded engineering prototypes. Click any card for the full case study.",
         certEyebrow: "Verified Credentials & Languages",
         certTitle: "Software & Language Certifications",
-        certSub: "Official Dassault Systèmes SolidWorks Associate certifications, MathWorks training certificates, and IELTS Academic Band 8 (C1).",
+        certSub: "Official Dassault Systèmes SolidWorks certifications, Rome Technopole / Tor Vergata FEM micro-credential, MathWorks certificates, and IELTS Academic Band 8 (C1).",
         bgEyebrow: "Education & Skills",
         bgTitle: "Academic background & technical skills",
         bgSub: "Strong foundation in machine design, computational mechanics, and CAE workflows, backed by scripting and additive manufacturing experience.",
@@ -446,6 +446,24 @@ window.PORTFOLIO_DATA = {
       },
       badge: { it: "Additive / DfAM", en: "Additive / DfAM" },
       pdf: "assets/certs/solidworks-cswa-additive.pdf"
+    },
+    {
+      id: "rome-technopole-apd-fem",
+      category: "sim",
+      logoClass: "technopole",
+      logoText: "UTV",
+      issuer: "Rome Technopole · Univ. Tor Vergata",
+      date: { it: "Micro-Credenziale · 14 ore", en: "Micro-Credential · 14 hours" },
+      title: {
+        it: "Advanced Product Design and Optimization using FEM (APD_FEM)",
+        en: "Advanced Product Design and Optimization using FEM (APD_FEM)"
+      },
+      desc: {
+        it: "Micro-credenziale sul trasferimento tecnologico (NextGenerationEU · Scuola IaD, Resp. Scientifico Prof. M. E. Biancolini) dedicata alla progettazione avanzata di prodotto e all'ottimizzazione strutturale mediante analisi FEM.",
+        en: "Technology-transfer micro-credential (NextGenerationEU · Tor Vergata University of Rome, Scientific Lead Prof. M. E. Biancolini) focused on advanced mechanical product design and structural optimization via Finite Element Analysis."
+      },
+      badge: { it: "FEM & Optimization", en: "FEM & Optimization" },
+      pdf: "assets/certs/rome-technopole-apd-fem.pdf"
     },
     {
       id: "matlab-fund",
