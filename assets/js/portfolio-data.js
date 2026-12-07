@@ -559,138 +559,142 @@ window.PORTFOLIO_DATA = {
       ],
       domainLabel: { it: "Tesi Magistrale · Ottimizzazione & FEM", en: "Master's Thesis · Optimization & FEM" },
       title: {
-        it: "Tesi Magistrale — Ottimizzazione termo-strutturale di PFC per reattori Tokamak con metamateriali spinodali",
-        en: "Master's Thesis — Thermo-Structural Optimization of Tokamak PFCs with Spinodal Metamaterials"
+        it: "Metamateriali spinodali in tungsteno per i componenti affacciati al plasma di un reattore Tokamak",
+        en: "Tungsten spinodal metamaterials for plasma-facing components of a Tokamak reactor"
       },
       short: {
-        it: "Tesi di Laurea Magistrale in Ingegneria Meccanica (110/110 e lode): pipeline multi-software automatica per minimizzare la conduttività termica di celle spinodali in tungsteno e verifica strutturale completa secondo normativa ITER SDC-IC.",
-        en: "Master's Thesis in Mechanical Engineering (110/110 summa cum laude): automated multi-software pipeline to minimize thermal conductivity of tungsten spinodal cells, followed by full-detail ITER SDC-IC structural verification."
+        it: "Tesi di Laurea Magistrale (110/110 e lode): pipeline automatica per ridurre la conduttività termica di celle spinodali in tungsteno e verifica strutturale secondo ITER SDC-IC.",
+        en: "Master's Thesis (110/110 cum laude): automated pipeline to lower the thermal conductivity of tungsten spinodal cells, with structural verification to ITER SDC-IC."
       },
-      tags: ["nTopology", "ANSYS APDL", "modeFRONTIER", "MATLAB", "Python"],
+      lead: {
+        it: "Un sottile strato di tungsteno poroso può proteggere il dissipatore in rame di un reattore a fusione dal calore del plasma. Ho costruito una pipeline automatica che progetta celle spinodali con la minima conduttività termica e ho verificato il componente completo secondo le norme ITER.",
+        en: "A thin layer of porous tungsten can shield the copper heat sink of a fusion reactor from plasma heat. I built an automated pipeline that designs spinodal cells with minimum thermal conductivity and verified the full component against ITER design rules."
+      },
+      tags: ["MATLAB", "nTopology", "Python", "ANSYS APDL", "modeFRONTIER"],
       kpis: [
-        { val: "−29% ÷ −84%", lbl: { it: "Riduzione conduttività ky vs cella di Kelvin (ρrel 0,3–0,7)", en: "Lower thermal conductivity ky vs. Kelvin cell (ρrel 0.3–0.7)" } },
-        { val: { it: "11,3–45,3", en: "11.3–45.3" }, lbl: { it: "Range ky [W/m·K] modulabile a ρrel = 0,5 via anisotropia", en: "Tunable ky [W/m·K] range at ρrel = 0.5 via anisotropy" } },
-        { val: "K1, K2, K3 < 1", lbl: { it: "Verifiche ITER SDC-IC superate (spinodale 5 mm, ρrel 0,5)", en: "ITER SDC-IC structural checks passed (5 mm spinodal, ρrel 0.5)" } },
-        { val: { it: "5 software", en: "5 tools" }, lbl: { it: "Workflow accoppiato MATLAB · nTop · Python · ANSYS · modeFRONTIER", en: "Coupled MATLAB · nTop · Python · ANSYS · modeFRONTIER loop" } }
+        { val: { it: "fino a −84%", en: "up to −84%" }, lbl: { it: "conduttività termica rispetto alla cella di Kelvin", en: "thermal conductivity vs. the Kelvin cell" } },
+        { val: { it: "11,3–45,3", en: "11.3–45.3" }, lbl: { it: "W/(m·K) ottenibili alla stessa densità relativa", en: "W/(m·K) achievable at the same relative density" } },
+        { val: { it: "K3 = 0,965", en: "K3 = 0.965" }, lbl: { it: "verifiche ITER SDC-IC superate (limite 1)", en: "ITER SDC-IC checks passed (limit 1)" } }
       ],
       meta: {
-        context: { it: "Tesi di Laurea Magistrale in Ingegneria Meccanica (Costruzione di Macchine)", en: "MSc Thesis in Mechanical Engineering (Machine Design)" },
+        context: { it: "Tesi di Laurea Magistrale in Ingegneria Meccanica, Costruzione di Macchine", en: "MSc Thesis in Mechanical Engineering, Machine Design" },
         period: { it: "2025 – Marzo 2026", en: "2025 – March 2026" },
-        partner: { it: "Rel. Ing. Valerio Belardi · Correl. Ing. Barbara Mandolesi, Prof. Francesco Vivio (Tor Vergata)", en: "Sup. Eng. Valerio Belardi · Co-sup. Eng. Barbara Mandolesi, Prof. Francesco Vivio (Tor Vergata)" },
-        role: { it: "Sviluppo completo: codice Cahn-Hilliard, omogenizzazione nTop, integrazione Python/APDL, ottimizzazione e FEM di dettaglio", en: "End-to-end work: Cahn-Hilliard generation, nTop homogenization, Python/APDL bridge, optimization & full-detail FEA" }
+        partner: { it: "Relatore Ing. Valerio Belardi · Correlatori Ing. Barbara Mandolesi, Prof. Francesco Vivio (Tor Vergata)", en: "Supervisor Eng. Valerio Belardi · Co-supervisors Eng. Barbara Mandolesi, Prof. Francesco Vivio (Tor Vergata)" },
+        partnerShort: { it: "Università di Roma Tor Vergata", en: "University of Rome Tor Vergata" },
+        role: { it: "Lavoro individuale: generazione delle celle, omogenizzazione, integrazione tra i software, ottimizzazione e verifiche FEM", en: "Individual work: cell generation, homogenization, software integration, optimization and FE verification" }
       },
       sections: [
         {
           id: "problema",
-          title: { it: "Contesto e sfida ingegneristica", en: "Context & Engineering Challenge" },
+          title: { it: "Il problema", en: "The problem" },
           paragraphs: {
             it: [
-              "Nei reattori a fusione nucleare a confinamento magnetico di tipo Tokamak (come ITER ed EU-DEMO), i Plasma Facing Components (PFC) e in particolare i limiter sacrificali devono proteggere il sottostrato raffreddato ad acqua in lega di rame (CuCrZr) dai flussi termici estremi generati dal plasma e dai transitori magnetici.",
-              "L'impiego di uno strato intermedio in tungsteno poroso/lattiginoso (realizzabile mediante LPBF) tra l'armatura in tungsteno pieno e il dissipatore in CuCrZr consente di modulare la trasmissione del calore verso il canale di raffreddamento. L'obiettivo della tesi è stato valutare e ottimizzare metamateriali a topologia spinodale rispetto alla più studiata cella di Kelvin, verificandone l'effettiva compatibilità strutturale secondo i criteri nucleari ITER SDC-IC."
+              "Nei reattori a fusione di tipo Tokamak, come ITER ed EU-DEMO, i componenti affacciati al plasma (PFC) ricevono flussi termici estremi. Un'armatura in tungsteno pieno protegge un dissipatore in lega di rame (CuCrZr) raffreddato ad acqua, che però deve restare sotto la sua temperatura limite.",
+              "Uno strato intermedio di tungsteno poroso, stampabile in LPBF, può fare da barriera termica controllata. La tesi confronta due famiglie di celle per questo strato: la cella di Kelvin, già studiata in letteratura, e le celle spinodali, la cui geometria si può rendere anisotropa per ostacolare il calore proprio nella direzione del flusso."
             ],
             en: [
-              "In magnetic-confinement Tokamak fusion reactors (such as ITER and EU-DEMO), Plasma Facing Components (PFCs) — particularly sacrificial limiters — must shield the water-cooled CuCrZr heatsink from extreme plasma heat fluxes and transient events.",
-              "Inserting a porous tungsten lattice interlayer (manufacturable via LPBF) between the dense tungsten armour and the CuCrZr cooling block acts as a tailored thermal barrier. This thesis investigated and optimized spinodal-topology metamaterials against a benchmark Kelvin lattice, validating full-component structural integrity against the ITER SDC-IC design code."
+              "In Tokamak fusion reactors such as ITER and EU-DEMO, plasma-facing components (PFCs) take extreme heat fluxes. A dense tungsten armour protects a water-cooled copper-alloy heat sink (CuCrZr), which must however stay below its temperature limit.",
+              "An interlayer of porous tungsten, printable by LPBF, can act as a controlled thermal barrier. The thesis compares two cell families for this layer: the Kelvin cell, already studied in the literature, and spinodal cells, whose geometry can be made anisotropic to hinder heat precisely along the flux direction."
             ]
           },
           figures: [
             {
               src: "assets/img/tesi/pfc_schema.png",
               caption: {
-                it: "Architettura stratificata del modulo PFC analizzato: armatura in tungsteno pieno (Dense W), strato isolante poroso (Porous W) e blocco dissipatore in CuCrZr con canale di raffreddamento Ø12 mm.",
-                en: "Layered architecture of the analyzed PFC module: dense tungsten armour, porous tungsten metamaterial interlayer, and CuCrZr heatsink with Ø12 mm cooling channel."
+                it: "Struttura del PFC analizzato: armatura in tungsteno pieno, strato poroso e dissipatore in CuCrZr con canale di raffreddamento da 12 mm.",
+                en: "Layout of the analysed PFC: dense tungsten armour, porous layer and CuCrZr heat sink with a 12 mm cooling channel."
               }
             }
           ]
         },
         {
           id: "metodologia",
-          title: { it: "Pipeline multi-software di ottimizzazione", en: "Automated Multi-Software Optimization Pipeline" },
+          title: { it: "Una pipeline automatica tra cinque software", en: "An automated pipeline across five tools" },
           paragraphs: {
             it: [
-              "Per esplorare sistematicamente lo spazio di design a parità di densità relativa (ρrel ∈ [0,3; 0,7]), è stato costruito un flusso completamente automatizzato orchestrato in modeFRONTIER:",
-              "La cella spinodale viene generata in MATLAB risolvendo numericamente l'equazione adimensionale di Cahn-Hilliard governata dai parametri (α, βx, βy, βz), che controllano l'anisotropia geometrica. La geometria viene poi importata in nTopology dove un Custom Block esegue l'omogenizzazione termica ortotropa al variare della temperatura. Uno script Python estrae il tensore di conduttività omogenizzata e genera automaticamente i comandi APDL per lanciare le analisi termiche su ANSYS Workbench. Lo stesso schema di ottimizzazione è stato replicato per una cella parametrica di Kelvin modellata in SolidWorks come riferimento."
+              "Per esplorare in modo sistematico le geometrie possibili, con densità relativa tra 0,3 e 0,7, ho costruito un ciclo di ottimizzazione gestito da modeFRONTIER. A ogni iterazione MATLAB genera una cella spinodale risolvendo l'equazione di Cahn-Hilliard: quattro parametri ne controllano forma e anisotropia.",
+              "La cella passa in nTopology, dove un blocco personalizzato calcola la conduttività termica equivalente nelle tre direzioni al variare della temperatura. Uno script Python legge questi valori e scrive i comandi APDL per l'analisi termica in ANSYS. Come riferimento ho ripetuto lo stesso schema su una cella di Kelvin parametrica modellata in SolidWorks."
             ],
             en: [
-              "To systematically explore the design space across relative densities ρrel ∈ [0.3, 0.7], a fully automated optimization workflow was built and orchestrated in modeFRONTIER:",
-              "Spinodal cells are generated in MATLAB by numerically solving the dimensionless Cahn-Hilliard equation parameterized by (α, βx, βy, βz) to control structural anisotropy. Each cell enters an nTopology Custom Block that computes temperature-dependent orthotropic thermal homogenization. A Python bridge parses the homogenized tensor and injects APDL material commands into ANSYS Workbench for thermal simulation. An equivalent workflow was implemented for a parametric SolidWorks Kelvin cell benchmark."
+              "To explore the possible geometries systematically, with relative density between 0.3 and 0.7, I built an optimization loop driven by modeFRONTIER. At each iteration MATLAB generates a spinodal cell by solving the Cahn-Hilliard equation: four parameters control its shape and anisotropy.",
+              "The cell moves to nTopology, where a custom block computes the equivalent thermal conductivity in the three directions as a function of temperature. A Python script reads these values and writes the APDL commands for the thermal analysis in ANSYS. As a benchmark I repeated the same loop on a parametric Kelvin cell modelled in SolidWorks."
             ]
           },
           bullets: {
             it: [
-              "Omogenizzazione termica validata confrontando il modello continuo equivalente con geometrie di pieno dettaglio in nTopology.",
-              "Generazione della mesh di volume del PFC completo direttamente in nTopology con controllo basato su campo scalare dell'edge length.",
-              "Separazione automatica dei materiali (Tungsteno / CuCrZr) sulla mesh importata in ANSYS tramite script APDL basato sulle coordinate di interfaccia."
+              "L'omogenizzazione è stata validata confrontando il modello equivalente con simulazioni sulla geometria completa.",
+              "La mesh di volume del PFC con il reticolo esplicito è stata generata direttamente in nTopology, con dimensione degli elementi controllata da un campo scalare.",
+              "In ANSYS uno script APDL assegna automaticamente tungsteno e CuCrZr agli elementi in base alla loro posizione."
             ],
             en: [
-              "Thermal homogenization verified against full-detail 3D explicit lattice simulations inside nTopology.",
-              "Full-detail PFC volume meshing built natively in nTopology using scalar-field edge-length refinement.",
-              "Automated material assignment (Tungsten vs. CuCrZr) on the unified volume mesh in ANSYS via coordinate-based APDL scripting."
+              "Homogenization was validated by comparing the equivalent model with simulations on the full geometry.",
+              "The PFC volume mesh with the explicit lattice was generated directly in nTopology, with element size driven by a scalar field.",
+              "In ANSYS an APDL script automatically assigns tungsten and CuCrZr to elements based on their position."
             ]
           },
           figures: [
             {
               src: "assets/img/tesi/ntop_homog.jpg",
               caption: {
-                it: "Workflow di omogenizzazione termica su cella spinodale in nTopology: mesh di volume, calcolo dei tensori ortotropi Kxx, Kyy, Kzz ed esportazione tabellare dipendente dalla temperatura.",
-                en: "Thermal homogenization workflow of a spinodal unit cell in nTopology: volume meshing, orthotropic conductivity extraction (Kxx, Kyy, Kzz), and temperature-dependent table export."
+                it: "Omogenizzazione termica di una cella spinodale in nTopology: mesh di volume e conduttività nelle tre direzioni.",
+                en: "Thermal homogenization of a spinodal cell in nTopology: volume mesh and conductivity in the three directions."
               }
             },
             {
               src: "assets/img/tesi/modefrontier_history.png",
               caption: {
-                it: "Storia delle 250 iterazioni in modeFRONTIER: convergenza di conduttività termica ky, densità relativa, anisotropia e parametri geometrici.",
-                en: "Optimization history over 250 modeFRONTIER iterations tracking thermal conductivity ky, relative density, anisotropy, and geometric variables."
+                it: "Storia delle 250 iterazioni in modeFRONTIER: conduttività, densità relativa e parametri geometrici.",
+                en: "History of the 250 modeFRONTIER iterations: conductivity, relative density and geometric parameters."
               }
             }
           ]
         },
         {
           id: "risultati",
-          title: { it: "Risultati termici e verifiche ITER SDC-IC", en: "Thermal Performance & ITER SDC-IC Structural Verification" },
+          title: { it: "Risultati", en: "Results" },
           paragraphs: {
             it: [
-              "Su tutto l'intervallo di densità relativa indagato [0,3–0,7], le celle spinodali ottimizzate hanno ottenuto conduttività termiche nella direzione del flusso termico (ky) inferiori del 29,4% fino all'84,2% rispetto alla cella di Kelvin ottimizzata. Inoltre, a parità di densità relativa ρrel = 0,5, la topologia spinodale consente di modulare ky nell'ampio intervallo [11,3 – 45,3] W/(m·K), superando il rigido legame tra densità e conduttività tipico della cella di Kelvin (40,5 W/(m·K)).",
-              "Le simulazioni termo-strutturali di pieno dettaglio (carico primario: pressione interna refrigerante 5 MPa; carico secondario: espansione termica differenziale) con linearizzazione degli stress lungo 5 path di ispezione hanno mostrato che spessori isolanti ≥ 6 mm amplificano le tensioni secondarie (K3 > 1) a causa del forte gradiente tra tungsteno e CuCrZr. Riducendo lo spessore dello strato spinodale a 5 mm (ρrel = 0,5), tutti i coefficienti ITER SDC-IC rientrano nei limiti di sicurezza (K1 ≤ 0,130, K2 ≤ 0,105, K3 ≤ 0,965 < 1), proteggendo il CuCrZr meglio della soluzione di riferimento e senza i legamenti ultra-sottili (< 100 μm) critici per la stampa LPBF riscontrati nella cella di Kelvin."
+              "Su tutto l'intervallo di densità studiato, le celle spinodali ottimizzate conducono nella direzione del flusso dal 29% all'84% in meno della cella di Kelvin ottimizzata. Inoltre, a parità di densità relativa (0,5), la conduttività si può scegliere tra 11,3 e 45,3 W/(m·K) cambiando solo la forma della cella, mentre la cella di Kelvin è legata a un unico valore (40,5 W/(m·K)).",
+              "Le simulazioni termo-strutturali del componente completo, con 5 MPa di pressione del refrigerante e le dilatazioni termiche differenziali, sono state verificate secondo ITER SDC-IC linearizzando le tensioni lungo cinque percorsi. Strati isolanti da 6 mm o più fanno superare il limite sulle tensioni secondarie (K3 > 1). Con uno strato spinodale da 5 mm tutti i coefficienti rientrano: K1 = 0,130, K2 = 0,105, K3 = 0,965. La cella spinodale evita anche i legamenti sotto i 100 μm della cella di Kelvin, critici da stampare in LPBF."
             ],
             en: [
-              "Across the entire relative density range [0.3–0.7], optimized spinodal cells achieved 29.4% to 84.2% lower through-thickness thermal conductivity (ky) than optimized Kelvin lattices. At fixed ρrel = 0.5, the spinodal parameterization tunes ky across [11.3 – 45.3] W/(m·K), overcoming the tight density-conductivity coupling of Kelvin cells (40.5 W/(m·K)).",
-              "Full-detail coupled thermo-structural FEA (primary load: 5 MPa internal coolant pressure; secondary load: thermal expansion mismatch) with stress linearization along 5 inspection paths showed that overly thick insulating layers (≥ 6 mm) trigger secondary stress exceedance (K3 > 1). With a 5 mm spinodal layer (ρrel = 0.5), all ITER SDC-IC ratios satisfy the code limits (K1 ≤ 0.130, K2 ≤ 0.105, K3 ≤ 0.965 < 1), achieving stronger thermal shielding of the CuCrZr substrate while avoiding the sub-100 μm high-stress ligaments observed in optimized Kelvin cells."
+              "Across the whole density range studied, optimized spinodal cells conduct 29% to 84% less along the flux direction than the optimized Kelvin cell. Moreover, at the same relative density (0.5), conductivity can be chosen between 11.3 and 45.3 W/(m·K) just by changing the cell shape, whereas the Kelvin cell is tied to a single value (40.5 W/(m·K)).",
+              "Thermo-structural simulations of the full component, with 5 MPa coolant pressure and differential thermal expansion, were checked against ITER SDC-IC by linearizing stresses along five paths. Insulating layers of 6 mm or more exceed the secondary stress limit (K3 > 1). With a 5 mm spinodal layer all ratios pass: K1 = 0.130, K2 = 0.105, K3 = 0.965. The spinodal cell also avoids the sub-100 μm ligaments of the Kelvin cell, which are critical to print by LPBF."
             ]
           },
           figures: [
             {
               src: "assets/img/tesi/conductivity_plot.png",
               caption: {
-                it: "Confronto della conduttività termica adimensionalizzata lungo la direzione del flusso termico al variare della densità relativa: la cella spinodale domina la cella di Kelvin sull'intero dominio.",
-                en: "Normalized through-thickness thermal conductivity vs. relative density: spinodal metamaterials outperform Kelvin cells across the entire range."
+                it: "Conduttività adimensionale nella direzione del flusso al variare della densità relativa: la cella spinodale resta sotto la cella di Kelvin su tutto l'intervallo.",
+                en: "Normalized conductivity along the flux direction versus relative density: the spinodal cell stays below the Kelvin cell over the whole range."
               }
             },
             {
               src: "assets/img/tesi/spinodale_thermal.png",
               caption: {
-                it: "Mappa di temperatura stazionaria sul modello PFC in pieno dettaglio con strato spinodale ottimizzato da 5 mm (ρrel = 0,5): conforme ai criteri primari e secondari ITER SDC-IC.",
-                en: "Steady-state temperature distribution on the full-detail PFC model with 5 mm optimized spinodal interlayer (ρrel = 0.5), passing all ITER SDC-IC primary & secondary stress checks."
+                it: "Temperatura stazionaria nel PFC completo con strato spinodale da 5 mm (densità relativa 0,5).",
+                en: "Steady-state temperature in the full PFC with a 5 mm spinodal layer (relative density 0.5)."
               }
             },
             {
               src: "assets/img/tesi/spinodale_cell.png",
               caption: {
-                it: "Vista 3D di una cella spinodale ottimizzata (ρrel = 0,5): distribuzione anisotropa dei vuoti progettata per ostacolare la conduzione lungo l'asse del flusso termico.",
-                en: "3D view of an optimized spinodal unit cell (ρrel = 0.5) showing anisotropic void architecture tailored to impede through-thickness heat conduction."
+                it: "Cella spinodale ottimizzata: i vuoti sono orientati per ostacolare la conduzione lungo la direzione del flusso.",
+                en: "Optimized spinodal cell: voids are oriented to hinder conduction along the flux direction."
               }
             }
           ]
         },
         {
           id: "lezioni",
-          title: { it: "Competenze e valore del lavoro", en: "Key Takeaways & Engineering Value" },
+          title: { it: "Cosa ho imparato", en: "What I learned" },
           paragraphs: {
             it: [
-              "Il lavoro ha dimostrato come accoppiare modellazione implicita, calcolo scientifico e ottimizzazione automatizzata per affrontare problemi multifisici estremi, tenendo sempre insieme prestazioni numeriche, criteri normativi reali (ITER SDC-IC) e vincoli tecnologici della manifattura additiva LPBF su tungsteno puro."
+              "Collegare generazione geometrica, omogenizzazione, simulazione e ottimizzazione in un unico ciclo automatico mi ha insegnato a progettare un flusso di lavoro, non solo un componente. E a tenere insieme tre vincoli che spesso tirano in direzioni diverse: prestazione termica, norme strutturali nucleari e fattibilità della stampa in tungsteno."
             ],
             en: [
-              "This project proved how implicit geometry, scientific computing, and automated optimization can be coupled to solve extreme multiphysics problems while balancing numerical performance, nuclear structural codes (ITER SDC-IC), and LPBF manufacturability constraints for pure tungsten."
+              "Linking geometry generation, homogenization, simulation and optimization in a single automated loop taught me to design a workflow, not just a component. And to balance three constraints that often pull in different directions: thermal performance, nuclear structural rules and the feasibility of printing tungsten."
             ]
           }
         }
@@ -714,112 +718,116 @@ window.PORTFOLIO_DATA = {
       ],
       domainLabel: { it: "Termica & CFD · Turbomacchine", en: "Thermal & CFD · Turbomachinery" },
       title: {
-        it: "Dimensionamento e ottimizzazione di una turbina radiale criogenica a elio (con OMIQ srl)",
-        en: "Cryogenic Radial Helium Turbine Sizing & Tip-Loss Optimization (with OMIQ srl)"
+        it: "Turbina radiale criogenica a elio per la liquefazione dell'idrogeno",
+        en: "Cryogenic radial helium turbine for hydrogen liquefaction"
       },
       short: {
-        it: "Progettazione 1D in MATLAB e ottimizzazione CFD 3D (CFturbo, ANSYS CFX, Simerics MP+) di un turboespansore a 150.000 rpm per la liquefazione domestica di idrogeno, con geometria blade-tip anti-leakage.",
-        en: "1D MATLAB sizing and 3D real-gas CFD optimization (CFturbo, ANSYS CFX, Simerics MP+) of a 150,000 rpm helium turboexpander for hydrogen liquefaction, featuring anti-leakage blade tip winglets."
+        it: "Dimensionamento 1D in MATLAB e CFD 3D (CFturbo, ANSYS CFX, Simerics MP+) di un turboespansore a 150.000 giri/min, con apice palare modificato contro i trafilamenti.",
+        en: "1D MATLAB sizing and 3D CFD (CFturbo, ANSYS CFX, Simerics MP+) of a 150,000 rpm turboexpander, with a modified blade tip against leakage."
+      },
+      lead: {
+        it: "Nei piccoli impianti di liquefazione dell'idrogeno, il turboespansore a elio è il cuore del ciclo e i trafilamenti all'apice delle pale pesano per circa il 40% delle perdite. Con OMIQ srl abbiamo dimensionato la turbina in MATLAB, l'abbiamo ottimizzata in CFD e abbiamo provato un apice palare con cavità e winglet.",
+        en: "In small hydrogen liquefaction plants the helium turboexpander is the heart of the cycle, and leakage over the blade tips accounts for about 40% of the losses. With OMIQ srl we sized the turbine in MATLAB, optimized it with CFD and tested a blade tip with a cavity and winglets."
       },
       tags: ["MATLAB", "CFturbo", "ANSYS CFX", "Simerics MP+", "Fusion 360"],
       kpis: [
-        { val: { it: "150 000 rpm", en: "150,000 rpm" }, lbl: { it: "Velocità di rotazione (ωs = 0,618 su Baljé)", en: "Rotational speed (Baljé ωs = 0.618)" } },
-        { val: { it: "91,01%", en: "91.01%" }, lbl: { it: "Efficienza isentropica ηTT,is (CFD ottimizzata)", en: "Peak total-to-total isentropic efficiency ηTT,is" } },
-        { val: { it: "−1,4%", en: "−1.4%" }, lbl: { it: "Riduzione Pressure Loss Coefficient (blade tip)", en: "Total pressure loss coefficient reduction (tip mod)" } },
-        { val: { it: "79,4 K", en: "79.4 K" }, lbl: { it: "Temperatura ingresso elio criogenico (8 bar)", en: "Cryogenic helium inlet temperature (8 bar)" } }
+        { val: { it: "91,0%", en: "91.0%" }, lbl: { it: "rendimento isentropico total-to-total in CFD", en: "total-to-total isentropic efficiency in CFD" } },
+        { val: { it: "150.000", en: "150,000" }, lbl: { it: "giri/min, 8,65 kW all'albero", en: "rpm, 8.65 kW shaft power" } },
+        { val: { it: "−1,4%", en: "−1.4%" }, lbl: { it: "coefficiente di perdita con l'apice modificato", en: "loss coefficient with the modified tip" } }
       ],
       meta: {
-        context: { it: "Progetto Fluid Machinery Design & Modeling in collaborazione con OMIQ srl", en: "Fluid Machinery Design & Modeling Project with OMIQ srl" },
+        context: { it: "Corso di Fluid Machinery Design & Modeling, progetto di gruppo (3 studenti)", en: "Fluid Machinery Design & Modeling course, group project (3 students)" },
         period: { it: "Giugno 2025", en: "June 2025" },
-        partner: { it: "Collaborazione industriale con OMIQ srl · Team di 3 ingegneri (Tor Vergata)", en: "Industrial collaboration with OMIQ srl · 3-engineer team (Tor Vergata)" },
-        role: { it: "Codice 1D MATLAB, generazione CFturbo, modifica parametrica blade-tip in Fusion 360 e campagne CFD ANSYS CFX / Simerics MP+", en: "1D MATLAB sizing code, CFturbo geometry, parametric Fusion 360 tip modification, and ANSYS CFX / Simerics MP+ CFD campaigns" }
+        partner: { it: "OMIQ srl · Università di Roma Tor Vergata", en: "OMIQ srl · University of Rome Tor Vergata" },
+        partnerShort: { it: "con OMIQ srl", en: "with OMIQ srl" },
+        role: { it: "Codice di dimensionamento 1D, geometria in CFturbo, modifica dell'apice in Fusion 360, simulazioni CFD", en: "1D sizing code, CFturbo geometry, tip modification in Fusion 360, CFD simulations" }
       },
       sections: [
         {
           id: "problema",
-          title: { it: "Il problema: efficienza nei cicli di liquefazione H₂", en: "The Problem: Efficiency in H₂ Liquefaction Cycles" },
+          title: { it: "Il problema", en: "The problem" },
           paragraphs: {
             it: [
-              "La liquefazione dell'idrogeno è energeticamente onerosa (fino a 13,8 kWh/kg LH₂). Nei cicli criogenici domestici senza azoto liquido esterno (100 L/h), il turboespansore a elio è un componente chiave e le perdite per trafilamento tra apice palare e cassa (tip leakage) pesano per circa il 40% delle perdite energetiche totali nelle turbine radiali centripete.",
-              "Il progetto, condotto in collaborazione con OMIQ srl, si è focalizzato sul primo dei due stadi di espansione in serie (Tin = 79,4 K, pin = 0,80 MPa, pout = 0,46 MPa, ṁ = 0,127 kg/s), confrontando approcci di dimensionamento e introducendo una modifica geometrica dell'apice palare per sopprimere il flusso di leakage."
+              "Liquefare l'idrogeno costa molta energia, fino a 13,8 kWh per kg. In un impianto domestico da 100 L/h senza azoto liquido esterno, il freddo viene prodotto espandendo elio in turbine radiali. In queste macchine il gioco tra apice delle pale e cassa lascia passare una parte del flusso senza fare lavoro: circa il 40% delle perdite totali.",
+              "Il progetto, svolto con OMIQ srl, riguarda il primo dei due stadi di espansione: elio a 79,4 K, da 0,80 a 0,46 MPa, con una portata di 0,127 kg/s. Gli obiettivi erano due: confrontare diversi approcci di dimensionamento e provare una geometria dell'apice che riduca il trafilamento."
             ],
             en: [
-              "Hydrogen liquefaction is energy-intensive (up to 13.8 kWh/kg LH₂). In small-scale domestic cycles without external liquid nitrogen (100 L/h), the helium turboexpander is critical, and rotor tip-clearance leakage accounts for roughly 40% of total expansion losses in centripetal radial turbines.",
-              "Carried out in collaboration with OMIQ srl, this study focused on the first of two in-series helium expanders (Tin = 79.4 K, pin = 0.80 MPa, pout = 0.46 MPa, ṁ = 0.127 kg/s), comparing preliminary sizing strategies and evaluating a novel blade-tip geometry designed to suppress tip leakage."
+              "Liquefying hydrogen takes a lot of energy, up to 13.8 kWh per kg. In a 100 L/h domestic plant without external liquid nitrogen, cold is produced by expanding helium in radial turbines. In these machines the clearance between blade tips and casing lets part of the flow through without doing work: about 40% of the total losses.",
+              "The project, carried out with OMIQ srl, covers the first of the two expansion stages: helium at 79.4 K, from 0.80 to 0.46 MPa, with a mass flow of 0.127 kg/s. There were two goals: compare different sizing approaches and test a tip geometry that reduces leakage."
             ]
           }
         },
         {
           id: "metodologia",
-          title: { it: "Workflow 1D → CAD 3D → CFD gas reale", en: "1D Sizing → 3D CAD → Real-Gas CFD Workflow" },
+          title: { it: "Dal dimensionamento 1D alla CFD", en: "From 1D sizing to CFD" },
           paragraphs: {
             it: [
-              "È stato implementato un codice iterativo in MATLAB basato sul diagramma di Baljé e sui modelli empirici di perdita di Rodgers, Wasserbauer-Glassman, Baines e Meroni, convergendo su 150.000 rpm (P = 8,89 kW, D1 = 37,8 mm).",
-              "Le geometrie tridimensionali (versione nativa CFturbo vs versione guidata dai parametri MATLAB e variante a numero pale statore ottimizzato) sono state meshato in ANSYS TurboGrid (~4 milioni di elementi strutturati per canale periodico, growth ratio < 1,2) e simulate in ANSYS CFX con tabelle RGP per elio gas reale e modello di turbolenza SST k-ω.",
-              "Per mitigare le perdite al tip, è stata modellata in Fusion 360 una cavità centrale affiancata da due winglet simmetrici (larghezza cavità 3% e winglet 1,85% dello span medio) poi validata in regime stazionario e transitorio su Simerics MP+ con librerie CoolProp."
+              "Abbiamo scritto un codice iterativo in MATLAB basato sul diagramma di Baljé e sui modelli di perdita di Rodgers, Wasserbauer-Glassman, Baines e Meroni. Il punto di progetto scelto è 150.000 giri/min, con 8,89 kW e un diametro di ingresso rotore di 37,8 mm.",
+              "Abbiamo poi confrontato tre geometrie 3D: quella proposta da CFturbo, quella guidata dal codice MATLAB e una variante con un numero ottimizzato di pale statoriche. Le mesh strutturate (circa 4 milioni di elementi per canale) sono state create in ANSYS TurboGrid e risolte in ANSYS CFX con proprietà di gas reale per l'elio e modello di turbolenza SST k-ω.",
+              "Per ridurre il trafilamento abbiamo modellato in Fusion 360 una cavità centrale sull'apice con due winglet laterali, larghe rispettivamente il 3% e l'1,85% dell'altezza media della pala. La geometria è stata verificata in Simerics MP+, in stazionario e in transitorio."
             ],
             en: [
-              "An iterative MATLAB sizing code was developed using Baljé's chart and empirical loss correlations (Rodgers, Wasserbauer-Glassman, Baines, Meroni), selecting 150,000 rpm (P = 8.89 kW, D1 = 37.8 mm).",
-              "3D geometries (CFturbo default, MATLAB-driven geometry, and reduced-stator-blade variant) were meshed in ANSYS TurboGrid (~4M structured elements per periodic passage, growth ratio < 1.2) and solved in ANSYS CFX with real-gas RGP helium tables and the SST k-ω turbulence model.",
-              "To curb tip-clearance leakage, a parametric central cavity with symmetric side winglets (cavity width 3% and winglet width 1.85% of mean blade span) was swept in Fusion 360 and validated via steady and transient CFD in Simerics MP+ using CoolProp fluid properties."
+              "We wrote an iterative MATLAB code based on Baljé's chart and on the loss models of Rodgers, Wasserbauer-Glassman, Baines and Meroni. The chosen design point is 150,000 rpm, with 8.89 kW and a rotor inlet diameter of 37.8 mm.",
+              "We then compared three 3D geometries: the one proposed by CFturbo, the one driven by the MATLAB code, and a variant with an optimized number of stator blades. Structured meshes (about 4 million elements per passage) were built in ANSYS TurboGrid and solved in ANSYS CFX with real-gas helium properties and the SST k-ω turbulence model.",
+              "To reduce leakage we modelled in Fusion 360 a central cavity on the tip with two side winglets, 3% and 1.85% of the mean blade height wide respectively. The geometry was checked in Simerics MP+, both steady and transient."
             ]
           },
           figures: [
             {
               src: "assets/img/turbina/rotor_cad.png",
               caption: {
-                it: "Dominio fluido 3D del rotore radiale criogenico importato in Simerics MP+ per l'analisi dei trafilamenti all'apice palare.",
-                en: "3D fluid domain of the cryogenic radial turbine rotor imported into Simerics MP+ for tip-leakage CFD analysis."
+                it: "Dominio fluido del rotore in Simerics MP+ per l'analisi del trafilamento all'apice.",
+                en: "Rotor fluid domain in Simerics MP+ for the tip leakage analysis."
               }
             },
             {
               src: "assets/img/turbina/pressure_cfd.png",
               caption: {
-                it: "Distribuzione meridionale della pressione statica in ANSYS CFX (da 8,2 bar a 4,6 bar) lungo lo stadio statore-rotore ottimizzato.",
-                en: "Meridional static pressure contour in ANSYS CFX (8.2 bar to 4.6 bar) through the optimized stator-rotor stage."
+                it: "Pressione statica nel piano meridiano in ANSYS CFX, da 8,2 a 4,6 bar attraverso statore e rotore.",
+                en: "Static pressure on the meridional plane in ANSYS CFX, from 8.2 to 4.6 bar through stator and rotor."
               }
             }
           ]
         },
         {
           id: "risultati",
-          title: { it: "Risultati fluidodinamici e riduzione delle perdite", en: "Aerodynamic Results & Loss Reduction" },
+          title: { it: "Risultati", en: "Results" },
           paragraphs: {
             it: [
-              "La configurazione combinata (parametri principali dal codice MATLAB con numero di pale ottimizzato) ha raggiunto le migliori prestazioni in ANSYS CFX: ηTT,is = 91,01%, ηTS,is = 88,17% e potenza all'albero di 8,65 kW.",
-              "Il confronto diretto su Simerics MP+ tra apice palare originale e modificato con cavità + winglet ha dimostrato una riduzione dell'1,4% del coefficiente di perdita di pressione totale (PLC da 2,007 a 1,978) e un calo dell'entropia media di 21 J/(kg·K) (−0,12%). Le linee di flusso hanno confermato la formazione di strutture vorticose controllate all'interno della cavità capaci di creare una barriera fluidodinamica al flusso di trafilamento."
+              "La configurazione migliore unisce le dimensioni principali del codice MATLAB al numero di pale ottimizzato: in ANSYS CFX raggiunge un rendimento isentropico del 91,0% total-to-total e dell'88,2% total-to-static, con 8,65 kW all'albero.",
+              "In Simerics MP+ l'apice con cavità e winglet riduce il coefficiente medio di perdita di pressione totale dell'1,4% (da 2,007 a 1,978) e l'entropia media di 21 J/(kg·K). Le linee di flusso mostrano vortici stabili dentro la cavità, che fanno da barriera al flusso che scavalca la pala."
             ],
             en: [
-              "The hybrid configuration (MATLAB main dimensions combined with optimized blade count) delivered the highest ANSYS CFX performance: ηTT,is = 91.01%, ηTS,is = 88.17%, and 8.65 kW shaft power.",
-              "Head-to-head Simerics MP+ simulations showed that the modified cavity+winglet blade tip reduced the average total pressure loss coefficient by 1.4% (2.007 → 1.978) and decreased mean entropy by 21 J/(kg·K) (−0.12%). Streamline visualizations verified controlled vortical structures inside the tip cavity acting as a fluidic barrier against cross-tip leakage."
+              "The best configuration combines the main dimensions from the MATLAB code with the optimized blade count: in ANSYS CFX it reaches 91.0% total-to-total and 88.2% total-to-static isentropic efficiency, with 8.65 kW shaft power.",
+              "In Simerics MP+ the tip with cavity and winglets reduces the mean total pressure loss coefficient by 1.4% (from 2.007 to 1.978) and mean entropy by 21 J/(kg·K). Streamlines show stable vortices inside the cavity, acting as a barrier to the flow crossing over the blade."
             ]
           },
           figures: [
             {
               src: "assets/img/turbina/velocity_cfd.png",
               caption: {
-                it: "Mappa di velocità e vettori nel piano palare (ANSYS CFX): flusso regolare nello statore e contenimento delle scie nel rotore modificato.",
-                en: "Blade-to-blade velocity contours and vectors in ANSYS CFX highlighting smooth stator acceleration and controlled rotor wakes."
+                it: "Velocità nel piano interpalare in ANSYS CFX.",
+                en: "Blade-to-blade velocity in ANSYS CFX."
               }
             },
             {
               src: "assets/img/turbina/entropy_cfd.png",
               caption: {
-                it: "Distribuzione dell'entropia specifica: espansione quasi isentropica nello statore e localizzazione delle perdite viscose sul lato in depressione del rotore.",
-                en: "Specific entropy contour showing near-isentropic stator flow and localized viscous losses along the rotor suction side."
+                it: "Entropia specifica: espansione quasi isentropica nello statore, perdite concentrate sul lato in depressione del rotore.",
+                en: "Specific entropy: nearly isentropic expansion in the stator, losses concentrated on the rotor suction side."
               }
             }
           ]
         },
         {
           id: "lezioni",
-          title: { it: "Cosa ho imparato", en: "Key Takeaways" },
+          title: { it: "Cosa ho imparato", en: "What I learned" },
           paragraphs: {
             it: [
-              "Il confronto critico tra codice 1D empirico (ηTT,is = 84,56%) e CFD 3D (~90–91%) ha chiarito quanto pesino le ipotesi di dominio (come l'esclusione dei trafilamenti sul mozzo in CFD): comprendere i limiti di ciascun modello è essenziale quanto saper far convergere una mesh da 4 milioni di celle."
+              "Il codice 1D prevedeva un rendimento dell'84,6%, la CFD circa il 90–91%. Capire da dove viene la differenza, per esempio il trafilamento sul mozzo che la CFD non includeva, mi ha insegnato che conoscere le ipotesi di un modello conta quanto farlo convergere."
             ],
             en: [
-              "Reconciling the 1D empirical prediction (ηTT,is = 84.56%) against 3D CFD (~90–91%) highlighted the impact of domain assumptions (such as omitting hub leakage in CFD): understanding model fidelity boundaries is just as critical as converging a 4-million-cell mesh."
+              "The 1D code predicted 84.6% efficiency, CFD about 90–91%. Understanding where the gap comes from, for example hub leakage that the CFD did not include, taught me that knowing a model's assumptions matters as much as making it converge."
             ]
           }
         }
@@ -843,126 +851,148 @@ window.PORTFOLIO_DATA = {
       ],
       domainLabel: { it: "Ottimizzazione & FEM · Automotive", en: "Optimization & FEM · Automotive" },
       title: {
-        it: "Ottimizzazione strutturale e a fatica di un pistone 150cc 3V Liberty (con Piaggio)",
-        en: "Multi-Method Structural & Fatigue Optimization of a 150cc Engine Piston (with Piaggio)"
+        it: "Ottimizzazione a fatica del pistone di un motore Piaggio 150cc",
+        en: "Fatigue-driven optimization of a Piaggio 150cc engine piston"
       },
       short: {
         it: "Confronto tra ottimizzazione topologica, di forma e mesh morphing RBF Morph (BGM) su un pistone in lega di alluminio Piaggio, con codice MATLAB custom per verifica a fatica multi-loadcase secondo Goodman e normativa FKM.",
         en: "Benchmark of topology, shape, and RBF Morph (BGM) optimization on a Piaggio 150cc aluminum piston, paired with custom MATLAB multi-loadcase fatigue verification (Goodman, Wöhler, FKM)."
       },
-      tags: ["ANSYS Mechanical", "RBF Morph / BGM", "MATLAB", "Fatigue / FKM", "APDL"],
+      lead: {
+        it: "Il pistone del Liberty 150cc lavora a fatica sotto pressione dei gas e forze d'inerzia fino a 9000 giri/min. Abbiamo scritto un codice MATLAB per verificarlo su tutto il ciclo motore e confrontato tre metodi di ottimizzazione: il migliore ha dimezzato il picco di tensione senza cambiare la massa.",
+        en: "The Liberty 150cc piston is fatigue-loaded by gas pressure and inertia forces up to 9000 rpm. We wrote a MATLAB code to check it over the full engine cycle and compared three optimization methods: the best one halved the peak stress without changing the mass."
+      },
+      tags: ["ANSYS Mechanical", "APDL", "RBF Morph / BGM", "MATLAB"],
       kpis: [
-        { val: { it: "−51,7%", en: "−51.7%" }, lbl: { it: "Riduzione picco Von Mises (40,4 → 19,5 MPa, RBF Stress)", en: "Peak Von Mises stress drop (40.4 → 19.5 MPa, RBF Stress)" } },
-        { val: { it: "+71,8%", en: "+71.8%" }, lbl: { it: "Incremento Safety Factor fatica sul bottom (1,70 → 2,92)", en: "Bottom fatigue safety factor gain (1.70 → 2.92)" } },
-        { val: { it: "−13,6%", en: "−13.6%" }, lbl: { it: "Riduzione massa variante leggera (82,2 → 71,1 g, RBF Mass)", en: "Mass reduction in lightweight variant (82.2 → 71.1 g)" } },
-        { val: { it: "5 load-case", en: "5 load cases" }, lbl: { it: "Inviluppo nodale fatica custom in MATLAB (ciclo 720°)", en: "Custom MATLAB nodal fatigue envelope across 720° cycle" } }
+        { val: { it: "−52%", en: "−52%" }, lbl: { it: "picco di tensione (da 40,4 a 19,5 MPa)", en: "peak stress (40.4 → 19.5 MPa)" } },
+        { val: { it: "1,70 → 2,92", en: "1.70 → 2.92" }, lbl: { it: "coefficiente di sicurezza a fatica minimo", en: "minimum fatigue safety factor" } },
+        { val: { it: "−14%", en: "−14%" }, lbl: { it: "massa nella variante alleggerita", en: "mass in the lightweight variant" } }
       ],
       meta: {
-        context: { it: "Corso di Tecnica delle Costruzioni Meccaniche in collaborazione con Piaggio & C.", en: "Mechanical Construction Engineering Project in collaboration with Piaggio & C." },
-        period: { it: "Gennaio 2025", en: "January 2025" },
-        partner: { it: "Piaggio & C. · Prof. Ing. Marco Evangelos Biancolini (Tor Vergata)", en: "Piaggio & C. · Prof. Marco Evangelos Biancolini (Tor Vergata)" },
-        role: { it: "Analisi FEM dei contatti e delle singolarità, codice MATLAB per fatica FKM/Goodman, campagne di ottimizzazione e confronto finale", en: "Contact FEA & singularity mitigation, custom MATLAB FKM/Goodman fatigue solver, optimization studies & benchmark" }
+        context: { it: "Corso di Tecnica delle Costruzioni Meccaniche, progetto di gruppo (5 studenti)", en: "Machine Design course, group project (5 students)" },
+        period: { it: "Dicembre 2024 – Gennaio 2025", en: "December 2024 – January 2025" },
+        partner: { it: "Piaggio & C. · Prof. Marco Evangelos Biancolini (Tor Vergata)", en: "Piaggio & C. · Prof. Marco Evangelos Biancolini (Tor Vergata)" },
+        partnerShort: { it: "con Piaggio & C.", en: "with Piaggio & C." },
+        role: { it: "Gestione delle singolarità di contatto, codice MATLAB per la verifica a fatica, confronto finale tra le configurazioni", en: "Contact singularity handling, MATLAB fatigue code, final comparison of the configurations" }
       },
       sections: [
         {
           id: "problema",
-          title: { it: "Obiettivo e criticità modellistiche", en: "Objective & Modeling Challenges" },
+          title: { it: "Il problema", en: "The problem" },
           paragraphs: {
             it: [
-              "L'ottimizzazione del pistone di un motore termico 4 tempi (Piaggio 150cc 3V Liberty, lega di alluminio, massa iniziale 82,24 g) richiede di bilanciare leggerezza e vita a fatica ad alto numero di cicli sotto carichi combinati di pressione gas e inerzia a 6500–9000 rpm.",
-              "Il modello FEM di assieme (cilindro, pistone, spinotto, biella) con contatti diretti mesh-to-mesh ha presentato due sfide concrete: la gestione delle singolarità numeriche a fine contatto spinotto-pistone (affrontate via regressione lineare lungo ascissa curvilinea) e il limite del Fatigue Tool nativo di ANSYS Mechanical, che gestisce al massimo 2 condizioni di carico nella stessa geometria impedendo di variare l'angolo di biella lungo i 5 load-case critici del ciclo a 720°."
+              "Il pistone del Piaggio Liberty 150cc 3V è in lega di alluminio e pesa 82,2 g. Ad ogni ciclo riceve la spinta dei gas sul cielo e le forze d'inerzia del manovellismo: a 6500–9000 giri/min sono decine di milioni di cicli, quindi il dimensionamento è governato dalla fatica ad alto numero di cicli.",
+              "Partendo dai risultati della simulazione multibody forniti da Piaggio, abbiamo costruito in ANSYS Mechanical il modello dell'assieme pistone, spinotto e biella. Le forze d'inerzia sono state applicate con comandi APDL e i contatti sono stati modellati direttamente tra le mesh. Questa scelta genera picchi di tensione fittizi al bordo del contatto spinotto-pistone, che non spariscono infittendo la mesh: li abbiamo corretti estrapolando linearmente le tensioni dalla zona affidabile, lungo un'ascissa curvilinea."
             ],
             en: [
-              "Optimizing a 4-stroke internal combustion engine piston (Piaggio 150cc 3V Liberty, aluminum alloy, baseline mass 82.24 g) requires balancing mass savings against high-cycle fatigue life under combined gas-pressure and inertial loads at 6500–9000 rpm.",
-              "The full crank-mechanism contact FEA model raised two real engineering hurdles: numerical contact singularities at the wrist-pin interface (resolved via linear stress extrapolation along a curvilinear path) and ANSYS Mechanical's built-in Fatigue Tool limitation to 2 static load cases sharing one fixed geometry, preventing connecting-rod angle updates across the 5 critical crank-angle load cases."
+              "The Piaggio Liberty 150cc 3V piston is made of aluminum alloy and weighs 82.2 g. Every cycle it takes the gas pressure on the crown and the inertia forces of the crank mechanism: at 6500–9000 rpm that means tens of millions of cycles, so the design is driven by high-cycle fatigue.",
+              "Starting from the multibody results provided by Piaggio, we built the piston, pin and connecting-rod assembly in ANSYS Mechanical. Inertia forces were applied through APDL commands and contacts were modeled directly between meshes. This creates spurious stress peaks at the edge of the pin contact that do not go away with mesh refinement: we corrected them by linearly extrapolating stresses from the reliable region along a curvilinear path."
             ]
           },
           figures: [
             {
               src: "assets/img/piaggio/piston_assembly.jpg",
               caption: {
-                it: "Modello strutturale di assieme pistone-spinotto-biella in ANSYS Mechanical con carichi di pressione sul cielo e forze di massa apparenti tramite comandi APDL.",
-                en: "Piston-pin-conrod structural FEA assembly in ANSYS Mechanical with crown pressure and APDL inertial body forces."
+                it: "Modello FEM dell'assieme pistone, spinotto e biella in ANSYS Mechanical, con pressione sul cielo e forze d'inerzia applicate via APDL.",
+                en: "FE model of the piston, pin and connecting-rod assembly in ANSYS Mechanical, with crown pressure and inertia forces applied via APDL."
               }
             }
           ]
         },
         {
-          id: "metodologia",
-          title: { it: "Codice MATLAB a fatica (FKM) & 3 strategie di ottimizzazione", en: "Custom MATLAB Fatigue Solver (FKM) & 3 Optimization Methods" },
+          id: "fatica",
+          title: { it: "Un codice MATLAB per la verifica a fatica", en: "A MATLAB code for the fatigue check" },
           paragraphs: {
             it: [
-              "Per superare il limite del tool nativo, è stato scritto un codice MATLAB che importa le tensioni di Von Mises con segno da tutte e 5 le simulazioni indipendenti (ognuna con l'angolo di biella reale), calcola l'inviluppo min/max nodo per nodo, azzera cautelativamente la tensione media di compressione, applica il criterio di Goodman e la curva di Wöhler e corregge il limite a fatica locale secondo la normativa tedesca FKM (estraendo il gradiente ortogonale dello stress lungo una path interna all'hotspot).",
-              "Successivamente il pistone è stato ottimizzato e confrontato con tre metodologie distinte: (1) Ottimizzazione Topologica con ricostruzione CAD, (2) Ottimizzazione di Forma e (3) Mesh Morphing diretto con RBF Morph guidato dal Biological Growth Method (BGM), declinato sia in modalità riduzione picchi di stress sia in modalità riduzione massa."
+              "Abbiamo individuato cinque condizioni di carico critiche lungo il ciclo di 720°: accelerazione massima e minima del pistone, reazione massima e minima del cilindro e pressione massima dei gas. Il Fatigue Tool di ANSYS però accetta solo due condizioni di carico, che devono anche condividere la stessa geometria. Non si può quindi aggiornare l'angolo di biella, e la coppia di casi scelta non è detto che rappresenti il ciclo reale di ogni nodo.",
+              "Per questo abbiamo scritto un codice MATLAB che legge le tensioni di Von Mises con segno dalle cinque simulazioni, ciascuna con il proprio angolo di biella, e ricava per ogni nodo la tensione massima e minima del ciclo. Da queste calcola tensione media e alternata, porta il punto sul diagramma di Goodman (trascurando a favore di sicurezza la tensione media di compressione) e ottiene coefficiente di sicurezza e vita dalla curva di Wöhler della lega.",
+              "Il limite di fatica è corretto secondo la normativa FKM per tensioni locali. Il gradiente di tensione che serve al fattore di supporto è stato estratto lungo un percorso ortogonale alla superficie nel punto più sollecitato."
             ],
             en: [
-              "To overcome the native tool constraint, a custom MATLAB post-processor was written to ingest signed Von Mises stresses across all 5 independent load cases (each with its true connecting-rod angle), compute node-by-node min/max cycles, conservatively clamp compressive mean stresses, apply Goodman & Wöhler criteria, and scale the local endurance limit via the German FKM guideline using the subsurface stress gradient extracted along an orthogonal hotspot path.",
-              "Three optimization paradigms were then benchmarked head-to-head: (1) Topology Optimization with CAD reconstruction, (2) Shape Optimization, and (3) meshless RBF Morph driven by the Biological Growth Method (BGM) in both peak-stress reduction and mass-minimization modes."
+              "We identified five critical load cases along the 720° cycle: maximum and minimum piston acceleration, maximum and minimum cylinder reaction, and peak gas pressure. ANSYS's Fatigue Tool, however, accepts only two load cases, which must also share the same geometry. The connecting-rod angle therefore cannot be updated, and the chosen pair of cases may not represent the real cycle at every node.",
+              "So we wrote a MATLAB code that reads signed Von Mises stresses from the five simulations, each with its own connecting-rod angle, and extracts the maximum and minimum stress of the cycle at every node. From these it computes mean and alternating stress, places the point on the Goodman diagram (conservatively neglecting compressive mean stress) and derives safety factor and life from the alloy's Wöhler curve.",
+              "The endurance limit is corrected with the FKM guideline for local stresses. The stress gradient needed for the support factor was extracted along a path normal to the surface at the most stressed point."
+            ]
+          },
+          figures: [
+            {
+              src: "assets/img/piaggio/loadcase_envelope.png",
+              caption: {
+                it: "Tensione di Von Mises con segno nelle cinque condizioni di carico lungo un ciclo completo (720° di manovella).",
+                en: "Signed Von Mises stress in the five load cases over a full cycle (720° of crank angle)."
+              }
+            },
+            {
+              src: "assets/img/piaggio/fkm_path.jpg",
+              caption: {
+                it: "Percorso ortogonale alla superficie usato per estrarre il gradiente di tensione richiesto dalla normativa FKM.",
+                en: "Path normal to the surface used to extract the stress gradient required by the FKM guideline."
+              }
+            }
+          ]
+        },
+        {
+          id: "ottimizzazione",
+          title: { it: "Tre metodi di ottimizzazione a confronto", en: "Three optimization methods compared" },
+          paragraphs: {
+            it: [
+              "Con lo stesso modello e lo stesso codice di verifica abbiamo confrontato tre approcci. L'ottimizzazione topologica toglie materiale dove serve meno, ma restituisce forme irregolari da ricostruire in CAD. L'ottimizzazione di forma modifica localmente la superficie esistente. Il mesh morphing con RBF Morph, guidato dal Biological Growth Method (BGM), sposta direttamente i nodi della mesh imitando il modo in cui ossa e alberi rinforzano le zone più sollecitate.",
+              "Il morphing ha un vantaggio pratico: la mesh modificata sostituisce quella originale mantenendo carichi e vincoli, senza ricostruire la geometria. Lo abbiamo usato con due obiettivi diversi, uno per ridurre il picco di tensione e uno per ridurre la massa a parità di picco."
+            ],
+            en: [
+              "With the same model and the same fatigue code we compared three approaches. Topology optimization removes material where it is least needed, but returns irregular shapes that have to be rebuilt in CAD. Shape optimization locally modifies the existing surface. Mesh morphing with RBF Morph, driven by the Biological Growth Method (BGM), moves the mesh nodes directly, mimicking how bones and trees reinforce their most stressed regions.",
+              "Morphing has a practical advantage: the modified mesh replaces the original one while keeping loads and constraints, with no geometry rebuild. We used it with two different goals, one to reduce peak stress and one to reduce mass at the same peak stress."
             ]
           },
           figures: [
             {
               src: "assets/img/piaggio/bgm_morphing.jpg",
               caption: {
-                it: "Applicazione del Biological Growth Method (BGM) tramite RBF Morph direttamente sulla mesh del pistone: affinamento continuo delle zone sottostanti senza ricostruzione CAD.",
-                en: "Biological Growth Method (BGM) applied via RBF Morph directly on the piston mesh, sculpting high-stress regions without CAD remodeling."
-              }
-            },
-            {
-              src: "assets/img/piaggio/fkm_path.jpg",
-              caption: {
-                it: "Estrazione in ANSYS Mechanical del gradiente di tensione lungo la path ortogonale interna all'hotspot per il calcolo del fattore di supporto secondo normativa FKM.",
-                en: "Subsurface stress gradient extraction along an orthogonal hotspot path in ANSYS Mechanical for German FKM fatigue support-factor scaling."
-              }
-            },
-            {
-              src: "assets/img/piaggio/loadcase_envelope.png",
-              caption: {
-                it: "Andamento delle tensioni di Von Mises con segno al variare dell'angolo di manovella sui 5 load-case indipendenti utilizzati dal solver MATLAB.",
-                en: "Signed Von Mises stress envelope across the 5 independent crank-angle load cases ingested by the custom MATLAB fatigue solver."
+                it: "RBF Morph con Biological Growth Method applicato direttamente alla mesh del pistone.",
+                en: "RBF Morph with the Biological Growth Method applied directly to the piston mesh."
               }
             }
           ]
         },
         {
           id: "risultati",
-          title: { it: "Confronto quantitativo delle configurazioni", en: "Quantitative Benchmark Results" },
+          title: { it: "Risultati", en: "Results" },
           paragraphs: {
             it: [
-              "La configurazione RBF Morph + BGM orientata allo stress si è rivelata la migliore per affidabilità e producibilità industriale: mantenendo la massa pressoché invariata (81,03 g vs 82,24 g, −1,5%), ha dimezzato il picco di Von Mises (da 40,41 MPa a 19,50 MPa, −51,7%) e innalzato il fattore di sicurezza minimo a fatica sul fondo del pistone da 1,70 a 2,92 (+71,8%).",
-              "In parallelo, la variante RBF Morph + BGM orientata alla massa ha ottenuto un alleggerimento del 13,6% (71,07 g), uniformando lo stato tensionale e mantenendo margini di sicurezza superiori a 1,28 sul bottom e 2,24 sul cielo — risultando più efficace sia dell'ottimizzazione topologica (80,16 g; SF bottom 1,40) sia dell'ottimizzazione di forma classica (85,68 g; SF bottom 0,83)."
+              "La soluzione migliore è il morphing orientato alla tensione. Con una massa quasi invariata (81,0 g contro 82,2 g) il picco di Von Mises scende da 40,4 a 19,5 MPa e il coefficiente di sicurezza minimo a fatica sotto il cielo sale da 1,70 a 2,92. Sul cielo il coefficiente cala leggermente ma resta sopra 2.",
+              "La variante orientata alla massa arriva a 71,1 g (−14%) con un picco di tensione praticamente invariato. I coefficienti di sicurezza scendono, a 1,28 sotto il cielo e 2,24 sul cielo, ma restano sopra l'unità. Per confronto, l'ottimizzazione topologica ha dato 80,2 g con coefficiente 1,40, mentre quella di forma 85,7 g con coefficiente 0,83, cioè una zona non verificata."
             ],
             en: [
-              "The stress-driven RBF Morph + BGM solution proved best overall for production reliability: while slightly trimming mass (81.03 g vs. 82.24 g, −1.5%), it cut peak Von Mises stress by 51.7% (40.41 → 19.50 MPa) and boosted the minimum bottom fatigue safety factor from 1.70 to 2.92 (+71.8%).",
-              "Meanwhile, the mass-driven RBF Morph + BGM variant achieved a 13.6% weight reduction (71.07 g) with safe fatigue margins (1.28 bottom, 2.24 crown), outperforming both topology optimization (80.16 g; bottom SF 1.40) and conventional shape optimization (85.68 g; bottom SF 0.83)."
+              "The best solution is stress-driven morphing. With almost the same mass (81.0 g versus 82.2 g), peak Von Mises stress drops from 40.4 to 19.5 MPa and the minimum fatigue safety factor under the crown rises from 1.70 to 2.92. On the crown the factor drops slightly but stays above 2.",
+              "The mass-driven variant reaches 71.1 g (−14%) with practically unchanged peak stress. Safety factors decrease, to 1.28 under the crown and 2.24 on the crown, but stay above one. For comparison, topology optimization gave 80.2 g with a factor of 1.40, while shape optimization gave 85.7 g with a factor of 0.83, i.e. a region that fails the check."
             ]
           },
           figures: [
             {
               src: "assets/img/piaggio/rbf_stress_sf.png",
               caption: {
-                it: "Mappa dei coefficienti di sicurezza a fatica sul cielo del pistone ottenuta dal codice MATLAB (configurazione RBF Morph — ottimizzazione stress).",
-                en: "MATLAB fatigue safety-factor contour on the piston crown for the stress-optimized RBF Morph configuration."
+                it: "Coefficiente di sicurezza a fatica calcolato in MATLAB, morphing orientato alla tensione.",
+                en: "Fatigue safety factor computed in MATLAB, stress-driven morphing."
               }
             },
             {
               src: "assets/img/piaggio/rbf_mass_sf.png",
               caption: {
-                it: "Distribuzione del coefficiente di sicurezza a fatica nella zona interna (bottom) per la configurazione RBF Morph ottimizzata in massa (−13,6% peso).",
-                en: "Fatigue safety-factor distribution on the piston underside for the mass-optimized RBF Morph variant (−13.6% mass)."
+                it: "Coefficiente di sicurezza a fatica sotto il cielo, variante alleggerita (−14% di massa).",
+                en: "Fatigue safety factor under the crown, lightweight variant (−14% mass)."
               }
             }
           ]
         },
         {
           id: "lezioni",
-          title: { it: "Cosa ho imparato", en: "Key Takeaways" },
+          title: { it: "Cosa ho imparato", en: "What I learned" },
           paragraphs: {
             it: [
-              "Integrare mesh morphing (RBF Morph) e script MATLAB personalizzati consente di unire rapidità di iterazione, piena fedeltà fisica sui carichi ciclici e geometrie immediatamente compatibili con i processi fusori e di lavorazione tradizionali."
+              "Gli strumenti commerciali hanno limiti precisi, e conoscerli conta quanto saperli usare: una verifica a fatica affidabile su più condizioni di carico ha richiesto di uscire dal software e scrivere il proprio post-processore. Il confronto ha mostrato anche che, su un componente esistente, piccole modifiche mirate alla superficie possono valere più di una riprogettazione completa."
             ],
             en: [
-              "Combining mesh morphing (RBF Morph) with custom MATLAB fatigue scripting delivers rapid design iterations, accurate multi-loadcase physics, and smooth geometries directly compatible with industrial casting and machining."
+              "Commercial tools have precise limits, and knowing them matters as much as knowing how to use them: a reliable fatigue check across several load cases required stepping outside the software and writing our own post-processor. The comparison also showed that, on an existing part, small targeted surface changes can be worth more than a full redesign."
             ]
           }
         }
@@ -986,127 +1016,131 @@ window.PORTFOLIO_DATA = {
       ],
       domainLabel: { it: "Additive Manufacturing · Spazio", en: "Additive Manufacturing · Aerospace" },
       title: {
-        it: "Meccanismo Print-in-Place per il dispiegamento di pannelli solari di un CubeSat 1U",
-        en: "Print-in-Place Solar Panel Deployment Mechanism for a 1U CubeSat"
+        it: "Cerniera stampata già assemblata per i pannelli solari di un CubeSat 1U",
+        en: "Print-in-place hinge for the solar panels of a 1U CubeSat"
       },
       short: {
-        it: "Progettazione parametrica DfAM, prototipazione FDM in un'unica stampa già assemblata con molla a torsione annegata e validazione sperimentale con cella di carico e attuatore a memoria di forma.",
-        en: "Parametric DfAM design, single-print print-in-place FDM prototyping with embedded torsion spring, load-cell torque characterization, and experimental 1U CubeSat release test via shape-memory composite."
+        it: "Cerniera parametrica stampata in FDM in un unico pezzo già assemblato, con molla a torsione inserita durante la stampa, provata con cella di carico e con un rilascio a memoria di forma.",
+        en: "Parametric hinge printed by FDM as a single pre-assembled part, with a torsion spring inserted mid-print, tested with a load cell and a shape-memory release."
       },
-      tags: ["SolidWorks", "DfAM / Print-in-Place", "PrusaSlicer", "Aerospace (CubeSat)", "Lab Testing"],
+      lead: {
+        it: "Una cerniera che esce dalla stampante già montata, con la molla al suo interno, e che quando è chiusa non sporge dal volume di un CubeSat 1U. L'abbiamo progettata in SolidWorks, stampata senza supporti interni e provata fino al dispiegamento del pannello solare.",
+        en: "A hinge that comes out of the printer already assembled, with the spring inside, and that does not stick out of a 1U CubeSat when closed. We designed it in SolidWorks, printed it with no internal supports and tested it up to the deployment of the solar panel."
+      },
+      tags: ["SolidWorks", "PrusaSlicer", "DfAM / Print-in-Place", "Lab Testing"],
       kpis: [
-        { val: "1U CubeSat", lbl: { it: "Ingombro cerniera + pannello interno al volume chiuso", en: "Stowed hinge + panel fully inside 1U envelope" } },
-        { val: { it: "0,2 mm", en: "0.2 mm" }, lbl: { it: "Gioco radiale parametrico per stampa print-in-place", en: "Tuned radial clearance for print-in-place hinge" } },
-        { val: "~500 N·mm", lbl: { it: "Momento molla misurato (20,8 N a 24 mm, cella di carico)", en: "Measured spring torque (20.8 N at 24 mm, load cell)" } },
-        { val: "30/30", lbl: { it: "Esame Additive Manufacturing for Aerospace · Tor Vergata", en: "Additive Manufacturing for Aerospace · Grade 30/30" } }
+        { val: { it: "0,2 mm", en: "0.2 mm" }, lbl: { it: "gioco radiale trovato con prove di stampa", en: "radial clearance found through print trials" } },
+        { val: { it: "≈ 500 N·mm", en: "≈ 500 N·mm" }, lbl: { it: "momento della molla misurato con cella di carico", en: "spring torque measured with a load cell" } },
+        { val: { it: "30/30", en: "30/30" }, lbl: { it: "voto all'esame", en: "exam grade" } }
       ],
       meta: {
-        context: { it: "Corso di Tecniche di Additive Manufacturing per lo Spazio (Voto 30/30)", en: "Additive Manufacturing for Aerospace Course (Grade 30/30)" },
-        period: { it: "A.A. 2024/2025 · Luglio 2025", en: "A.Y. 2024/2025 · July 2025" },
-        partner: { it: "In team con Alessandro Ulfi Di Giovenale · Università di Roma Tor Vergata", en: "Team project with Alessandro Ulfi Di Giovenale · Tor Vergata University of Rome" },
-        role: { it: "Progettazione CAD parametrica, ottimizzazione DfAM senza supporti interni, stampa Prusa MK3S e prove sperimentali in laboratorio", en: "Parametric CAD design, support-free DfAM optimization, Prusa MK3S prototyping & lab validation" }
+        context: { it: "Corso di Tecniche di Additive Manufacturing per lo Spazio, progetto in coppia", en: "Additive Manufacturing for Space course, project in pairs" },
+        period: { it: "Luglio 2025", en: "July 2025" },
+        partner: { it: "Con Alessandro Ulfi Di Giovenale · Università di Roma Tor Vergata", en: "With Alessandro Ulfi Di Giovenale · University of Rome Tor Vergata" },
+        partnerShort: { it: "Università di Roma Tor Vergata", en: "University of Rome Tor Vergata" },
+        role: { it: "CAD parametrico, progettazione per la stampa senza supporti, prototipi su Prusa MK3S, prove in laboratorio", en: "Parametric CAD, support-free design for printing, prototypes on a Prusa MK3S, lab tests" }
       },
       sections: [
         {
           id: "vincoli",
-          title: { it: "Vincoli spaziali e architettura cinematica", en: "Space Constraints & Kinematic Architecture" },
+          title: { it: "Requisiti e soluzione cinematica", en: "Requirements and kinematic solution" },
           paragraphs: {
             it: [
-              "Il progetto, sviluppato per il corso di Tecniche di Additive Manufacturing per lo Spazio, aveva come obiettivo la realizzazione di un sottosistema di dispiegamento per pannelli solari di un CubeSat 1U capace di rispettare quattro requisiti stringenti: ingombro nullo all'esterno del volume CubeSat in configurazione chiusa, molla di attuazione completamente contenuta all'interno della cerniera, produzione in un'unica stampa già assemblata (print-in-place) e riduzione al minimo di supporti e attriti interni.",
-              "Per conciliare l'ingombro compatto di una cerniera semplice con la chiusura completa della faccia del CubeSat — senza ricorrere a un più ingombrante quadrilatero articolato — è stato introdotto un accoppiamento scorrevole ad asola tra il braccio della cerniera e il pannello solare, azionato indirettamente dalla molla durante i 90° di apertura grazie a uno smusso guida sul pannello."
+              "Il sottosistema doveva rispettare quattro requisiti: nessun ingombro fuori dal CubeSat a pannello chiuso, molla di attuazione interamente dentro la cerniera, produzione in un'unica stampa già assemblata (print-in-place) e il minimo possibile di supporti e attriti.",
+              "Una cerniera semplice è compatta ma non permette al pannello di chiudere a filo la faccia del CubeSat. Invece di passare a un quadrilatero articolato, più ingombrante, abbiamo introdotto un accoppiamento scorrevole ad asola tra braccio della cerniera e pannello: durante i 90° di apertura uno smusso guida il pannello nella posizione finale."
             ],
             en: [
-              "Developed for the Additive Manufacturing for Aerospace course, this project targeted a solar-panel deployment subsystem for a 1U CubeSat satisfying four strict constraints: complete containment within the stowed CubeSat envelope, torsion spring fully enclosed inside the hinge, single-build print-in-place fabrication, and minimal supports and joint friction.",
-              "To keep the stowed panel flush within the 1U CubeSat footprint using a compact hinge rather than a bulkier four-bar linkage, a slotted sliding joint was designed between the hinge arm and the solar panel, passively guided by a chamfer during the 90° spring-driven deployment."
+              "The subsystem had four requirements: no protrusion outside the CubeSat with the panel closed, actuation spring entirely inside the hinge, production as a single pre-assembled print (print-in-place), and as few supports and as little friction as possible.",
+              "A simple hinge is compact but does not let the panel close flush with the CubeSat face. Rather than switching to a bulkier four-bar linkage, we added a slotted sliding joint between hinge arm and panel: during the 90° opening a chamfer guides the panel into its final position."
             ]
           },
           figures: [
             {
               src: "assets/img/cubesat/cubesat_cad.jpg",
               caption: {
-                it: "Modello CAD completo del CubeSat 1U con pannello solare scorrevole in configurazione dispiegata.",
-                en: "Complete 1U CubeSat CAD assembly showing the sliding solar panel in its deployed state."
+                it: "Modello del CubeSat 1U con il pannello solare aperto.",
+                en: "Model of the 1U CubeSat with the solar panel deployed."
               }
             },
             {
               src: "assets/img/cubesat/hinge_panel_cad.jpg",
               caption: {
-                it: "Assieme CAD cerniera–pannello (vista trasparente): guida scorrevole ad asola e meccanismo di rotazione a 90° completamente racchiuso nel profilo.",
-                en: "Transparent CAD view of the hinge–panel assembly highlighting the slotted sliding guide and 90° pivot geometry."
+                it: "Cerniera e pannello in trasparenza: guida ad asola e rotazione di 90° contenute nel profilo.",
+                en: "Hinge and panel in transparency: slotted guide and 90° rotation kept within the profile."
               }
             }
           ]
         },
         {
           id: "dfam",
-          title: { it: "Progettazione DfAM parametrica & stampa print-in-place", en: "Parametric DfAM & Print-in-Place Fabrication" },
+          title: { it: "Progettare per la stampa", en: "Designing for printing" },
           paragraphs: {
             it: [
-              "L'intero modello CAD è stato parametrizzato su 13 quote chiave (diametro esterno 15 mm, altezze, sedi molla e tolleranze): prove iterative di stampa su Prusa MK3S in PLA (ugello 0,4 mm, layer 0,2 mm, infill 100% per resistere al precarico della molla senza deformarsi) hanno individuato un gioco radiale ottimale di 0,2 mm con asse cerniera perpendicolare al piano di stampa per massimizzare la cilindricità perno–foro.",
-              "La prima geometria a facce orizzontali interne è stata scartata per evitare adesioni tra parte fissa e mobile; per integrare la molla a torsione (con gambe allineate al centro di rotazione) è stata impostata una pausa programmata in PrusaSlicer al layer 176 (z = 30,40 mm) prima della chiusura del vano interno, abbinata a un intaglio a 'scivolo' inclinato a 45° che consente la libera rotazione della gamba fissa eliminando completamente i supporti interni."
+              "Il modello è guidato da 13 quote parametriche, tra cui diametro esterno, sedi della molla e giochi. Con prove di stampa successive su una Prusa MK3S in PLA (ugello 0,4 mm, layer 0,2 mm, riempimento 100% per non deformarsi sotto il precarico della molla) abbiamo trovato il gioco radiale ottimale: 0,2 mm, con l'asse della cerniera verticale per avere perno e foro il più possibile cilindrici.",
+              "La prima versione aveva superfici interne orizzontali che tendevano a saldarsi tra parte fissa e parte mobile, ed è stata scartata. Nella versione finale la stampa si ferma al layer 176 (30,4 mm) per inserire la molla precaricata prima di chiudere il vano. Un intaglio inclinato a 45° lascia ruotare liberamente la gamba della molla e si stampa senza supporti interni."
             ],
             en: [
-              "The CAD model was fully driven by 13 parametric dimensions (15 mm outer diameter, spring pocket dimensions, and clearances). Iterative printing trials on a Prusa MK3S in PLA (0.4 mm nozzle, 0.2 mm layer height, 100% infill to prevent preload-induced distortion) converged on an optimal 0.2 mm radial clearance with the hinge axis vertical to maximize pin–bore cylindricity.",
-              "After discarding an initial flat-overhang joint prone to inter-layer fusion, the final print-in-place hinge combined a mid-print pause in PrusaSlicer (Layer 176, z = 30.40 mm) to embed the preloaded torsion spring with a 45° self-supporting chute cutout allowing full 90° leg travel with zero internal supports."
+              "The model is driven by 13 parametric dimensions, including outer diameter, spring pockets and clearances. Through successive print trials on a Prusa MK3S in PLA (0.4 mm nozzle, 0.2 mm layers, 100% infill so it does not deform under spring preload) we found the optimal radial clearance: 0.2 mm, with the hinge axis vertical to keep pin and bore as round as possible.",
+              "The first version had horizontal internal faces that tended to fuse fixed and moving parts together, so it was discarded. In the final version the print pauses at layer 176 (30.4 mm) to insert the preloaded spring before the pocket is closed. A 45° sloped cut lets the spring leg rotate freely and prints with no internal supports."
             ]
           },
           figures: [
             {
               src: "assets/img/cubesat/hinge_section_vert.jpg",
               caption: {
-                it: "Sezione CAD verticale dell'accoppiamento perno–foro print-in-place definitivo (gioco radiale 0,2 mm, privo di superfici orizzontali critiche).",
-                en: "Vertical CAD cross-section of the final print-in-place pin–bore joint (0.2 mm radial clearance, free of flat fusion-prone overhangs)."
+                it: "Sezione dell'accoppiamento perno-foro finale, con gioco radiale di 0,2 mm e senza superfici orizzontali critiche.",
+                en: "Section of the final pin-bore joint, with 0.2 mm radial clearance and no critical horizontal faces."
               }
             },
             {
               src: "assets/img/cubesat/spring_housing_section.jpg",
               caption: {
-                it: "Sezione sul piano medio del sistema di alloggiamento finale della molla a torsione con gambe allineate all'asse di rotazione.",
-                en: "Mid-plane cross-section of the final torsion spring housing with legs aligned to the hinge pivot axis."
+                it: "Sede della molla a torsione, con le gambe allineate all'asse di rotazione.",
+                en: "Torsion spring pocket, with the legs aligned to the rotation axis."
               }
             },
             {
               src: "assets/img/cubesat/pause_slicer.jpg",
               caption: {
-                it: "Pausa di stampa programmata in PrusaSlicer (layer 176 · 30,40 mm) per l'inserimento della molla a torsione precaricata all'interno del vano cerniera prima della chiusura.",
-                en: "Programmed mid-print pause in PrusaSlicer (Layer 176 · 30.40 mm) for embedding the preloaded torsion spring inside the hinge cavity."
+                it: "Pausa programmata in PrusaSlicer al layer 176 per inserire la molla.",
+                en: "Scheduled pause in PrusaSlicer at layer 176 to insert the spring."
               }
             },
             {
               src: "assets/img/cubesat/chute_45deg.jpg",
               caption: {
-                it: "Intaglio finale con geometria a 'scivolo' a 45° sulla parte rotante: garantisce i 90° di corsa della molla ed è stampabile completamente senza supporti interni.",
-                en: "Final 45° self-supporting chute cutout on the rotating sleeve enabling 90° spring leg travel with zero internal supports."
+                it: "Intaglio a 45° sulla parte rotante: 90° di corsa per la molla, stampabile senza supporti.",
+                en: "45° cut on the rotating part: 90° of travel for the spring, printable without supports."
               }
             }
           ]
         },
         {
           id: "test",
-          title: { it: "Caratterizzazione con cella di carico e test su CubeSat 1U", en: "Load-Cell Characterization & 1U CubeSat Release Test" },
+          title: { it: "Prove in laboratorio", en: "Lab tests" },
           paragraphs: {
             it: [
-              "In laboratorio è stato misurato sperimentalmente il momento di reazione della molla tramite cella di carico posizionata a 24 mm dall'asse cerniera: la forza rilevata di 20,796 N corrisponde a un momento massimo di circa 500 N·mm — sufficiente a vincere ampiamente gli attriti del meccanismo print-in-place, pur evidenziando come una molla dedicata a rigidezza inferiore permetterebbe un'apertura più dolce e un ulteriore alleggerimento della cerniera.",
-              "Il prototipo completo del CubeSat 1U è stato infine validato in una prova reale di ritenzione e rilascio utilizzando un lamierino a L in materiale composito a memoria di forma (SMC) attivato termicamente tramite riscaldatore elettrico: il meccanismo ha superato con successo il test di dispiegamento."
+              "Abbiamo misurato la forza della molla con una cella di carico a 24 mm dall'asse: 20,8 N, cioè un momento massimo di circa 500 N·mm. È più che sufficiente a vincere gli attriti della cerniera stampata, e indica che una molla dedicata, meno rigida, darebbe un'apertura più dolce e una cerniera ancora più piccola.",
+              "Infine abbiamo provato il prototipo completo in una sequenza reale di ritenzione e rilascio: il pannello è trattenuto da un lamierino a L in composito a memoria di forma, che un riscaldatore elettrico fa rilasciare. Il pannello si è aperto correttamente."
             ],
             en: [
-              "In the lab, hinge actuation torque was measured on a load-cell bench at a 24 mm lever arm: the recorded 20.796 N reaction force equals ~500 N·mm peak torque—easily overcoming print-in-place friction while showing that a lower-stiffness custom spring would enable smoother deployment and further hinge miniaturization.",
-              "Finally, the full 1U CubeSat prototype underwent a complete retention-and-release deployment test using an L-shaped Shape Memory Composite (SMC) latch triggered by an electrical heater, successfully deploying the solar panel."
+              "We measured the spring force with a load cell 24 mm from the axis: 20.8 N, i.e. a peak torque of about 500 N·mm. That is more than enough to overcome the friction of the printed hinge, and suggests that a dedicated, softer spring would give a smoother opening and an even smaller hinge.",
+              "Finally we tested the complete prototype in a real hold-and-release sequence: the panel is held by an L-shaped shape-memory composite strip, which an electric heater releases. The panel deployed correctly."
             ]
           },
           figures: [
             {
               src: "assets/img/cubesat/loadcell_test.jpg",
               caption: {
-                it: "Prova sperimentale in laboratorio con cella di carico (braccio 24 mm): misura della forza di reazione della molla (20,796 N ≈ 500 N·mm).",
-                en: "Laboratory load-cell bench test (24 mm lever arm) measuring spring reaction force (20.796 N ≈ 500 N·mm torque)."
+                it: "Misura con cella di carico a 24 mm dall'asse: 20,8 N, circa 500 N·mm.",
+                en: "Load-cell measurement 24 mm from the axis: 20.8 N, about 500 N·mm."
               }
             },
             {
               src: "assets/img/cubesat/cubesat_test_setup.jpg",
               caption: {
-                it: "Setup sperimentale sul prototipo CubeSat 1U: ritenzione del pannello solare con lamierino a L in composito a memoria di forma e riscaldatore elettrico per il rilascio.",
-                en: "Experimental 1U CubeSat test setup featuring the L-shaped Shape Memory Composite latch and electrical heater for orbital-style release."
+                it: "Prova di rilascio sul prototipo: lamierino a memoria di forma e riscaldatore elettrico.",
+                en: "Release test on the prototype: shape-memory strip and electric heater."
               }
             }
           ]
@@ -1132,166 +1166,170 @@ window.PORTFOLIO_DATA = {
       ],
       domainLabel: { it: "Termica & CFD · Avionica · Tesi Triennale", en: "Thermal & CFD · Avionics · BSc Thesis" },
       title: {
-        it: "Tesi Triennale — Solver MATLAB termo-idraulico per RPU aeronautica & validazione COMSOL 3D",
-        en: "BSc Thesis — Coupled MATLAB Thermo-Hydraulic Solver for Airborne RPU & 3D COMSOL Validation"
+        it: "Dimensionamento rapido del dissipatore di un'unità avionica, in MATLAB e COMSOL",
+        en: "Fast heat sink sizing for an avionics unit, in MATLAB and COMSOL"
       },
       short: {
-        it: "Tesi Triennale (109/110): sviluppo di un codice iterativo accoppiato in MATLAB per il dimensionamento rapido delle alettature di una Receiver Processing Unit aeronautica (0–11.000 m ISA) con ottimizzazione 3D e validazione CFD/termica coniugata in COMSOL Multiphysics.",
-        en: "BSc Thesis (109/110): coupled iterative MATLAB solver for rapid heatsink sizing of an airborne Receiver Processing Unit (0–11,000 m ISA altitude), featuring 3D parametric optimization and full conjugate heat transfer validation in COMSOL Multiphysics."
+        it: "Tesi Triennale (109/110): codice MATLAB per dimensionare le alette di raffreddamento di una Receiver Processing Unit aeronautica da 0 a 11.000 m, validato con simulazioni 3D in COMSOL.",
+        en: "BSc Thesis (109/110): MATLAB code to size the cooling fins of an airborne Receiver Processing Unit from 0 to 11,000 m, validated with 3D COMSOL simulations."
       },
-      tags: ["MATLAB", "COMSOL Multiphysics", "Avionics Cooling", "Thermo-Hydraulics", "Conjugate HT"],
+      lead: {
+        it: "Un'unità elettronica di bordo dissipa 175 W e va raffreddata ad aria a qualunque quota, dove l'aria è sempre più rarefatta. Ho scritto un codice MATLAB che in pochi secondi trova le alette e il ventilatore adatti, e l'ho validato con un modello 3D in COMSOL: le temperature coincidono entro pochi gradi.",
+        en: "An on-board electronics unit dissipates 175 W and must be air-cooled at any altitude, where the air gets thinner and thinner. I wrote a MATLAB code that finds suitable fins and fan in seconds, and validated it with a 3D COMSOL model: temperatures agree within a few degrees."
+      },
+      tags: ["MATLAB", "COMSOL Multiphysics"],
       kpis: [
-        { val: { it: "~0,5 °C", en: "~0.5 °C" }, lbl: { it: "Scostamento max MATLAB vs COMSOL (Caso 1, 4.000 m)", en: "Max MATLAB vs. COMSOL nodal error (Case 1, 4,000 m)" } },
-        { val: "175 W · 8 mod.", lbl: { it: "Chassis alluminio aeronautico · 4 ventilatori digitalizzati", en: "Airborne aluminum chassis · 4 digitized catalog fans" } },
-        { val: { it: "254 812 elem.", en: "254,812 elem." }, lbl: { it: "Mesh 3D ibrida COMSOL (skewness media 0,8234)", en: "Hybrid 3D COMSOL mesh (avg. skewness 0.8234)" } },
-        { val: "109/110", lbl: { it: "Laurea Triennale in Ingegneria Meccanica · Tor Vergata", en: "BSc in Mechanical Engineering · Tor Vergata" } }
+        { val: { it: "0,5 °C", en: "0.5 °C" }, lbl: { it: "scarto massimo tra MATLAB e COMSOL nel primo caso", en: "maximum gap between MATLAB and COMSOL in the first case" } },
+        { val: { it: "0–11.000 m", en: "0–11,000 m" }, lbl: { it: "quote coperte, con 4 ventilatori da catalogo", en: "altitudes covered, with 4 catalogue fans" } },
+        { val: "109/110", lbl: { it: "voto di laurea", en: "degree grade" } }
       ],
       meta: {
-        context: { it: "Tesi di Laurea Triennale in Ingegneria Meccanica (85 pagine)", en: "BSc Thesis in Mechanical Engineering (85 pages)" },
-        period: { it: "A.A. 2021/2022 · Laurea Febbraio 2023", en: "A.Y. 2021/2022 · Graduated February 2023" },
-        partner: { it: "Rel. Ing. Ivano Petracci · Correl. Ing. Michele Potenza (Tor Vergata)", en: "Sup. Eng. Ivano Petracci · Co-sup. Eng. Michele Potenza (Tor Vergata)" },
-        role: { it: "Modellazione analitica termo-idraulica, sviluppo completo dei codici MATLAB (principale + sweep 3D), simulazioni CFD 3D COMSOL e benchmark", en: "Thermo-hydraulic analytical modeling, complete MATLAB solver & 3D sweep development, 3D COMSOL CHT simulations & validation" }
+        context: { it: "Tesi di Laurea Triennale in Ingegneria Meccanica", en: "BSc Thesis in Mechanical Engineering" },
+        period: { it: "2022 · Laurea a Febbraio 2023", en: "2022 · Graduated February 2023" },
+        partner: { it: "Relatore Ing. Ivano Petracci · Correlatore Ing. Michele Potenza (Tor Vergata)", en: "Supervisor Eng. Ivano Petracci · Co-supervisor Eng. Michele Potenza (Tor Vergata)" },
+        partnerShort: { it: "Università di Roma Tor Vergata", en: "University of Rome Tor Vergata" },
+        role: { it: "Lavoro individuale: modello termo-idraulico, codici MATLAB, simulazioni COMSOL e confronto", en: "Individual work: thermo-hydraulic model, MATLAB codes, COMSOL simulations and comparison" }
       },
       sections: [
         {
           id: "problema",
-          title: { it: "Contesto avionico: raffreddamento ad aria forzata di una RPU", en: "Avionics Context: Forced-Air Cooling of an Airborne RPU" },
+          title: { it: "Il problema", en: "The problem" },
           paragraphs: {
             it: [
-              "Dopo una rassegna critica delle tecniche di thermal management per elettronica ad alta densità (dissipazione passiva, spray bifase, jet impingement, immersione dielettrica, micro-canali, heat pipes e loop aria-acqua), la tesi affronta un caso applicativo aeronautico reale: il raffreddamento in convezione forzata di una **Receiver Processing Unit (RPU)** installata a bordo velivolo.",
-              "Lo chassis in alluminio (*λ* = 240 W/(m·K), piastra alettata 230,4 × 162,75 mm) ospita **8 moduli elettronici** che dissipano complessivamente 175 W (87,5 W per lato alettato, con picco al modulo 6 pari a 27,5 W/lato), vincolati a temperature massime ammissibili al card-edge comprese tra 85 °C e 95 °C lungo tutto l'inviluppo troposferico (0–11.000 m, modello International Standard Atmosphere ISA) o con aria in ingresso forzata manualmente tra −40 °C e +70 °C."
+              "Dopo una panoramica delle tecniche di raffreddamento per elettronica ad alta densità, la tesi affronta un caso reale: il raffreddamento ad aria forzata di una Receiver Processing Unit (RPU) installata a bordo di un velivolo.",
+              "Lo chassis in alluminio ospita 8 moduli elettronici che dissipano in tutto 175 W, 87,5 W su ciascuno dei due lati alettati. Il bordo di ogni scheda deve restare sotto 85–95 °C su tutte le quote da 0 a 11.000 m, secondo l'atmosfera standard ISA, oppure con temperature dell'aria imposte tra −40 e +70 °C."
             ],
             en: [
-              "Following a structured review of high-density electronics cooling technologies (passive heatsinks, two-phase spray, jet impingement, dielectric immersion, microchannels, heat pipes, and liquid-air loops), this thesis tackles a real airborne avionics challenge: forced-air finned heatsink sizing for an aircraft **Receiver Processing Unit (RPU)**.",
-              "The aluminum chassis (*λ* = 240 W/(m·K), finned baseplate 230.4 × 162.75 mm) houses **8 electronic card modules** dissipating 175 W total (87.5 W per finned wall, peaking at Module 6 with 27.5 W/side), constrained by maximum card-edge limits between 85 °C and 95 °C across the entire troposphere (0–11,000 m ISA) or manual hot-day inlet temperatures from −40 °C to +70 °C."
+              "After an overview of cooling techniques for high-density electronics, the thesis tackles a real case: forced-air cooling of a Receiver Processing Unit (RPU) installed on board an aircraft.",
+              "The aluminium chassis houses 8 electronic modules dissipating 175 W in total, 87.5 W on each of the two finned sides. The edge of every card must stay below 85–95 °C at all altitudes from 0 to 11,000 m, following the ISA standard atmosphere, or with imposed air temperatures between −40 and +70 °C."
             ]
           },
           figures: [
             {
               src: "assets/img/rpu/rpu_chassis.jpg",
               caption: {
-                it: "Modello 3D dello chassis in alluminio della RPU aeronautica con sistema di riferimento cartesiano scelto per la discretizzazione.",
-                en: "3D model of the airborne RPU aluminum chassis and Cartesian reference frame."
+                it: "Chassis in alluminio della RPU con il sistema di riferimento usato nel modello.",
+                en: "Aluminium RPU chassis with the reference frame used in the model."
               }
             },
             {
               src: "assets/img/rpu/fin_params.jpg",
               caption: {
-                it: "Parametri geometrici caratteristici dell'alettatura: spessore t, spaziatura s, passo p = t + s, altezza l e spessore di base d.",
-                en: "Characteristic heatsink fin parameters: thickness t, spacing s, pitch p = t + s, height l, and baseplate thickness d."
+                it: "Parametri dell'alettatura: spessore, spaziatura, passo, altezza e spessore di base.",
+                en: "Fin parameters: thickness, spacing, pitch, height and base thickness."
               }
             },
             {
               src: "assets/img/rpu/modules_layout.jpg",
               caption: {
-                it: "Schema quotato degli 8 moduli elettronici, spessori dei merli (10–22,8 mm), nodi di riferimento (base aletta, merlo, card-edge) e direzione del flusso d'aria.",
-                en: "Dimensioned layout of the 8 electronic modules, rib thicknesses (10–22.8 mm), thermal probe nodes, and airflow direction."
+                it: "Disposizione degli 8 moduli, nodi di temperatura e direzione del flusso d'aria.",
+                en: "Layout of the 8 modules, temperature nodes and airflow direction."
               }
             },
             {
               src: "assets/img/rpu/thermal_network.png",
               caption: {
-                it: "Rete termica equivalente a 8 nodi implementata in MATLAB: resistenze di contatto *R*_{TC} = 0,4 K/W, conduzione merlo *R*_{MB}, conduzione longitudinale *R*_{ij} e convezione *R*_{f}.",
-                en: "8-node equivalent thermal resistance network solved in MATLAB (contact *R*_{TC} = 0.4 K/W, rib conduction *R*_{MB}, axial *R*_{ij}, and fin convection *R*_{f})."
+                it: "Rete di resistenze termiche a 8 nodi risolta in MATLAB, con resistenze di contatto, di conduzione e di convezione.",
+                en: "8-node thermal resistance network solved in MATLAB, with contact, conduction and convection resistances."
               }
             }
           ]
         },
         {
           id: "solver-matlab",
-          title: { it: "Solver termo-idraulico iterativo e ottimizzazione 3D in MATLAB", en: "Iterative Thermo-Hydraulic Solver & 3D Optimization in MATLAB" },
+          title: { it: "Il codice MATLAB", en: "The MATLAB code" },
           paragraphs: {
             it: [
-              "Il codice MATLAB accoppia il bilancio idraulico e la rete termica attraverso funzioni modulari (`quota`, `PTF_quota`, `Tx`, `SDS`) che ricalcolano densità, *c*_{p}, conducibilità e viscosità (Sutherland) alla temperatura media effettiva dell'aria. Le curve pressione-portata di **4 ventilatori da catalogo** (`optifan15000`, `optifan22000`, `thinfan120`, `thinfan80`) sono digitalizzate con fitting polinomiale e scalate automaticamente in base alla densità di quota (*ρ*_{a} / *ρ*_{0}).",
-              "Per ogni spaziatura tra le alette (*s* = 1,2 → 5,0 mm, passo 0,1 mm), il solver determina numericamente con `fzero` il punto di funzionamento Δ*p*_{circuito} = Δ*p*_{fan} gestendo la commutazione di regime laminare/turbolento intorno a Re = 2100 (con arresto anti-oscillazione dopo 100 iterazioni) fino a convergenza su *T*_{a,out} (≤ 10⁻⁵). Successivamente assembla e inverte il sistema matriciale 8×8 (*M* · *T*_{b} = *C*) ricavando le temperature ai nodi, al card-edge (*T*_{CE}) e il flag di compatibilità termica.",
-              "Sono stati inoltre sviluppati tre script di ottimizzazione multivariabile per generare superfici 3D (*s*, *l*, *T*_{CE,max}) e (*s*, *t*, *T*_{CE,max}) variando altezza (10–50 mm) e spessore (0,8–3,0 mm), permettendo di recuperare casi estremi come il **Caso 3** (8.000 m, *T*_{in} = 60 °C, `optifan22000`), inizialmente fuori specifica con *l* = 10 mm ma riportato sotto la soglia 90 °C aumentando l'altezza aletta a *l* ≥ 20 mm."
+              "Il codice unisce il bilancio idraulico del canale alettato e la rete termica dei moduli. Le proprietà dell'aria vengono ricalcolate alla quota e alla temperatura media reali. Le curve pressione-portata di 4 ventilatori da catalogo sono state digitalizzate e vengono corrette per la densità dell'aria in quota.",
+              "Per ogni spaziatura tra le alette, da 1,2 a 5,0 mm, il codice trova il punto di funzionamento in cui le perdite del circuito eguagliano la prevalenza del ventilatore, passando automaticamente tra regime laminare e turbolento. Poi risolve la rete termica e restituisce le temperature ai nodi, quella al bordo delle schede e se il progetto è accettabile.",
+              "Tre script aggiuntivi esplorano altezza (10–50 mm) e spessore (0,8–3,0 mm) delle alette. Così si recuperano anche i casi più severi: nel Caso 3 (8.000 m, aria a 60 °C) le alette da 10 mm superano il limite di 90 °C, mentre da 20 mm in su il progetto torna accettabile."
             ],
             en: [
-              "The MATLAB solver couples hydraulic balance and thermal resistance networks through modular functions (`quota`, `PTF_quota`, `Tx`, `SDS`) updating dry-air density, specific heat, conductivity, and Sutherland viscosity at the mean air temperature. Catalog pressure–flow curves for **4 avionics fans** (`optifan15000`, `optifan22000`, `thinfan120`, `thinfan80`) are digitized via polynomial fitting and corrected for altitude density (*ρ*_{a} / *ρ*_{0}).",
-              "Sweeping fin spacing (*s* = 1.2 → 5.0 mm in 0.1 mm steps), the solver computes the operating point Δ*p*_{circuit} = Δ*p*_{fan} via `fzero`, automatically switching laminar/turbulent friction and Nusselt correlations around Re = 2100 (with an anti-oscillation guard at 100 iterations) until *T*_{a,out} converges within 10⁻⁵. It then solves the 8×8 conductance matrix *M* · *T*_{b} = *C* to output nodal temperatures, card-edge peaks (*T*_{CE}), and pass/fail compliance.",
-              "Three companion parametric scripts map 3D trade-off surfaces over fin height (10–50 mm) and thickness (0.8–3.0 mm), resolving severe hot-altitude regimes such as **Case 3** (8,000 m, *T*_{in} = 60 °C, `optifan22000`)—initially violating the 90 °C card-edge limit at *l* = 10 mm—by identifying feasible geometries starting from *l* ≥ 20 mm."
+              "The code combines the hydraulic balance of the finned channel with the thermal network of the modules. Air properties are recomputed at the real altitude and mean temperature. The pressure-flow curves of 4 catalogue fans were digitized and are corrected for air density at altitude.",
+              "For every fin spacing from 1.2 to 5.0 mm, the code finds the operating point where circuit losses match fan pressure, switching automatically between laminar and turbulent flow. It then solves the thermal network and returns node temperatures, card-edge temperature and whether the design is acceptable.",
+              "Three additional scripts explore fin height (10–50 mm) and thickness (0.8–3.0 mm). This also rescues the toughest cases: in Case 3 (8,000 m, air at 60 °C) 10 mm fins exceed the 90 °C limit, while from 20 mm upwards the design is acceptable again."
             ]
           },
           figures: [
             {
               src: "assets/img/rpu/operating_point.png",
               caption: {
-                it: "Accoppiamento tra curva caratteristica del ventilatore thinfan120 (corretta per la densità a 6.000 m) e curva delle perdite di carico del circuito alettato (Caso 2).",
-                en: "Operating-point intersection between the altitude-corrected thinfan120 curve (6,000 m) and the finned-channel pressure drop curve (Case 2)."
+                it: "Punto di funzionamento: curva del ventilatore corretta per la densità a 6.000 m e perdite del canale alettato (Caso 2).",
+                en: "Operating point: fan curve corrected for density at 6,000 m and finned-channel losses (Case 2)."
               }
             },
             {
               src: "assets/img/rpu/opt_3d_surface.png",
               caption: {
-                it: "Ottimizzazione 3D nel Caso 3 (8.000 m, *T*_{in} = 60 °C): temperatura massima al card-edge (verde) vs limite ammissibile di 90 °C (rosso) al variare di spaziatura e altezza aletta.",
-                en: "3D parametric optimization for Case 3 (8,000 m, *T*_{in} = 60 °C): peak card-edge temperature (green) vs. 90 °C design limit (red) across fin spacing and height."
+                it: "Caso 3 (8.000 m, aria a 60 °C): temperatura massima al bordo delle schede in funzione di spaziatura e altezza delle alette, confrontata con il limite di 90 °C.",
+                en: "Case 3 (8,000 m, air at 60 °C): peak card-edge temperature versus fin spacing and height, compared with the 90 °C limit."
               }
             },
             {
               src: "assets/img/rpu/opt_2d_spacing.png",
               caption: {
-                it: "Proiezione sul piano spaziatura–temperatura (Caso 3): l'aumento di altezza da 10 a 25 mm abbatte drasticamente *T*_{CE,max} riportando il sistema in sicurezza sotto i 90 °C.",
-                en: "Spacing vs. peak temperature projection (Case 3): increasing fin height from 10 to 25 mm sharply lowers *T*_{CE,max} below the 90 °C threshold."
+                it: "Caso 3: passando da alette alte 10 mm a 25 mm la temperatura scende sotto i 90 °C.",
+                en: "Case 3: going from 10 mm to 25 mm tall fins brings the temperature below 90 °C."
               }
             }
           ]
         },
         {
           id: "comsol",
-          title: { it: "Simulazione multifisica 3D in COMSOL & indipendenza dalla mesh", en: "3D Multiphysics Simulation in COMSOL & Mesh Independence" },
+          title: { it: "Il modello 3D in COMSOL", en: "The 3D model in COMSOL" },
           paragraphs: {
             it: [
-              "Per validare il modello 1D analitico è stato costruito un modello 3D di trasferimento di calore coniugato (CHT) in **COMSOL Multiphysics**, accoppiando i moduli Heat Transfer (ht), Laminar Flow (spf) e Non-Isothermal Flow (nitf) su un modulo unitario simmetrico (due mezze alette + canale d'aria centrale) con flussi termici localizzati sui tratti corrispondenti ai merli e pareti superiori adiabatiche coerenti con l'ipotesi teorica.",
-              "Uno studio di indipendenza dalla mesh su **4 discretizzazioni crescenti** (83.428, 100.840, 254.812 e 429.880 elementi) ha verificato la convergenza sia del profilo longitudinale di temperatura sia della velocità a centro canale: è stata selezionata la mesh ibrida intermedia da 254.812 elementi (quadrilatera estrusa sulle alette, tetraedrica sulla base con impronte termiche e strato limite dedicato nel canale fluido, qualità skewness media 0,8234)."
+              "Per validare il codice ho costruito in COMSOL Multiphysics un modello 3D che risolve insieme conduzione nel metallo e flusso dell'aria, su una porzione simmetrica del dissipatore: due mezze alette e il canale tra di esse. Il calore entra nella base solo nei tratti corrispondenti ai moduli, come nel modello analitico.",
+              "Ho confrontato quattro mesh, da 83.000 a 430.000 elementi. Temperatura lungo il canale e velocità al centro non cambiano più oltre i 100.000 elementi, e ho scelto la mesh intermedia da 255.000."
             ],
             en: [
-              "To validate the rapid 1D MATLAB solver, a 3D Conjugate Heat Transfer (CHT) model was built in **COMSOL Multiphysics**, coupling Heat Transfer (ht), Laminar Flow (spf), and Non-Isothermal Flow (nitf) on a periodic symmetry unit cell (two half-fins + central air channel) with discrete baseplate heat-flux footprints matching each module rib.",
-              "A **4-level mesh independence study** (83,428, 100,840, 254,812, and 429,880 elements) verified convergence of both longitudinal wall temperatures and centerline air velocity, selecting the 254,812-element hybrid mesh (swept quads on fins, unstructured tets on the baseplate, and boundary-layer inflation in the air channel; average skewness 0.8234)."
+              "To validate the code I built a 3D model in COMSOL Multiphysics that solves conduction in the metal and airflow together, on a symmetric slice of the heat sink: two half-fins and the channel between them. Heat enters the base only where the modules sit, as in the analytical model.",
+              "I compared four meshes, from 83,000 to 430,000 elements. Temperature along the channel and centreline velocity stop changing beyond 100,000 elements, and I chose the intermediate 255,000-element mesh."
             ]
           },
           figures: [
             {
               src: "assets/img/rpu/comsol_mesh_quality.jpg",
               caption: {
-                it: "Qualità (skewness media 0,8234) della mesh 3D ibrida da 254.812 elementi in COMSOL Multiphysics con raffinamento di strato limite nel condotto d'aria.",
-                en: "Mesh skewness quality plot (avg. 0.8234) of the 254,812-element hybrid 3D mesh in COMSOL Multiphysics with fluid boundary-layer refinement."
+                it: "Qualità della mesh ibrida da 255.000 elementi, con strato limite nel canale d'aria.",
+                en: "Quality of the 255,000-element hybrid mesh, with a boundary layer in the air channel."
               }
             },
             {
               src: "assets/img/rpu/mesh_convergence.png",
               caption: {
-                it: "Studio di indipendenza dalla mesh sul profilo longitudinale di temperatura: completa convergenza oltre 100.840 elementi (curve 100k, 255k e 430k sovrapposte).",
-                en: "Mesh independence study on the longitudinal temperature profile confirming grid convergence beyond 100,840 elements."
+                it: "Indipendenza dalla mesh: le curve da 100.000 elementi in su si sovrappongono.",
+                en: "Mesh independence: the curves from 100,000 elements upwards overlap."
               }
             }
           ]
         },
         {
           id: "validazione",
-          title: { it: "Confronto quantitativo MATLAB vs COMSOL", en: "Quantitative MATLAB vs. COMSOL Validation" },
+          title: { it: "Risultati", en: "Results" },
           paragraphs: {
             it: [
-              "Nel **Caso 1** (4.000 m, temperatura ISA −11 °C, `thinfan80`, *t* = 1 mm, *s*_{opt} = 1,5 mm), le curve di temperatura ai nodi calcolate dal codice MATLAB e dalla simulazione 3D COMSOL risultano praticamente sovrapposte, con uno scostamento massimo di circa **0,5 °C** all'ottavo nodo (3,17 °C vs 2,59 °C).",
-              "Nel **Caso 2** (6.000 m, aria imposta a 20 °C, `thinfan120`, *s*_{opt} = 1,8 mm), la discrepanza resta contenuta tra 1 °C e 3 °C (massimo 8% — es. nodo 6: 35,96 °C MATLAB vs 33,46 °C COMSOL). Un ulteriore test interpolando la curva idraulica direttamente da COMSOL (29,18 l/s vs 19,00 l/s stimati in 1D) ha confermato che il foglio di calcolo MATLAB fornisce previsioni termiche leggermente **a favore di sicurezza**, validandolo come strumento affidabile di predimensionamento rapido."
+              "Nel Caso 1 (4.000 m, aria a −11 °C, spaziatura ottimale 1,5 mm) le temperature ai nodi di MATLAB e COMSOL sono praticamente sovrapposte, con uno scarto massimo di circa 0,5 °C.",
+              "Nel Caso 2 (6.000 m, aria a 20 °C, spaziatura ottimale 1,8 mm) lo scarto resta tra 1 e 3 °C, al massimo l'8%, e il codice MATLAB stima sempre temperature un po' più alte di COMSOL. Il codice è quindi leggermente conservativo: adatto al predimensionamento rapido, dove risponde in pochi secondi invece delle ore di una simulazione 3D."
             ],
             en: [
-              "In **Case 1** (4,000 m, ISA inlet −11 °C, `thinfan80`, *t* = 1 mm, *s*_{opt} = 1.5 mm), nodal temperatures predicted by MATLAB and 3D COMSOL CHT virtually overlap, with a maximum discrepancy of roughly **0.5 °C** at Node 8 (3.17 °C vs. 2.59 °C).",
-              "In **Case 2** (6,000 m, hot inlet 20 °C, `thinfan120`, *s*_{opt} = 1.8 mm), errors stay within 1–3 °C (≤ 8% — e.g., Node 6: 35.96 °C MATLAB vs. 33.46 °C COMSOL). Re-computing the hydraulic operating point directly from COMSOL (29.18 l/s vs. 19.00 l/s in 1D) further confirmed that MATLAB predictions are slightly **conservative**, validating the tool for fast preliminary avionics design."
+              "In Case 1 (4,000 m, air at −11 °C, optimal spacing 1.5 mm) node temperatures from MATLAB and COMSOL practically overlap, with a maximum gap of about 0.5 °C.",
+              "In Case 2 (6,000 m, air at 20 °C, optimal spacing 1.8 mm) the gap stays between 1 and 3 °C, at most 8%, and the MATLAB code always predicts slightly higher temperatures than COMSOL. The code is therefore slightly conservative: suitable for fast preliminary sizing, where it answers in seconds instead of the hours of a 3D simulation."
             ]
           },
           figures: [
             {
               src: "assets/img/rpu/matlab_vs_comsol_c1.png",
               caption: {
-                it: "Validazione Caso 1 (4.000 m, *T*_{in} = −11 °C): accordo quasi perfetto tra solver MATLAB (verde) e simulazione 3D COMSOL (nero), scostamento massimo ~0,5 °C.",
-                en: "Case 1 validation (4,000 m, *T*_{in} = −11 °C): near-exact overlap between MATLAB solver (green) and 3D COMSOL simulation (black), max error ~0.5 °C."
+                it: "Caso 1: MATLAB (verde) e COMSOL (nero) quasi coincidenti, scarto massimo circa 0,5 °C.",
+                en: "Case 1: MATLAB (green) and COMSOL (black) almost coincide, maximum gap about 0.5 °C."
               }
             },
             {
               src: "assets/img/rpu/matlab_vs_comsol_c2.png",
               caption: {
-                it: "Validazione Caso 2 (6.000 m, *T*_{in} = 20 °C): accordo entro 1–3 °C (max 8%) su tutti gli 8 nodi, sempre leggermente a favore di sicurezza rispetto a COMSOL.",
-                en: "Case 2 validation (6,000 m, *T*_{in} = 20 °C): agreement within 1–3 °C (max 8%) across all 8 nodes, consistently conservative relative to COMSOL."
+                it: "Caso 2: scarto tra 1 e 3 °C su tutti gli 8 nodi, sempre a favore di sicurezza.",
+                en: "Case 2: gap of 1 to 3 °C on all 8 nodes, always on the safe side."
               }
             }
           ]
@@ -1316,162 +1354,164 @@ window.PORTFOLIO_DATA = {
       ],
       domainLabel: { it: "CAD & Meccanismi · Reverse Engineering", en: "CAD & Mechanisms · Reverse Engineering" },
       title: {
-        it: "Decespugliatore Kawasaki TD-18: reverse engineering CAD, GD&T e dinamica frizione a 40 kHz",
-        en: "Kawasaki TD-18 Brushcutter: Reverse Engineering CAD, GD&T & 40 kHz Clutch Dynamics"
+        it: "Reverse engineering di un decespugliatore Kawasaki TD-18",
+        en: "Reverse engineering of a Kawasaki TD-18 brushcutter"
       },
       short: {
-        it: "Smontaggio e reverse engineering completo in SolidWorks di un decespugliatore 2T anni '80, tavole costruttive UNI ISO / SKF, simulazione multibody di contatto frizione centrifuga–cestello a 40.000 Hz (0→6.000 rpm) con post-processing MATLAB e rendering fotorealistico.",
-        en: "Full physical teardown and SolidWorks reverse engineering of a 1980s 2-stroke brushcutter, UNI ISO / SKF toleranced drawings, 40,000 Hz centrifugal clutch contact dynamics (0→6,000 rpm) with MATLAB post-processing, and photorealistic rendering."
+        it: "Smontaggio e ricostruzione in SolidWorks di un decespugliatore 2 tempi degli anni '80, tavole con tolleranze UNI ISO e SKF, simulazione dell'innesto della frizione centrifuga e rendering.",
+        en: "Teardown and SolidWorks reconstruction of a 1980s two-stroke brushcutter, drawings with UNI ISO and SKF tolerances, centrifugal clutch engagement simulation and rendering."
       },
-      tags: ["SolidWorks 2022", "SolidWorks Motion", "GD&T / UNI ISO", "MATLAB", "Rendering"],
+      lead: {
+        it: "Abbiamo smontato pezzo per pezzo un vero decespugliatore degli anni '80, l'abbiamo misurato e ricostruito in SolidWorks. Dal modello abbiamo ricavato le tavole costruttive con le tolleranze, simulato l'innesto della frizione centrifuga e realizzato i rendering.",
+        en: "We took a real 1980s brushcutter apart piece by piece, measured it and rebuilt it in SolidWorks. From the model we produced toleranced manufacturing drawings, simulated the centrifugal clutch engagement and made the renderings."
+      },
+      tags: ["SolidWorks 2022", "SolidWorks Motion", "MATLAB", "GD&T / UNI ISO"],
       kpis: [
-        { val: { it: "40 000 Hz", en: "40,000 Hz" }, lbl: { it: "Campionamento dinamico su rampa 0 → 6.000 rpm in 1 s", en: "Dynamic contact sampling on 0 → 6,000 rpm (1 s) ramp" } },
-        { val: { it: "28 mm · 0,2 s", en: "28 mm · 0.2 s" }, lbl: { it: "Corsa pistone validata (46–74 mm) e innesto frizione", en: "Verified piston stroke (46–74 mm) & clutch lock-in" } },
-        { val: "UNI ISO / SKF", lbl: { it: "Tolleranza SKF js5, gola UNI ISO 4755 e GD&T completo", en: "SKF js5 bearing fit, UNI ISO 4755 undercut & GD&T" } },
-        { val: { it: "30 e lode", en: "30 cum laude" }, lbl: { it: "Prototipazione Virtuale · Università Tor Vergata", en: "Virtual Prototyping · Tor Vergata (30 cum laude)" } }
+        { val: { it: "30 e lode", en: "30 cum laude" }, lbl: { it: "voto all'esame", en: "exam grade" } },
+        { val: { it: "0,2 s", en: "0.2 s" }, lbl: { it: "inizio dell'innesto della frizione nella simulazione", en: "start of clutch engagement in the simulation" } },
+        { val: "js5", lbl: { it: "tolleranza della sede cuscinetto da catalogo SKF", en: "bearing seat tolerance from the SKF catalogue" } }
       ],
       meta: {
-        context: { it: "Corso di Prototipazione Virtuale e Simulazione dei Sistemi Meccanici (30 e lode)", en: "Virtual Prototyping & Mechanical Systems Simulation (30 cum laude)" },
-        period: { it: "A.A. 2023/2024 · Gennaio 2024", en: "A.Y. 2023/2024 · January 2024" },
-        partner: { it: "In team con Federico De Angelis e Mirko Musardo · Tor Vergata", en: "Team project with Federico De Angelis & Mirko Musardo · Tor Vergata" },
-        role: { it: "Rilievo dimensionale e modellazione motore/trasmissione, tavole GD&T, simulazione dinamica 40 kHz, script MATLAB e rendering", en: "Engine/transmission reverse engineering, GD&T drawings, 40 kHz dynamic clutch simulation, MATLAB plotting & rendering" }
+        context: { it: "Corso di Prototipazione Virtuale e Simulazione dei Sistemi Meccanici, progetto di gruppo (3 studenti)", en: "Virtual Prototyping and Simulation of Mechanical Systems course, group project (3 students)" },
+        period: { it: "Gennaio 2024", en: "January 2024" },
+        partner: { it: "Con Federico De Angelis e Mirko Musardo · Università di Roma Tor Vergata", en: "With Federico De Angelis and Mirko Musardo · University of Rome Tor Vergata" },
+        partnerShort: { it: "Università di Roma Tor Vergata", en: "University of Rome Tor Vergata" },
+        role: { it: "Rilievo e modellazione di motore e trasmissione, tavole con GD&T, simulazione della frizione, grafici MATLAB e rendering", en: "Measuring and modelling engine and transmission, GD&T drawings, clutch simulation, MATLAB plots and rendering" }
       },
       sections: [
         {
           id: "reverse",
-          title: { it: "Reverse engineering completo dal componente reale al CAD 3D", en: "Full Reverse Engineering: Physical Hardware to 3D CAD" },
+          title: { it: "Dal pezzo reale al modello CAD", en: "From the real part to the CAD model" },
           paragraphs: {
             it: [
-              "Un decespugliatore reale **Kawasaki TD-18** risalente agli anni '80 è stato interamente smontato, rilevato dimensionalmente e ricostruito in **SolidWorks 2022** parte per parte: gruppo termico 2 tempi (albero a gomiti scomponibile, biella, pistone, cilindro alettato, testata, carburatore, volano/girante di raffreddamento), frizione centrifuga con molla di richiamo, gruppo avviamento a strappo, serbatoio, cono di raccordo, asta di trasmissione e coppia conica in uscita (semplificata a denti dritti).",
-              "Ogni sottogruppo modellato è stato verificato per interferenze e confrontato visivamente con la controparte fisica reale, riproducendo geometrie complesse come le alette di raffreddamento del cilindro, i profili di fusione del carter e i risalti interni della frizione centrifuga."
+              "Il decespugliatore, un Kawasaki TD-18 degli anni '80, è stato smontato completamente, misurato e ricostruito in SolidWorks 2022 parte per parte: motore 2 tempi (albero a gomiti scomponibile, biella, pistone, cilindro alettato, testata, carburatore, volano), frizione centrifuga, avviamento a strappo, serbatoio, asta di trasmissione e coppia conica di uscita.",
+              "Ogni sottogruppo è stato controllato per le interferenze e confrontato con il pezzo reale, comprese le geometrie più difficili come le alette del cilindro, le fusioni del carter e i ceppi della frizione."
             ],
             en: [
-              "An actual 1980s **Kawasaki TD-18** 2-stroke brushcutter was completely disassembled, measured, and reconstructed part-by-part in **SolidWorks 2022**: 2-stroke engine assembly (multi-piece crankshaft, conrod, piston, finned cylinder, head, carburetor, cooling flywheel), spring-loaded centrifugal clutch, recoil starter, fuel tank, mounting cone, drive shaft, and output bevel gearbox.",
-              "Every CAD subassembly was clearance-checked and compared side-by-side against the physical hardware, faithfully capturing complex castings such as the finned cylinder barrel, split crankcase halves, and centrifugal clutch shoes."
+              "The brushcutter, a 1980s Kawasaki TD-18, was fully dismantled, measured and rebuilt part by part in SolidWorks 2022: two-stroke engine (split crankshaft, connecting rod, piston, finned cylinder, head, carburettor, flywheel), centrifugal clutch, recoil starter, fuel tank, drive shaft and output bevel gear.",
+              "Every subassembly was checked for interference and compared with the real part, including the hardest geometries such as the cylinder fins, the crankcase castings and the clutch shoes."
             ]
           },
           figures: [
             {
               src: "assets/img/kawasaki/cad_full.jpg",
               caption: {
-                it: "Modello 3D completo dell'assieme Kawasaki TD-18 ricostruito in SolidWorks 2022.",
-                en: "Complete 3D SolidWorks 2022 assembly of the reverse-engineered Kawasaki TD-18 brushcutter."
+                it: "Assieme completo ricostruito in SolidWorks 2022.",
+                en: "Complete assembly rebuilt in SolidWorks 2022."
               }
             },
             {
               src: "assets/img/kawasaki/crank_real.jpg",
               cover: true,
               caption: {
-                it: "Componente reale smontato: albero a gomiti, biella e pistone del motore 2 tempi.",
-                en: "Physical hardware: disassembled 2-stroke crankshaft, connecting rod, and piston."
+                it: "Albero a gomiti, biella e pistone reali dopo lo smontaggio.",
+                en: "Real crankshaft, connecting rod and piston after teardown."
               }
             },
             {
               src: "assets/img/kawasaki/crank_cad.jpg",
               caption: {
-                it: "Controparte virtuale CAD in SolidWorks del manovellismo albero–biella–pistone.",
-                en: "Virtual SolidWorks CAD reconstruction of the crankshaft–conrod–piston mechanism."
+                it: "Lo stesso manovellismo ricostruito in CAD.",
+                en: "The same crank mechanism rebuilt in CAD."
               }
             },
             {
               src: "assets/img/kawasaki/cylinder_real.jpg",
               caption: {
-                it: "Cilindro alettato reale rilevato dimensionalmente.",
-                en: "Physical finned 2-stroke cylinder measured during teardown."
+                it: "Cilindro alettato reale.",
+                en: "Real finned cylinder."
               }
             },
             {
               src: "assets/img/kawasaki/cylinder_cad.jpg",
               caption: {
-                it: "Modello CAD SolidWorks del cilindro alettato con travasi e collettori.",
-                en: "SolidWorks CAD model of the finned cylinder barrel and intake/exhaust ports."
+                it: "Cilindro alettato in CAD, con travasi e luci di aspirazione e scarico.",
+                en: "Finned cylinder in CAD, with transfer, intake and exhaust ports."
               }
             },
             {
               src: "assets/img/kawasaki/clutch_real.jpg",
               caption: {
-                it: "Frizione centrifuga reale a due semi-masse con molla elicoidale di trazione.",
-                en: "Physical two-shoe centrifugal clutch with radial tension spring."
+                it: "Frizione centrifuga reale: due ceppi e una molla di richiamo.",
+                en: "Real centrifugal clutch: two shoes and a return spring."
               }
             },
             {
               src: "assets/img/kawasaki/clutch_cad.jpg",
               caption: {
-                it: "Modello CAD SolidWorks della frizione centrifuga (incisione R54 e molla 6 spire).",
-                en: "SolidWorks CAD model of the centrifugal clutch assembly (R54 casting marks and 6-coil tension spring)."
+                it: "Frizione centrifuga in CAD.",
+                en: "Centrifugal clutch in CAD."
               }
             }
           ]
         },
         {
           id: "tavole",
-          title: { it: "Messa in tavola costruttiva (UNI ISO / SKF) e GD&T", en: "Manufacturing Drawings (UNI ISO / SKF) & GD&T" },
+          title: { it: "Tavole costruttive e tolleranze", en: "Manufacturing drawings and tolerances" },
           paragraphs: {
             it: [
-              "Per la **tavola di parte** è stato selezionato il semi-albero motore (2 viste principali + 2 viste in sezione): la sede della chiavetta circolare (Woodruff) ricavata sul tratto conico è stata quotata in ottica di lavorazione includendo il posizionamento della fresa e le tolleranze da normativa; sulla filettatura M6 di bloccaggio è stata prescritta una gola di scarico secondo **UNI ISO 4755**.",
-              "L'accoppiamento albero–cuscinetto (diametro ≤ 10 mm) è stato tollerato con classe **js5** ricavata dal catalogo **SKF**, integrando il sistema di tolleranze geometriche (GD&T) riferite all'asse di rotazione: rettilineità sull'asse, oscillazione totale sulla portata del cuscinetto e parallelismo sul foro del perno di manovella per garantire il corretto allineamento della biella. La **tavola di assieme** documenta infine il gruppo motore completo tramite vista dall'alto, due sezioni ortogonali e vista isometrica di montaggio."
+              "Per la tavola di parte abbiamo scelto il semi-albero motore, con due viste e due sezioni. La sede della chiavetta Woodruff sul tratto conico è quotata pensando alla lavorazione, compreso il posizionamento della fresa, e sulla filettatura M6 è prescritta una gola di scarico secondo UNI ISO 4755.",
+              "La sede del cuscinetto ha tolleranza js5, presa dal catalogo SKF, con tolleranze geometriche riferite all'asse di rotazione: rettilineità dell'asse, oscillazione totale sulla sede del cuscinetto e parallelismo del foro del perno di manovella, per garantire l'allineamento della biella. La tavola di assieme documenta il gruppo motore con vista dall'alto, due sezioni e una vista isometrica."
             ],
             en: [
-              "For the **part manufacturing drawing**, the crankshaft half-shaft was detailed with 2 principal views and 2 sections: the Woodruff circular keyway machined on the tapered nose was dimensioned for cutter setup and standard tolerances, while the M6 clamping thread specifies a **UNI ISO 4755** thread relief undercut.",
-              "The bearing journal (≤ 10 mm diameter) uses an **SKF catalog js5** fit tolerance paired with full GD&T referenced to the shaft axis datum: axis straightness, total runout on the bearing seat, and parallelism of the crankpin bore to ensure proper connecting-rod alignment. A full **engine assembly drawing** complements the package with a top view, two orthogonal sections, and an isometric assembly view."
+              "For the part drawing we chose the crankshaft half, with two views and two sections. The Woodruff key seat on the tapered end is dimensioned with machining in mind, including cutter positioning, and the M6 thread has a relief groove to UNI ISO 4755.",
+              "The bearing seat has a js5 tolerance from the SKF catalogue, with geometric tolerances referenced to the rotation axis: axis straightness, total runout on the bearing seat and parallelism of the crankpin bore, to keep the connecting rod aligned. The assembly drawing documents the engine group with a top view, two sections and an isometric view."
             ]
           }
         },
         {
           id: "dinamica",
-          title: { it: "Simulazione dinamica di contatto frizione–cestello a 40.000 Hz", en: "40,000 Hz Dynamic Clutch–Drum Contact Simulation" },
+          title: { it: "Simulazione dell'innesto della frizione", en: "Clutch engagement simulation" },
           paragraphs: {
             it: [
-              "In **SolidWorks Motion** è stato studiato il transitorio di innesto della frizione centrifuga: le due semi-frizioni incernierate alla girante sono richiamate radialmente da una molla di trazione la cui rigidezza è stata ricavata analiticamente dalla geometria reale (*G* = 80 GPa, filo *d* = 1,6 mm, diametro medio *D* = 10 mm, *N* = 6 spire → *k* = *G*·*d*⁴ / (8·*D*³·*N*) ≈ 11 N/mm).",
-              "All'albero a gomiti è stata imposta una rampa motore da **0 a 6.000 rpm in 1 s**, richiedendo una frequenza di campionamento di **40.000 Hz** per catturare più punti per giro anche a regime massimo. È stato impostato un contatto di penalità tra le due semi-frizioni (anti-compenetrazione a riposo) e un gruppo di contatto preciso tra frizioni e cestello, esportando poi i CSV per l'analisi quantitativa in **MATLAB**:",
-              "I grafici confermano una **corsa pistone esatta di 28 mm** (oscillazione tra 46 mm e 74 mm, coerente con raggio di manovella 14 mm), l'inizio dell'innesto dinamico poco dopo **t = 0,2 s** quando la forza centrifuga vince la molla trascinando il cestello fino alla velocità della girante, l'andamento armonico crescente della reazione radiale sul perno di manovella e il netto incremento della coppia motrice dopo l'aggancio."
+              "In SolidWorks Motion abbiamo simulato l'innesto della frizione centrifuga. I due ceppi, incernierati al volano, sono trattenuti da una molla di cui abbiamo calcolato la rigidezza dalle misure reali (filo da 1,6 mm, diametro medio 10 mm, 6 spire): circa 11 N/mm.",
+              "Il motore accelera da 0 a 6000 giri/min in un secondo. Per avere più punti per giro anche alla velocità massima serve un campionamento a 40.000 Hz. I risultati, esportati ed elaborati in MATLAB, confermano la corsa del pistone di 28 mm (tra 46 e 74 mm, coerente con il raggio di manovella di 14 mm). Mostrano anche l'innesto della frizione poco dopo 0,2 s, quando la forza centrifuga vince la molla e trascina il cestello, e l'aumento della coppia dopo l'aggancio."
             ],
             en: [
-              "Using **SolidWorks Motion**, the engagement transient of the centrifugal clutch was simulated: two clutch shoes hinged to the flywheel are held radially by a tension spring whose stiffness was computed analytically from physical measurements (*G* = 80 GPa, wire *d* = 1.6 mm, mean coil *D* = 10 mm, *N* = 6 coils → *k* = *G*·*d*⁴ / (8·*D*³·*N*) ≈ 11 N/mm).",
-              "The crankshaft accelerates linearly from **0 to 6,000 rpm in 1 s**, requiring **40,000 Hz** sampling to resolve multiple time steps per revolution at peak speed. A penalty contact prevents shoe interpenetration at rest while precise contact groups resolve shoe-to-drum friction engagement, with CSV exports post-processed in **MATLAB**:",
-              "Results verify an exact **28 mm piston stroke** (46–74 mm, matching the 14 mm crank throw), clutch engagement onset right after **t = 0.2 s** as the drum locks up to flywheel speed, growing harmonic crankpin radial reaction forces, and a sharp rise in motor torque upon engagement."
+              "In SolidWorks Motion we simulated the engagement of the centrifugal clutch. The two shoes, hinged to the flywheel, are held by a spring whose stiffness we computed from the real measurements (1.6 mm wire, 10 mm mean diameter, 6 coils): about 11 N/mm.",
+              "The engine accelerates from 0 to 6000 rpm in one second. Getting several points per revolution even at top speed requires 40,000 Hz sampling. The results, exported and processed in MATLAB, confirm the 28 mm piston stroke (between 46 and 74 mm, consistent with the 14 mm crank radius). They also show clutch engagement just after 0.2 s, when centrifugal force overcomes the spring and drags the drum, and the torque rise after lock-up."
             ]
           },
           figures: [
             {
               src: "assets/img/kawasaki/piston_stroke.png",
               caption: {
-                it: "Corsa del pistone elaborata in MATLAB dalla simulazione a 40 kHz: oscillazione compresa esattamente tra 46 mm e 74 mm (corsa 28 mm).",
-                en: "MATLAB plot of piston stroke from the 40 kHz motion study: exact oscillation between 46 mm and 74 mm (28 mm stroke)."
+                it: "Posizione del pistone: oscilla tra 46 e 74 mm, corsa di 28 mm.",
+                en: "Piston position: it oscillates between 46 and 74 mm, a 28 mm stroke."
               }
             },
             {
               src: "assets/img/kawasaki/clutch_engagement.png",
               caption: {
-                it: "Velocità angolare di girante (blu) e cestello frizione (rosso): il contatto centrifugo si innesca poco dopo 0,2 s trascinando il cestello fino al sincronismo.",
-                en: "Angular velocity of flywheel (blue) vs. clutch drum (red): centrifugal contact begins just after 0.2 s and synchronizes the drum."
+                it: "Velocità del volano (blu) e del cestello (rosso): l'innesto inizia poco dopo 0,2 s.",
+                en: "Flywheel (blue) and drum (red) speed: engagement starts just after 0.2 s."
               }
             },
             {
               src: "assets/img/kawasaki/crankpin_reaction.png",
               caption: {
-                it: "Forza di reazione verticale (asse y) sul perno di manovella: crescita armonica dell'ampiezza con la velocità di rotazione.",
-                en: "Vertical (y-axis) reaction force on the crankpin showing harmonic amplitude growth with engine speed."
+                it: "Reazione verticale sul perno di manovella, che cresce con la velocità.",
+                en: "Vertical reaction on the crankpin, growing with speed."
               }
             },
             {
               src: "assets/img/kawasaki/clutch_torque.png",
               caption: {
-                it: "Coppia motrice sull'albero motore (N·mm): oscillazioni inerziali iniziali e crescita marcata dopo l'innesto della frizione centrifuga.",
-                en: "Crankshaft motor torque (N·mm): initial inertial ripple followed by sharp torque rise after clutch engagement."
+                it: "Coppia sull'albero motore: oscillazioni iniziali e forte aumento dopo l'innesto.",
+                en: "Crankshaft torque: initial ripple and a sharp rise after engagement."
               }
             }
           ]
         },
         {
           id: "render",
-          title: { it: "Rendering fotorealistico e illuminazione di scena", en: "Photorealistic Rendering & Scene Lighting" },
+          title: { it: "Rendering", en: "Rendering" },
           paragraphs: {
             it: [
-              "L'assieme completo è stato infine renderizzato in SolidWorks calibrando texture dei materiali, profondità di campo, offset del piano d'ombra e sostituendo le luci di scena predefinite con una sorgente spotlight direzionale coerente con il sole dello sfondo ambientale, affiancando ai due render realistici una composizione creativa ispirata alla cultura pop giapponese degli anni '80."
+              "Infine abbiamo realizzato i rendering in SolidWorks, curando materiali, profondità di campo e ombre, e sostituendo le luci predefinite con un'unica sorgente direzionale coerente con il sole dello sfondo. Ai due render realistici abbiamo affiancato un'immagine ispirata alla grafica giapponese degli anni '80."
             ],
             en: [
-              "Finally, the full assembly was rendered in SolidWorks with custom material textures, depth of field, calibrated floor shadow offset, and a directional point spotlight aligned with the environment sun—paired with a creative 1980s Japanese pop-culture themed visual."
+              "Finally we produced the renderings in SolidWorks, working on materials, depth of field and shadows, and replacing the default lights with a single directional source matching the sun in the background. Alongside the two realistic renders we made an image inspired by 1980s Japanese graphics."
             ]
           },
           figures: [
@@ -1479,24 +1519,24 @@ window.PORTFOLIO_DATA = {
               src: "assets/img/kawasaki/render_full.jpg",
               cover: true,
               caption: {
-                it: "Rendering fotorealistico d'insieme del Kawasaki TD-18 ambientato con gestione direzionale di luci e ombre.",
-                en: "Full-scene photorealistic render of the Kawasaki TD-18 with directional spotlight and calibrated ground shadow."
+                it: "Rendering d'insieme.",
+                en: "Full render."
               }
             },
             {
               src: "assets/img/kawasaki/render_closeup.jpg",
               cover: true,
               caption: {
-                it: "Rendering ravvicinato sul gruppo motore 2 tempi, serbatoio, carburatore e frizione.",
-                en: "Close-up photorealistic render of the 2-stroke engine, fuel tank, carburetor, and clutch housing."
+                it: "Dettaglio di motore, serbatoio, carburatore e frizione.",
+                en: "Close-up of engine, fuel tank, carburettor and clutch."
               }
             },
             {
               src: "assets/img/kawasaki/render_pop.jpg",
               cover: true,
               caption: {
-                it: "Rendering creativo 'pubblicitario' ispirato alle origini giapponesi anni '80 del decespugliatore Kawasaki.",
-                en: "Creative promotional render inspired by the brushcutter's 1980s Japanese origins."
+                it: "Rendering ispirato alle origini giapponesi del decespugliatore.",
+                en: "Render inspired by the brushcutter's Japanese origins."
               }
             }
           ]
@@ -1521,111 +1561,114 @@ window.PORTFOLIO_DATA = {
       ],
       domainLabel: { it: "Ottimizzazione & FEM · Giunti Bullonati", en: "Optimization & FEM · Bolted Joints" },
       title: {
-        it: "Analisi FEM di dettaglio di un giunto bullonato M10 precaricato (connettore vs filetto 3D)",
-        en: "Detailed 3D Threaded Contact FEA vs. Bolt Connector on a Preloaded M10 Joint"
+        it: "Giunto bullonato M10: connettore semplificato o filetto reale?",
+        en: "M10 bolted joint: simplified connector or real thread?"
       },
       short: {
-        it: "Modellazione parametrica di filettatura metrica ISO M10 con tolleranza g, simulazione del precarico di serraggio da 20 N·m tramite contrazione termica equivalente (ΔT = −525 K) e confronto FEM con connettore vite (con e senza rosetta).",
-        en: "Parametric ISO M10 metric thread modeling with g-tolerance clearance, 20 N·m tightening preload simulated via equivalent thermal contraction (ΔT = −525 K), and contact FEA benchmark against SolidWorks bolt connectors (with and without washer)."
+        it: "Tre modelli FEM dello stesso giunto M10 serrato a 20 N·m: connettore vite, connettore con rosetta e filettatura 3D completa con precarico ottenuto per contrazione termica.",
+        en: "Three FE models of the same M10 joint tightened to 20 N·m: bolt connector, connector with washer, and full 3D thread with preload from thermal contraction."
       },
-      tags: ["SolidWorks Simulation", "Contact FEA", "Bolted Joints", "Thermal Preload", "Mesh Control"],
+      lead: {
+        it: "Nelle simulazioni i bulloni si modellano quasi sempre con un connettore semplificato. Ho confrontato questo approccio con un modello che riproduce davvero la filettatura M10: il connettore descrive bene le piastre, ma non vede il picco di tensione sui primi filetti in presa.",
+        en: "In simulations bolts are almost always modelled with a simplified connector. I compared this approach with a model that actually reproduces the M10 thread: the connector describes the plates well, but misses the stress peak on the first engaged threads."
+      },
+      tags: ["SolidWorks Simulation", "Contact FEA", "Bolted Joints"],
       kpis: [
-        { val: "20 N·m · M10", lbl: { it: "Coppia di serraggio convertita in precarico assiale", en: "Tightening torque converted to axial bolt preload" } },
-        { val: "ΔT = −525 K", lbl: { it: "Contrazione termica equivalente su vite filettata 3D", en: "Equivalent thermal contraction on 3D solid thread" } },
-        { val: { it: "0,15–0,20 mm", en: "0.15–0.20 mm" }, lbl: { it: "Controllo mesh locale sui filetti in presa", en: "Local mesh refinement on engaged thread profiles" } },
-        { val: { it: "3 modelli", en: "3 models" }, lbl: { it: "Connettore · Connettore + rosetta · Filetto 3D", en: "Bolt connector · Washer connector · Full 3D thread" } }
+        { val: { it: "3 modelli", en: "3 models" }, lbl: { it: "dello stesso giunto, dal più semplice al filetto completo", en: "of the same joint, from simplest to full thread" } },
+        { val: { it: "20 N·m", en: "20 N·m" }, lbl: { it: "coppia di serraggio, resa con un ΔT di −525 K", en: "tightening torque, applied as a ΔT of −525 K" } },
+        { val: { it: "30 e lode", en: "30 cum laude" }, lbl: { it: "voto all'esame", en: "exam grade" } }
       ],
       meta: {
-        context: { it: "Corso di Tecniche Avanzate CAD (TAPAC — Progetto 6 · Voto 30 e lode)", en: "Advanced Methods for CAD (TAPAC — Project 6 · Grade 30 cum laude)" },
-        period: { it: "A.A. 2023/2024", en: "A.Y. 2023/2024" },
-        partner: { it: "Università degli Studi di Roma \"Tor Vergata\"", en: "Tor Vergata University of Rome" },
-        role: { it: "Progetto individuale: sketch parametrico filettatura ISO, calcolo analitico precarico/ΔT, setup contatti locali e confronto tensioni/deformazioni", en: "Individual project: parametric ISO thread profile, analytical preload/ΔT derivation, local contact FEA setup & stress/strain benchmark" }
+        context: { it: "Corso di Tecniche Avanzate di Progettazione Assistita dal Calcolatore (TAPAC), esercitazione 6", en: "Advanced Computer-Aided Design course (TAPAC), assignment 6" },
+        period: { it: "2024", en: "2024" },
+        partner: { it: "Università di Roma Tor Vergata", en: "University of Rome Tor Vergata" },
+        role: { it: "Lavoro individuale: profilo del filetto, calcolo del precarico, modelli FEM e confronto", en: "Individual work: thread profile, preload calculation, FE models and comparison" }
       },
       sections: [
         {
           id: "modellazione",
-          title: { it: "Filettatura parametrica M10 e precarico termico equivalente", en: "Parametric M10 Thread & Equivalent Thermal Preload" },
+          title: { it: "Tre modi di modellare lo stesso bullone", en: "Three ways to model the same bolt" },
           paragraphs: {
             it: [
-              "L'obiettivo del lavoro è confrontare tre strategie di modellazione FEM per un collegamento bullonato in acciaio sottoposto a coppia di serraggio *T*_{R} = 20 N·m e forza esterna di separazione di 300 N: (1) connettore vite semplificato, (2) connettore vite con rosetta sottotesta da Toolbox e (3) simulazione di pieno dettaglio con elica filettata M10 reale su vite e madrevite.",
-              "Il profilo della filettatura metrica (passo 1,25 mm, angolo 60°, raggio di fondo 0,18 mm) è stato parametrizzato in SolidWorks introducendo il gioco minimo derivante dalla tolleranza **g** (0,08 mm). Per riprodurre fisicamente lo stato di autotensione del serraggio sul modello solido 3D senza introdurre vincoli artificiali, la forza assiale *F* è stata ricavata analiticamente dalla relazione coppia–precarico per viti metriche ISO e convertita tramite la legge di dilatazione termica lineare (*F* = *α* · Δ*T* · *E* · *A*) in un carico termico uniforme **Δ*T* = −525 K** assegnato al volume della vite."
+              "Il giunto è composto da due piastre in acciaio unite da una vite M10, serrata con una coppia di 20 N·m e caricata da una forza di 300 N che tende a separare le piastre. Ho costruito tre modelli: un connettore vite semplificato, lo stesso connettore con rosetta sottotesta, e un modello completo con la filettatura elicoidale reale su vite e madrevite.",
+              "Il profilo del filetto metrico (passo 1,25 mm, angolo 60°, raggio di fondo 0,18 mm) è parametrico e include il gioco minimo previsto dalla tolleranza g. Per serrare la vite nel modello 3D senza vincoli artificiali ho calcolato il precarico dalla coppia e l'ho trasformato in una contrazione termica equivalente della vite: un ΔT di −525 K. Sui filetti in presa la mesh è raffinata fino a 0,15–0,20 mm."
             ],
             en: [
-              "This study benchmarks three FEA strategies for an alloy-steel bolted joint subjected to *T*_{R} = 20 N·m tightening torque and a 300 N plate separation load: (1) simplified bolt connector, (2) bolt connector with under-head washer, and (3) full-detail 3D contact simulation with explicit helical M10 threads on both bolt and tapped hole.",
-              "The metric thread profile (1.25 mm pitch, 60° angle, 0.18 mm root fillet) was parameterized in SolidWorks including minimum **g-tolerance** clearance (0.08 mm). To induce true self-equilibrated bolt clamping on the 3D solid model, axial preload *F* was derived from the screw-torque equation and converted via linear thermoelasticity (*F* = *α* · Δ*T* · *E* · *A*) into a prescribed volumetric thermal contraction of **Δ*T* = −525 K** across the bolt body."
+              "The joint consists of two steel plates held by an M10 screw, tightened to 20 N·m and loaded by a 300 N force pulling the plates apart. I built three models: a simplified bolt connector, the same connector with an under-head washer, and a full model with the real helical thread on screw and tapped hole.",
+              "The metric thread profile (1.25 mm pitch, 60° angle, 0.18 mm root radius) is parametric and includes the minimum clearance of the g tolerance. To tighten the screw in the 3D model without artificial constraints I computed the preload from the torque and converted it into an equivalent thermal contraction of the screw: a ΔT of −525 K. On the engaged threads the mesh is refined down to 0.15–0.20 mm."
             ]
           },
           figures: [
             {
               src: "assets/img/vite/thread_sketch.jpg",
               caption: {
-                it: "Sketch parametrico del profilo della filettatura metrica ISO M10 (passo 1,25 mm, 60°, gioco minimo da tolleranza g).",
-                en: "Parametric CAD sketch of the ISO M10 metric thread profile (1.25 mm pitch, 60° flank, g-tolerance clearance)."
+                it: "Profilo parametrico del filetto M10, con il gioco della tolleranza g.",
+                en: "Parametric M10 thread profile, with the g tolerance clearance."
               }
             },
             {
               src: "assets/img/vite/joint_bc.jpg",
               caption: {
-                it: "Condizioni al contorno sul giunto bullonato: incastro sulla piastra madrevite e forza di separazione di 300 N sulla piastra superiore.",
-                en: "Boundary conditions on the bolted assembly: fixed tapped plate and 300 N separation load on the upper plate."
+                it: "Vincoli e carichi: piastra filettata incastrata e 300 N sulla piastra superiore.",
+                en: "Constraints and loads: tapped plate fixed and 300 N on the upper plate."
               }
             },
             {
               src: "assets/img/vite/thermal_preload.jpg",
               caption: {
-                it: "Assegnazione del carico termico equivalente (ΔT = −525 K) all'intero volume solido della vite M10 per generare il precarico di serraggio da 20 N·m.",
-                en: "Prescribed volumetric thermal contraction (ΔT = −525 K) applied to the 3D threaded bolt to reproduce the 20 N·m preload."
+                it: "Contrazione termica di −525 K applicata alla vite per ottenere il precarico.",
+                en: "Thermal contraction of −525 K applied to the screw to create the preload."
               }
             },
             {
               src: "assets/img/vite/thread_mesh.jpg",
               caption: {
-                it: "Particolare del raffinamento mesh locale sui filetti in presa di vite e madrevite (lunghezza elementi 0,15–0,20 mm).",
-                en: "Local mesh refinement along engaged bolt and nut threads (0.15–0.20 mm element size)."
+                it: "Mesh raffinata sui filetti in presa.",
+                en: "Refined mesh on the engaged threads."
               }
             }
           ]
         },
         {
           id: "risultati",
-          title: { it: "Distribuzione degli stress sui filetti ed effetto della rosetta", en: "Thread-by-Thread Stress Distribution & Washer Effect" },
+          title: { it: "Risultati", en: "Results" },
           paragraphs: {
             it: [
-              "Mentre le simulazioni con connettore vite (con e senza rosetta) catturano correttamente il campo tensionale globale nelle piastre rimanendo ampiamente sotto il limite elastico (620,4 MPa), la simulazione con rosetta mostra un decadimento radiale più rapido delle tensioni allontanandosi dal foro filettato.",
-              "Il modello di dettaglio a contatti locali sui filetti evidenzia fedelmente la fisica classica dei collegamenti filettati: i filetti liberi restano scarichi, il gambo lavora a trazione uniforme fino al diametro di nocciolo, mentre **sui primi filetti in presa si concentra il picco tensionale con un rapido decadimento assiale** lungo l'elica (903 → 610 → 632 → 561 → 425 MPa), rivelando plasticizzazioni locali sottotesta e sul primo filetto invisibili al modello a connettore."
+              "I due modelli a connettore descrivono bene le tensioni nelle piastre, che restano ben sotto lo snervamento del materiale (620 MPa). Con la rosetta le tensioni si attenuano più rapidamente allontanandosi dal foro.",
+              "Il modello con la filettatura reale mostra invece quello che dice la teoria dei collegamenti filettati: i filetti liberi sono scarichi, il gambo lavora a trazione uniforme e il carico si concentra sui primi filetti in presa. La tensione passa da circa 900 MPa sul primo filetto a circa 425 MPa sul quinto, con plasticizzazioni locali sottotesta e sul primo filetto. Il connettore semplificato non può vedere questi picchi."
             ],
             en: [
-              "While simplified bolt-connector simulations (with and without washer) efficiently capture global plate stresses well below yield (620.4 MPa), adding the washer visibly accelerates radial stress decay away from the bolt hole.",
-              "The full 3D local-contact thread model reproduces classic bolted-joint mechanics: unengaged threads carry zero load, the shank exhibits uniform core tension, and **the first engaged threads absorb the highest load with steep axial stress decay** (903 → 610 → 632 → 561 → 425 MPa), exposing local under-head and first-thread yielding completely missed by connector approximations."
+              "Both connector models describe the plate stresses well, and these stay well below the material's yield strength (620 MPa). With the washer, stresses fade faster moving away from the hole.",
+              "The real-thread model instead shows what threaded-joint theory predicts: free threads carry no load, the shank is in uniform tension and the load concentrates on the first engaged threads. Stress goes from about 900 MPa on the first thread to about 425 MPa on the fifth, with local yielding under the head and on the first thread. The simplified connector cannot capture these peaks."
             ]
           },
           figures: [
             {
               src: "assets/img/vite/washer_stress.jpg",
               caption: {
-                it: "Mappa di Von Mises nella simulazione con connettore vite e rosetta sottotesta (sonda radiale sulle piastre serrate).",
-                en: "Von Mises stress distribution for the bolt-connector model with washer, probing radial stress decay across clamped plates."
+                it: "Von Mises nel modello con connettore e rosetta.",
+                en: "Von Mises stress in the connector-with-washer model."
               }
             },
             {
               src: "assets/img/vite/detail_stress.jpg",
               caption: {
-                it: "Risultati Von Mises sulla simulazione di dettaglio 3D con filetti a contatto: concentrazione sotto-testa e sui primi filetti in presa.",
-                en: "Full-detail 3D threaded contact Von Mises stress map showing under-head and first-thread stress concentrations."
+                it: "Von Mises nel modello con filettatura reale: picchi sottotesta e sui primi filetti.",
+                en: "Von Mises stress in the real-thread model: peaks under the head and on the first threads."
               }
             },
             {
               src: "assets/img/vite/thread_stress_detail.jpg",
               caption: {
-                it: "Ingrandimento sui primi filetti avvitati: ripido calo tensionale dal primo filetto in presa (903 MPa) ai filetti successivi (425 MPa), in accordo con la teoria.",
-                en: "Close-up of the first engaged threads showing rapid axial stress decay from the first loaded thread (903 MPa) upward (425 MPa)."
+                it: "Dettaglio dei primi filetti in presa: la tensione cala rapidamente da un filetto al successivo.",
+                en: "Close-up of the first engaged threads: stress drops quickly from one thread to the next."
               }
             },
             {
               src: "assets/img/vite/detail_strain.jpg",
               caption: {
-                it: "Mappa delle deformazioni equivalenti (ESTRN) nella sezione assiale del modello filettato di dettaglio.",
-                en: "Equivalent strain contour (ESTRN) on the axial section of the detailed 3D threaded joint."
+                it: "Deformazione equivalente nella sezione assiale del modello filettato.",
+                en: "Equivalent strain on the axial section of the threaded model."
               }
             }
           ]
@@ -1650,109 +1693,112 @@ window.PORTFOLIO_DATA = {
       ],
       domainLabel: { it: "Ottimizzazione & FEM · Analisi Modale", en: "Optimization & FEM · Modal Analysis" },
       title: {
-        it: "Ottimizzazione parametrica multi-livello e analisi modale di una struttura a ponte",
-        en: "Multi-Stage Parametric Optimization & Modal Analysis of an Arch-Bridge Structure"
+        it: "Ottimizzazione parametrica e analisi modale di una struttura ad arco",
+        en: "Parametric optimization and modal analysis of an arch structure"
       },
       short: {
-        it: "Ottimizzazione parametrica a 3 livelli annidati in SolidWorks Design Study su una struttura ad arco in ABS-PC caricata a 500 N (−30,8% di massa: 138,44 g → 95,79 g) con verifica statica finale e studio delle prime 3 frequenze proprie.",
-        en: "3-stage nested parametric Design Study in SolidWorks on an ABS-PC arch-bridge structure under 500 N (−30.8% mass: 138.44 g → 95.79 g), followed by static stress/strain check and extraction of the first 3 natural modes."
+        it: "Tre studi di ottimizzazione in SolidWorks, sempre più fini, su una struttura ad arco in ABS-PC caricata a 500 N: massa da 138,4 a 95,8 g, con verifica statica e frequenze proprie.",
+        en: "Three increasingly fine optimization studies in SolidWorks on an ABS-PC arch structure loaded at 500 N: mass from 138.4 to 95.8 g, with static check and natural frequencies."
       },
-      tags: ["SolidWorks Design Study", "Parametric Opt.", "Modal Analysis", "Structural FEA"],
+      lead: {
+        it: "Una struttura ad arco in plastica deve reggere 500 N pesando il meno possibile. Ho descritto il suo profilo con tre parametri e li ho ottimizzati in tre passaggi, dal più grossolano al più fine: la massa scende del 31% e le prime frequenze proprie restano sopra i 790 Hz.",
+        en: "A plastic arch structure must carry 500 N while weighing as little as possible. I described its profile with three parameters and optimized them in three passes, from coarse to fine: mass drops by 31% and the first natural frequencies stay above 790 Hz."
+      },
+      tags: ["SolidWorks Design Study", "SolidWorks Simulation"],
       kpis: [
-        { val: { it: "−30,8%", en: "−30.8%" }, lbl: { it: "Riduzione massa (138,44 g → 95,79 g in 3 stadi)", en: "Mass reduction (138.44 g → 95.79 g across 3 stages)" } },
-        { val: { it: "7,99 MPa", en: "7.99 MPa" }, lbl: { it: "Picco Von Mises finale sotto carico statico di 500 N", en: "Final peak Von Mises stress under 500 N static load" } },
-        { val: { it: "797 Hz", en: "797 Hz" }, lbl: { it: "Prima frequenza propria modale (Modi 2–3: 996 / 1278 Hz)", en: "First natural frequency (Modes 2–3: 996 / 1278 Hz)" } },
-        { val: { it: "0,2 mm / 0,2°", en: "0.2 mm / 0.2°" }, lbl: { it: "Risoluzione finale sui 3 parametri spline di profilo", en: "Final refinement resolution on 3 spline variables" } }
+        { val: { it: "−31%", en: "−31%" }, lbl: { it: "massa, da 138,4 a 95,8 g", en: "mass, from 138.4 to 95.8 g" } },
+        { val: { it: "8,0 MPa", en: "8.0 MPa" }, lbl: { it: "tensione massima finale sotto 500 N", en: "final peak stress under 500 N" } },
+        { val: "797 Hz", lbl: { it: "prima frequenza propria", en: "first natural frequency" } }
       ],
       meta: {
-        context: { it: "Corso di Tecniche Avanzate CAD (TAPAC — Progetto 7 · Voto 30 e lode)", en: "Advanced Methods for CAD (TAPAC — Project 7 · Grade 30 cum laude)" },
-        period: { it: "A.A. 2023/2024", en: "A.Y. 2023/2024" },
-        partner: { it: "Università degli Studi di Roma \"Tor Vergata\"", en: "Tor Vergata University of Rome" },
-        role: { it: "Progetto individuale: parametrizzazione CAD simmetrica, 3 studi di ottimizzazione annidati, verifica statica e analisi di frequenza propria", en: "Individual project: symmetric CAD parameterization, 3 nested optimization studies, static FEA & modal frequency analysis" }
+        context: { it: "Corso di Tecniche Avanzate di Progettazione Assistita dal Calcolatore (TAPAC), esercitazione 7", en: "Advanced Computer-Aided Design course (TAPAC), assignment 7" },
+        period: { it: "2024", en: "2024" },
+        partner: { it: "Università di Roma Tor Vergata", en: "University of Rome Tor Vergata" },
+        role: { it: "Lavoro individuale: modello parametrico, studi di ottimizzazione, verifica statica e analisi modale", en: "Individual work: parametric model, optimization studies, static check and modal analysis" }
       },
       sections: [
         {
           id: "studio",
-          title: { it: "Parametrizzazione CAD e ottimizzazione annidata a 3 stadi", en: "CAD Parameterization & 3-Stage Nested Optimization" },
+          title: { it: "Tre parametri, tre passaggi", en: "Three parameters, three passes" },
           paragraphs: {
             it: [
-              "La struttura a ponte in **ABS-PC** (vincolata su 4 punti di appoggio inferiori e caricata con 500 N distribuiti sulla faccia superiore) è stata interamente governata da due schizzi ortogonali simmetrici controllati da 3 variabili geometriche indipendenti del profilo spline inferiore: angolo di tangenza e coordinate (*x*, *y*) del punto di controllo.",
-              "A partire dalla geometria iniziale (40°, (40, 10) mm, massa 138,44 g), la massa è stata minimizzata sotto vincolo di tensione ammissibile mediante **tre Design Study annidati a passo decrescente**:"
+              "La struttura in ABS-PC appoggia su quattro piedi e porta 500 N distribuiti sulla faccia superiore. Il profilo dell'arco è definito da due schizzi simmetrici, governati da tre variabili: l'angolo di tangenza della spline e le coordinate x e y del suo punto di controllo.",
+              "Partendo dalla geometria iniziale (40°, punto in 40 e 10 mm, 138,4 g) ho minimizzato la massa con un vincolo sulla tensione massima, restringendo a ogni studio l'intervallo e il passo delle variabili:"
             ],
             en: [
-              "An **ABS-PC** arch-bridge component (fixed on 4 lower pads under a 500 N downward deck load) was fully driven by two orthogonal symmetric sketches governed by 3 independent spline parameters: tangency angle and control-point coordinates (*x*, *y*).",
-              "Starting from the baseline design (40°, (40, 10) mm, mass 138.44 g), mass was minimized under a maximum stress constraint via **three progressively refined Design Studies**:"
+              "The ABS-PC structure stands on four feet and carries 500 N distributed on its top face. The arch profile is defined by two symmetric sketches, driven by three variables: the spline tangency angle and the x and y coordinates of its control point.",
+              "Starting from the initial geometry (40°, point at 40 and 10 mm, 138.4 g) I minimized mass with a constraint on peak stress, narrowing range and step of the variables at each study:"
             ]
           },
           bullets: {
             it: [
-              "**Studio 1 (esplorazione ampia):** angolo 25°–40° (step 5°), *x* = 40–80 mm (step 5 mm), *y* = 10–20 mm (step 2 mm) → ottimo 25°, (40, 16) mm con peso sceso a **98,09 g**.",
-              "**Studio 2 (raffinamento intermedio):** angolo 25°–30° (step 1°), *x* = 40–50 mm (step 1 mm), *y* = 15–20 mm (step 1 mm) → ottimo 28°, (41, 17) mm con **96,08 g**.",
-              "**Studio 3 (convergenza fine):** angolo 27°–29° (step 0,2°), *x* = 40–41 mm (step 0,2 mm), *y* = 16–17 mm (step 0,2 mm) → ottimo finale 29°, (40,8, 17) mm con **95,79 g** (−30,8% rispetto al baseline)."
+              "Primo studio, esplorazione ampia (angolo a passi di 5°, coordinate a passi di 2–5 mm): 25°, punto in 40 e 16 mm, 98,1 g.",
+              "Secondo studio, passi di 1° e 1 mm: 28°, punto in 41 e 17 mm, 96,1 g.",
+              "Terzo studio, passi di 0,2° e 0,2 mm: 29°, punto in 40,8 e 17 mm, 95,8 g, il 31% in meno della geometria iniziale. Il guadagno rispetto al secondo studio è ormai piccolo, segno che si è vicini all'ottimo."
             ],
             en: [
-              "**Stage 1 (broad sweep):** angle 25°–40° (5° step), *x* = 40–80 mm (5 mm), *y* = 10–20 mm (2 mm) → optimum 25°, (40, 16) mm, mass dropped to **98.09 g**.",
-              "**Stage 2 (medium refinement):** angle 25°–30° (1° step), *x* = 40–50 mm (1 mm), *y* = 15–20 mm (1 mm) → optimum 28°, (41, 17) mm, mass **96.08 g**.",
-              "**Stage 3 (fine convergence):** angle 27°–29° (0.2° step), *x* = 40–41 mm (0.2 mm), *y* = 16–17 mm (0.2 mm) → final optimum 29°, (40.8, 17) mm, mass **95.79 g** (−30.8% vs. baseline)."
+              "First study, broad sweep (angle in 5° steps, coordinates in 2–5 mm steps): 25°, point at 40 and 16 mm, 98.1 g.",
+              "Second study, 1° and 1 mm steps: 28°, point at 41 and 17 mm, 96.1 g.",
+              "Third study, 0.2° and 0.2 mm steps: 29°, point at 40.8 and 17 mm, 95.8 g, 31% less than the initial geometry. The gain over the second study is now small, a sign that the optimum is close."
             ]
           },
           figures: [
             {
               src: "assets/img/optparam/param_sketch.jpg",
               caption: {
-                it: "Sketch parametrico simmetrico del profilo laterale con le 3 variabili ottimizzate (29°, x = 40,80 mm, y = 17,00 mm).",
-                en: "Symmetric parametric profile sketch showing the 3 optimized spline design variables (29°, x = 40.80 mm, y = 17.00 mm)."
+                it: "Profilo parametrico con i valori ottimi delle tre variabili.",
+                en: "Parametric profile with the optimal values of the three variables."
               }
             },
             {
               src: "assets/img/optparam/static_bc.jpg",
               caption: {
-                it: "Setup della simulazione statica in SolidWorks Simulation: materiale ABS-PC, 4 appoggi incastrati e carico verticale di 500 N.",
-                en: "Static FEA setup in SolidWorks Simulation: ABS-PC material, 4 fixed support pads, and 500 N downward load."
+                it: "Analisi statica: ABS-PC, quattro appoggi incastrati, 500 N verso il basso.",
+                en: "Static analysis: ABS-PC, four fixed supports, 500 N downwards."
               }
             }
           ]
         },
         {
           id: "modale",
-          title: { it: "Verifica statica finale e analisi delle frequenze proprie", en: "Final Static Verification & Natural Frequency Analysis" },
+          title: { it: "Verifica statica e frequenze proprie", en: "Static check and natural frequencies" },
           paragraphs: {
             it: [
-              "Sulla geometria ottima da 95,79 g sono state condotte la verifica statica finale (stress massimo di Von Mises 7,995 MPa localizzato in mezzeria dell'arco e deformazione massima 2,212×10⁻³) e l'**analisi modale** per caratterizzare il comportamento dinamico della struttura alleggerita.",
-              "I primi tre modi propri di vibrare risultano ben distanziati dalle tipiche eccitazioni a bassa frequenza: **Modo 1 (flessionale antisimmetrico) a 797,02 Hz**, **Modo 2 (torsionale) a 995,89 Hz** e **Modo 3 (flessionale verticale simmetrico in chiave d'arco) a 1.278,4 Hz**."
+              "Sulla geometria finale da 95,8 g la tensione massima di Von Mises è di 8,0 MPa, in mezzeria dell'arco, con una deformazione massima di 2,2 × 10⁻³.",
+              "Poiché alleggerire una struttura ne riduce anche la rigidezza, ho calcolato le prime tre frequenze proprie: 797 Hz (flessione antisimmetrica), 996 Hz (torsione) e 1278 Hz (flessione verticale simmetrica). Restano ben lontane dalle eccitazioni a bassa frequenza."
             ],
             en: [
-              "The final 95.79 g design underwent static FEA verification (peak Von Mises stress 7.995 MPa at the crown and max equivalent strain 2.212×10⁻³) followed by **modal analysis** to assess dynamic stiffness after mass reduction.",
-              "The first three natural modes confirm high dynamic stiffness well above low-frequency excitations: **Mode 1 (antisymmetric bending) at 797.02 Hz**, **Mode 2 (torsional) at 995.89 Hz**, and **Mode 3 (symmetric crown vertical bending) at 1,278.4 Hz**."
+              "On the final 95.8 g geometry the peak Von Mises stress is 8.0 MPa, at mid-span, with a maximum strain of 2.2 × 10⁻³.",
+              "Since lightening a structure also lowers its stiffness, I computed the first three natural frequencies: 797 Hz (antisymmetric bending), 996 Hz (torsion) and 1278 Hz (symmetric vertical bending). They remain well away from low-frequency excitation."
             ]
           },
           figures: [
             {
               src: "assets/img/optparam/von_mises.jpg",
               caption: {
-                it: "Mappa tensionale di Von Mises sul modello ottimizzato (95,79 g): picco di 7,995 MPa concentrato nella sezione centrale snella.",
-                en: "Final Von Mises stress contour on the optimized 95.79 g bridge (7.995 MPa peak at mid-span)."
+                it: "Von Mises sulla geometria ottimizzata: massimo di 8,0 MPa al centro.",
+                en: "Von Mises stress on the optimized geometry: 8.0 MPa peak at the centre."
               }
             },
             {
               src: "assets/img/optparam/mode1.jpg",
               caption: {
-                it: "Analisi modale — 1ª frequenza propria (797,02 Hz): modo flessionale antisimmetrico.",
-                en: "Modal analysis — 1st natural frequency (797.02 Hz): antisymmetric bending mode."
+                it: "Primo modo, 797 Hz: flessione antisimmetrica.",
+                en: "First mode, 797 Hz: antisymmetric bending."
               }
             },
             {
               src: "assets/img/optparam/mode2.jpg",
               caption: {
-                it: "Analisi modale — 2ª frequenza propria (995,89 Hz): modo torsionale della campata.",
-                en: "Modal analysis — 2nd natural frequency (995.89 Hz): torsional span mode."
+                it: "Secondo modo, 996 Hz: torsione.",
+                en: "Second mode, 996 Hz: torsion."
               }
             },
             {
               src: "assets/img/optparam/mode3.jpg",
               caption: {
-                it: "Analisi modale — 3ª frequenza propria (1.278,4 Hz): modo flessionale verticale simmetrico in chiave.",
-                en: "Modal analysis — 3rd natural frequency (1,278.4 Hz): symmetric vertical crown bending mode."
+                it: "Terzo modo, 1278 Hz: flessione verticale simmetrica.",
+                en: "Third mode, 1278 Hz: symmetric vertical bending."
               }
             }
           ]
@@ -1781,134 +1827,137 @@ window.PORTFOLIO_DATA = {
       ],
       domainLabel: { it: "Ottimizzazione & FEM · Metamateriali", en: "Optimization & FEM · Metamaterials" },
       title: {
-        it: "Modellazione 3D parametrica e caratterizzazione FEA di una struttura lattiginosa TPMS",
-        en: "Parametric 3D Modeling & Gibson-Ashby FEA of a Mathematical TPMS Lattice"
+        it: "Struttura reticolare TPMS: dal modello CAD alla legge di Gibson-Ashby",
+        en: "TPMS lattice: from the CAD model to the Gibson-Ashby law"
       },
       short: {
-        it: "Ricostruzione CAD parametrica in SolidWorks di una superficie matematica implicita con controllo di curvatura (analisi zebra) e campagna FEA di compressione su 5 spessori (0,2–1,0 mm) per l'estrazione dei parametri di Gibson-Ashby.",
-        en: "Parametric SolidWorks reconstruction of an implicit mathematical surface with zebra curvature verification, followed by a 5-thickness compression FEA sweep (0.2–1.0 mm) to extract Gibson-Ashby scaling laws."
+        it: "Ricostruzione in SolidWorks di una superficie minima triplamente periodica definita da un'equazione, e prove FEM di compressione su 5 spessori di parete per ricavare i parametri di Gibson-Ashby.",
+        en: "SolidWorks reconstruction of a triply periodic minimal surface defined by an equation, and FE compression tests on 5 wall thicknesses to extract the Gibson-Ashby parameters."
       },
-      tags: ["SolidWorks", "SolidWorks Simulation", "MATLAB", "TPMS / Gibson-Ashby"],
+      lead: {
+        it: "Una superficie minima triplamente periodica (TPMS) è definita da un'equazione, non da uno schizzo. L'ho ricostruita in SolidWorks con superfici a curvatura controllata, ne ho fatto un reticolo e l'ho caratterizzato a compressione: il rapporto tra peso e rigidezza migliora nettamente oltre 0,4 mm di spessore.",
+        en: "A triply periodic minimal surface (TPMS) is defined by an equation, not a sketch. I rebuilt it in SolidWorks with curvature-controlled surfaces, turned it into a lattice and characterized it in compression: the weight-to-stiffness ratio improves sharply above 0.4 mm wall thickness."
+      },
+      tags: ["MATLAB", "SolidWorks", "SolidWorks Simulation"],
       kpis: [
-        { val: { it: "5 spessori", en: "5 thicknesses" }, lbl: { it: "Campagna FEA parametrica (0,2 ÷ 1,0 mm)", en: "Parametric FEA sweep (0.2 to 1.0 mm wall)" } },
-        { val: "312–2042", lbl: { it: "Rigidezza a compressione [N/mm] (292 → 1575 mm³)", en: "Compressive stiffness [N/mm] (292 → 1575 mm³)" } },
-        { val: { it: "C1 = 1,3–2,8", en: "C1 = 1.3–2.8" }, lbl: { it: "Costante Gibson-Ashby estratta (0,4 ÷ 1,0 mm)", en: "Extracted Gibson-Ashby C1 constant (0.4–1.0 mm)" } },
-        { val: "G2 Zebra", lbl: { it: "Continuità di curvatura e controllo residui su 6 punti", en: "Curvature continuity & 6-point implicit residual check" } }
+        { val: { it: "312 → 2042", en: "312 → 2042" }, lbl: { it: "N/mm di rigidezza, da 0,2 a 1,0 mm di spessore", en: "N/mm stiffness, from 0.2 to 1.0 mm wall" } },
+        { val: { it: "1,3–2,8", en: "1.3–2.8" }, lbl: { it: "costante C1 di Gibson-Ashby tra 0,4 e 1,0 mm", en: "Gibson-Ashby constant C1 between 0.4 and 1.0 mm" } },
+        { val: { it: "5 spessori", en: "5 thicknesses" }, lbl: { it: "simulati a compressione", en: "simulated in compression" } }
       ],
       meta: {
-        context: { it: "Corso di Tecniche Avanzate CAD (TAPAC — Progetti 3 & 5 · Voto 30 e lode)", en: "Advanced Methods for CAD (TAPAC — Projects 3 & 5 · Grade 30 cum laude)" },
-        period: { it: "A.A. 2023/2024", en: "A.Y. 2023/2024" },
-        partner: { it: "Università degli Studi di Roma \"Tor Vergata\"", en: "Tor Vergata University of Rome" },
-        role: { it: "Progetto individuale completo (MATLAB, modellazione superfici CAD, campagna FEA e caratterizzazione Gibson-Ashby)", en: "Individual project (MATLAB surface sampling, CAD surface modeling, FEA sweep & Gibson-Ashby analysis)" }
+        context: { it: "Corso di Tecniche Avanzate di Progettazione Assistita dal Calcolatore (TAPAC), esercitazioni 3 e 5", en: "Advanced Computer-Aided Design course (TAPAC), assignments 3 and 5" },
+        period: { it: "2024", en: "2024" },
+        partner: { it: "Università di Roma Tor Vergata", en: "University of Rome Tor Vergata" },
+        role: { it: "Lavoro individuale: campionamento in MATLAB, superfici CAD, simulazioni FEM e analisi di Gibson-Ashby", en: "Individual work: MATLAB sampling, CAD surfaces, FE simulations and Gibson-Ashby analysis" }
       },
       sections: [
         {
           id: "modellazione",
-          title: { it: "Ricostruzione CAD da equazione matematica implicita (TAPAC 3)", en: "CAD Reconstruction from Implicit Equations (TAPAC 3)" },
+          title: { it: "Dall'equazione al CAD", en: "From the equation to CAD" },
           paragraphs: {
             it: [
-              "Partendo dalla visualizzazione in **MATLAB** di una superficie triplamente periodica (TPMS) definita da equazione implicita e sfruttandone la simmetria ad ottanti, è stato ricostruito in **SolidWorks** un ottante unitario tramite curve di livello esplicitate su piani paralleli lungo *z*, sei superfici ausiliarie di sweep ruotate di 90° per controllare tangenza e curvatura ai bordi, e una superficie di riempimento vincolata in curvatura.",
-              "L'accuratezza dell'approssimazione è stata quantificata valutando i residui dell'equazione implicita su **6 punti campionati** (errore minimo nella zona centrale fino a −0,0476, crescente vicino ai bordi vincolati dallo sweep) e verificando le strisce zebra. La cella base di lato π mm è stata resa completamente scalabile via tabella equazioni SolidWorks (compensando lo spessore prima dello scaling) e consolidata con **micro-sfere parametriche agli spigoli** per risolvere le giunzioni non-manifold in fase di ripetizione booleana."
+              "La cella parte da un'equazione implicita, visualizzata in MATLAB. Sfruttando la sua simmetria ho ricostruito in SolidWorks solo un ottavo della cella: curve di livello su piani paralleli, sei superfici ausiliarie per controllare tangenza e curvatura ai bordi e una superficie di riempimento a curvatura vincolata.",
+              "Per misurare la precisione ho calcolato il residuo dell'equazione in sei punti della superficie: è minimo al centro e cresce verso i bordi, dove comandano le superfici ausiliarie. L'analisi zebra conferma la continuità di curvatura. La cella è scalabile tramite equazioni, con lo spessore compensato prima della scalatura, e piccole sfere agli spigoli rendono robusta l'unione tra celle quando si costruisce il reticolo."
             ],
             en: [
-              "Starting from **MATLAB** plots of an implicit Triply Periodic Minimal Surface (TPMS) and leveraging octant symmetry, one-eighth of the unit cell was reconstructed in **SolidWorks** using iso-contour curves on parallel *z*-planes, six 90° auxiliary sweep patches controlling boundary tangency/curvature, and a curvature-continuous filled surface.",
-              "Accuracy was checked via implicit-equation residuals across **6 sampled points** (tightest near the center down to −0.0476) and zebra stripe analysis. The π mm base cell was parameterized via SolidWorks equations (pre-compensating wall thickness before scaling) and fitted with **parametric corner spheres** to guarantee robust Boolean merging across the periodic 3D lattice."
+              "The cell starts from an implicit equation, plotted in MATLAB. Using its symmetry I rebuilt only one eighth of the cell in SolidWorks: contour curves on parallel planes, six auxiliary surfaces to control tangency and curvature at the edges, and a curvature-constrained fill surface.",
+              "To measure accuracy I computed the equation residual at six points on the surface: it is smallest at the centre and grows towards the edges, where the auxiliary surfaces take over. Zebra analysis confirms curvature continuity. The cell is scalable through equations, with thickness compensated before scaling, and small spheres at the corners make the union between cells robust when building the lattice."
             ]
           },
           figures: [
             {
               src: "assets/img/lattice/matlab_cell.jpg",
               caption: {
-                it: "Visualizzazione della cella matematica implicita originale generata in MATLAB prima della ricostruzione CAD.",
-                en: "Original implicit mathematical unit cell plotted in MATLAB prior to CAD reconstruction."
+                it: "La cella definita dall'equazione, visualizzata in MATLAB.",
+                en: "The cell defined by the equation, plotted in MATLAB."
               }
             },
             {
               src: "assets/img/lattice/fill_surface.jpg",
               caption: {
-                it: "Costruzione dell'ottante in SolidWorks: superficie di riempimento con vincolo di curvatura sulle 6 superfici di sweep e curve di livello.",
-                en: "Octant construction in SolidWorks: curvature-constrained filled surface guided by 6 auxiliary sweep patches and z-level contours."
+                it: "Costruzione dell'ottavo di cella in SolidWorks: curve di livello, superfici ausiliarie e superficie di riempimento.",
+                en: "Building one eighth of the cell in SolidWorks: contour curves, auxiliary surfaces and fill surface."
               }
             },
             {
               src: "assets/img/tpms/lattice_3d.jpg",
               caption: {
-                it: "Reticolo 3D parametrico finale costruito per ripetizione e unione solida delle celle unitarie.",
-                en: "Final 3D parametric lattice obtained by periodic replication and Boolean union."
+                it: "Reticolo finale ottenuto ripetendo e unendo le celle.",
+                en: "Final lattice obtained by repeating and joining the cells."
               }
             },
             {
               src: "assets/img/tpms/zebra.jpg",
               caption: {
-                it: "Analisi delle strisce zebra: continuità regolare della curvatura tra celle adiacenti attorno alla micro-sfera di giunzione.",
-                en: "Zebra stripe analysis verifying smooth curvature continuity across adjacent cells around the junction sphere."
+                it: "Analisi zebra: curvatura continua tra celle adiacenti.",
+                en: "Zebra analysis: continuous curvature between adjacent cells."
               }
             }
           ]
         },
         {
           id: "fea",
-          title: { it: "Campagna FEA a compressione e legge di Gibson-Ashby (TAPAC 5)", en: "Compression FEA Sweep & Gibson-Ashby Law (TAPAC 5)" },
+          title: { it: "Prove di compressione e legge di Gibson-Ashby", en: "Compression tests and the Gibson-Ashby law" },
           paragraphs: {
             it: [
-              "Il reticolo in **ABS** (cella cubica di inviluppo 20×20×20 mm³) è stato solidalizzato tra due piastre spesse (inferiore 3 mm, superiore 4–10 mm per trascurarne la deformabilità flessionale) per distribuire uniformemente un carico assiale di **50 N** su **5 simulazioni FEA a mesh solida fine** al variare dello spessore di parete (0,2 → 1,0 mm).",
-              "I grafici elaborati in MATLAB dimostrano che l'aumento di rigidezza domina l'incremento di massa: oltre 0,4 mm il rapporto **peso/rigidezza decresce sensibilmente**. Normalizzando modulo e densità relativa rispetto a un cubo pieno dello stesso materiale, le costanti *C*_{1} estratte per la legge di Gibson-Ashby (comportamento flessionale) rientrano perfettamente nell'intervallo teorico per tutti gli spessori da 0,4 a 1,0 mm:"
+              "Ho simulato un provino di 2 × 2 × 2 celle in ABS (20 mm di lato) tra due piastre spesse, caricato a compressione con 50 N, per cinque spessori di parete da 0,2 a 1,0 mm.",
+              "La rigidezza cresce più in fretta della massa: oltre 0,4 mm il rapporto tra peso e rigidezza scende nettamente. Confrontando modulo e densità con un cubo pieno dello stesso materiale ho ricavato la costante C1 della legge di Gibson-Ashby, che per gli spessori da 0,4 a 1,0 mm rientra nell'intervallo atteso per le strutture che lavorano a flessione:"
             ],
             en: [
-              "The **ABS** lattice (20×20×20 mm³ cubic envelope) was bonded between thick end-plates (3 mm bottom, 4–10 mm top to suppress plate bending) to apply a uniform **50 N** compressive load across **5 fine-mesh solid FEA runs** spanning wall thicknesses from 0.2 to 1.0 mm.",
-              "MATLAB post-processing confirms that stiffness gains outpace mass growth, with the **weight-to-stiffness ratio dropping sharply above 0.4 mm**. Normalizing against a solid reference cube yields Gibson-Ashby *C*_{1} constants well within established bending-dominated cellular solid bounds from 0.4 to 1.0 mm:"
+              "I simulated a 2 × 2 × 2 cell ABS specimen (20 mm side) between two thick plates, loaded in compression with 50 N, for five wall thicknesses from 0.2 to 1.0 mm.",
+              "Stiffness grows faster than mass: above 0.4 mm the weight-to-stiffness ratio drops sharply. Comparing modulus and density with a solid cube of the same material I extracted the constant C1 of the Gibson-Ashby law, which for thicknesses from 0.4 to 1.0 mm falls within the expected range for bending-dominated structures:"
             ]
           },
           bullets: {
             it: [
-              "*t* = 0,2 mm: volume 292,31 mm³ · rigidezza **312 N/mm** · *C*_{1} = 5,8",
-              "*t* = 0,4 mm: volume 585,14 mm³ · rigidezza **602 N/mm** · *C*_{1} = 2,8",
-              "*t* = 0,6 mm: volume 879,24 mm³ · rigidezza **1.084 N/mm** · *C*_{1} = 2,2",
-              "*t* = 0,8 mm: volume 1.274,75 mm³ · rigidezza **1.632 N/mm** · *C*_{1} = 1,6",
-              "*t* = 1,0 mm: volume 1.575,25 mm³ · rigidezza **2.042 N/mm** · *C*_{1} = 1,3 (oltre a sondaggio degli hotspot di snervamento per la stima critica di *C*_{2})."
+              "0,2 mm: 292 mm³ di materiale, rigidezza 312 N/mm, C1 = 5,8",
+              "0,4 mm: 585 mm³, 602 N/mm, C1 = 2,8",
+              "0,6 mm: 879 mm³, 1084 N/mm, C1 = 2,2",
+              "0,8 mm: 1275 mm³, 1632 N/mm, C1 = 1,6",
+              "1,0 mm: 1575 mm³, 2042 N/mm, C1 = 1,3"
             ],
             en: [
-              "*t* = 0.2 mm: volume 292.31 mm³ · stiffness **312 N/mm** · *C*_{1} = 5.8",
-              "*t* = 0.4 mm: volume 585.14 mm³ · stiffness **602 N/mm** · *C*_{1} = 2.8",
-              "*t* = 0.6 mm: volume 879.24 mm³ · stiffness **1,084 N/mm** · *C*_{1} = 2.2",
-              "*t* = 0.8 mm: volume 1,274.75 mm³ · stiffness **1,632 N/mm** · *C*_{1} = 1.6",
-              "*t* = 1.0 mm: volume 1,575.25 mm³ · stiffness **2,042 N/mm** · *C*_{1} = 1.3 (plus local yield-stress probing for critical *C*_{2} assessment)."
+              "0.2 mm: 292 mm³ of material, stiffness 312 N/mm, C1 = 5.8",
+              "0.4 mm: 585 mm³, 602 N/mm, C1 = 2.8",
+              "0.6 mm: 879 mm³, 1084 N/mm, C1 = 2.2",
+              "0.8 mm: 1275 mm³, 1632 N/mm, C1 = 1.6",
+              "1.0 mm: 1575 mm³, 2042 N/mm, C1 = 1.3"
             ]
           },
           figures: [
             {
               src: "assets/img/tpms/fem_mesh.jpg",
               caption: {
-                it: "Mesh solida fine sul provino cellulare 2×2×2 in ABS con piastre rigide di carico (50 N) e incastro alla base.",
-                en: "Fine solid tetrahedral mesh on the 2×2×2 ABS lattice specimen with rigid loading end-plates (50 N)."
+                it: "Mesh del provino 2 × 2 × 2 tra le piastre di carico.",
+                en: "Mesh of the 2 × 2 × 2 specimen between the loading plates."
               }
             },
             {
               src: "assets/img/tpms/fem_disp.jpg",
               caption: {
-                it: "Mappa degli spostamenti risultanti URES (max 0,160 mm a t = 0,2 mm) sotto carico di compressione assiale di 50 N.",
-                en: "Resultant displacement contour URES (max 0.160 mm at t = 0.2 mm) under 50 N axial compression."
+                it: "Spostamenti sotto 50 N con parete da 0,2 mm (massimo 0,16 mm).",
+                en: "Displacement under 50 N with 0.2 mm walls (0.16 mm maximum)."
               }
             },
             {
               src: "assets/img/tpms/stiffness_plot.png",
               caption: {
-                it: "Andamento della rigidezza assiale [N/mm] al variare dello spessore di parete (0,2–1,0 mm).",
-                en: "Compressive stiffness [N/mm] vs. wall thickness (0.2–1.0 mm) plotted in MATLAB."
+                it: "Rigidezza a compressione in funzione dello spessore di parete.",
+                en: "Compressive stiffness versus wall thickness."
               }
             },
             {
               src: "assets/img/lattice/weight_stiffness.png",
               caption: {
-                it: "Rapporto peso/rigidezza in funzione dello spessore: crollo netto oltre 0,4 mm a conferma del guadagno di efficienza strutturale.",
-                en: "Weight-to-stiffness ratio vs. wall thickness showing a pronounced drop beyond 0.4 mm."
+                it: "Rapporto tra peso e rigidezza: cala nettamente oltre 0,4 mm.",
+                en: "Weight-to-stiffness ratio: it drops sharply above 0.4 mm."
               }
             },
             {
               src: "assets/img/lattice/yield_probes.jpg",
               caption: {
-                it: "Sondaggio nodale degli hotspot tensionali (1,37–4,62 MPa) per la valutazione critica del parametro C2 di Gibson-Ashby.",
-                en: "Nodal stress probing of peak hotspots (1.37–4.62 MPa) used to evaluate Gibson-Ashby strength parameter C2."
+                it: "Tensioni nei punti più sollecitati, usate per stimare il parametro di resistenza C2.",
+                en: "Stresses at the most loaded points, used to estimate the strength parameter C2."
               }
             }
           ]
@@ -1933,104 +1982,107 @@ window.PORTFOLIO_DATA = {
       ],
       domainLabel: { it: "Ottimizzazione & FEM · DfAM", en: "Optimization & FEM · DfAM" },
       title: {
-        it: "Ottimizzazione topologica SIMP & stampa 3D di un gancio strutturale",
-        en: "SIMP Topology Optimization & FDM 3D Printing of a Structural Hook"
+        it: "Ottimizzazione topologica e stampa 3D di un gancio",
+        en: "Topology optimization and 3D printing of a hook"
       },
       short: {
-        it: "4 iterazioni progressive di ottimizzazione topologica SIMP in SolidWorks (mono e multi-loadcase), ricostruzione organica con Power Surfacing, verifica statica FEA e preparazione di stampa 3D in Z-ABS ottimizzando orientamento dei layer e supporti.",
-        en: "4 progressive SIMP topology optimization iterations in SolidWorks (single & multi-loadcase), organic NURBS reconstruction via Power Surfacing, final FEA verification, and Z-ABS FDM build-orientation optimization."
+        it: "Quattro studi di ottimizzazione topologica in SolidWorks, ricostruzione della forma con Power Surfacing, verifica FEM e preparazione della stampa in Z-ABS.",
+        en: "Four topology optimization studies in SolidWorks, shape reconstruction with Power Surfacing, FE check and print preparation in Z-ABS."
       },
-      tags: ["SolidWorks Simulation", "SIMP Topology", "Power Surfacing", "Z-Suite / FDM"],
+      lead: {
+        it: "Un gancio da parete stampato in 3D, progettato lasciando che sia l'ottimizzazione topologica a decidere dove serve materiale. Dopo quattro studi ho ricostruito la forma organica in CAD, l'ho verificata e preparata per la stampa: pesa 5 g e lavora a meno di un quindicesimo della resistenza dell'ABS.",
+        en: "A 3D-printed wall hook, designed by letting topology optimization decide where material is needed. After four studies I rebuilt the organic shape in CAD, checked it and prepared it for printing: it weighs 5 g and works at less than a fifteenth of ABS strength."
+      },
+      tags: ["SolidWorks Simulation", "Power Surfacing", "Z-Suite / FDM"],
       kpis: [
-        { val: { it: "4 iterazioni", en: "4 iterations" }, lbl: { it: "Affinamento progressivo dominio & appoggio inferiore", en: "Progressive domain & lower support-pad refinement" } },
-        { val: { it: "1,97 MPa", en: "1.97 MPa" }, lbl: { it: "Picco Von Mises finale (< 30 MPa rottura Z-ABS)", en: "Final peak Von Mises stress (vs. 30 MPa ABS UTS)" } },
-        { val: "5 g · 0% infill", lbl: { it: "2 shell, layer 0,20 mm su Zortrax M200 Plus (55 min)", en: "2 shells, 0.20 mm layer on Zortrax M200 Plus (55 min)" } },
-        { val: "DfAM", lbl: { it: "Orientamento layer per evitare taglio interlaminare", en: "Layer orientation chosen against inter-layer shear" } }
+        { val: { it: "2,0 MPa", en: "2.0 MPa" }, lbl: { it: "tensione massima, contro i 30 MPa di rottura dell'ABS", en: "peak stress, against 30 MPa ABS strength" } },
+        { val: "5 g", lbl: { it: "di materiale, stampato in 55 minuti", en: "of material, printed in 55 minutes" } },
+        { val: { it: "4 studi", en: "4 studies" }, lbl: { it: "di ottimizzazione topologica", en: "of topology optimization" } }
       ],
       meta: {
-        context: { it: "Corso di Tecniche Avanzate CAD (TAPAC — Progetto 8 · Voto 30 e lode)", en: "Advanced Methods for CAD (TAPAC — Project 8 · Grade 30 cum laude)" },
-        period: { it: "A.A. 2023/2024", en: "A.Y. 2023/2024" },
-        partner: { it: "Università degli Studi di Roma \"Tor Vergata\"", en: "Tor Vergata University of Rome" },
-        role: { it: "Ottimizzazione topologica iterativa (4 studi), ricostruzione CAD organica, verifica FEM e preparazione G-code FDM", en: "4-stage iterative topology optimization, organic CAD reconstruction, FEA verification & FDM slicing" }
+        context: { it: "Corso di Tecniche Avanzate di Progettazione Assistita dal Calcolatore (TAPAC), esercitazione 8", en: "Advanced Computer-Aided Design course (TAPAC), assignment 8" },
+        period: { it: "2024", en: "2024" },
+        partner: { it: "Università di Roma Tor Vergata", en: "University of Rome Tor Vergata" },
+        role: { it: "Lavoro individuale: studi di ottimizzazione, ricostruzione CAD, verifica FEM e preparazione della stampa", en: "Individual work: optimization studies, CAD reconstruction, FE check and print preparation" }
       },
       sections: [
         {
           id: "iterazioni",
-          title: { it: "4 studi iterativi di ottimizzazione topologica SIMP", en: "4 Iterative SIMP Topology Optimization Studies" },
+          title: { it: "Quattro studi di ottimizzazione topologica", en: "Four topology optimization studies" },
           paragraphs: {
             it: [
-              "Partendo da un dominio parallelepipedo ricavato per sottrazione booleana della zona vietata, sono stati condotti **4 studi topologici successivi** in SolidWorks Simulation con obiettivo di minimizzazione della massa e vincolo tensionale al 90% del carico a rottura dell'ABS (30 MPa), piano di simmetria centrale e carico verticale arrotondato prudenzialmente a **13 N** (a fronte di 12,85 N nominali).",
-              "I primi due studi hanno rivelato la tendenza naturale della struttura a scaricare la flessione contro la piastra metallica inferiore: introducendo nello Studio 3 e ampliando nello Studio 4 una zona di appoggio vincolata in basso, lo slider di massa ha mostrato un **cut-off netto** generando due tiranti superiori e due puntoni inferiori distinti. È stato inoltre confrontato uno studio **multi-loadcase** con forza orizzontale di 4,7 N, poi scartato per l'instabilità del singolo puntone inferiore risultante."
+              "Il dominio di partenza è un blocco da cui sono state sottratte le zone che devono restare libere. In SolidWorks Simulation ho minimizzato la massa con un vincolo sulla tensione (90% della resistenza a rottura dell'ABS, 30 MPa), un piano di simmetria e un carico verticale di 13 N, arrotondato per eccesso rispetto ai 12,85 N nominali.",
+              "I primi due studi hanno mostrato che la struttura tende a scaricare la flessione appoggiandosi alla piastra inferiore. Ho quindi aggiunto, e poi ampliato, una zona di appoggio in basso: la distribuzione di materiale si è separata in modo netto in due bracci superiori a trazione e due puntoni inferiori a compressione. Ho provato anche un caso con una forza orizzontale aggiuntiva di 4,7 N, poi scartato perché produceva un unico puntone inferiore a rischio di instabilità."
             ],
             en: [
-              "Starting from a bounding block minus keep-out regions, **4 sequential topology studies** were executed in SolidWorks Simulation minimizing mass under a 90% ABS ultimate-strength limit (30 MPa), central symmetry, and a conservative **13 N** vertical load (vs. 12.85 N nominal).",
-              "Studies 1–2 revealed natural bending transfer against the lower rear plate; adding and expanding a lower support-contact pad in Studies 3–4 produced a **sharp density cut-off** yielding two upper tension arms and two lower compression struts. A **multi-loadcase** study adding 4.7 N horizontal load was also evaluated and discarded due to buckling risk on its single lower strut."
+              "The starting domain is a block with the areas that must stay free removed. In SolidWorks Simulation I minimized mass with a stress constraint (90% of the ABS ultimate strength, 30 MPa), a symmetry plane and a 13 N vertical load, rounded up from the nominal 12.85 N.",
+              "The first two studies showed that the structure tends to relieve bending by leaning on the lower plate. I therefore added, and then enlarged, a support area at the bottom: material separated sharply into two upper arms in tension and two lower struts in compression. I also tried a case with an extra 4.7 N horizontal force, then discarded it because it produced a single lower strut at risk of buckling."
             ]
           },
           figures: [
             {
               src: "assets/img/hook/study1_opt.jpg",
               caption: {
-                it: "Studio topologico 1 sul dominio ampio iniziale: individuazione dei percorsi principali di carico attorno ai fori viti.",
-                en: "Topology Study 1 on the initial broad domain identifying primary load paths around mounting holes."
+                it: "Primo studio sul dominio iniziale: i percorsi di carico principali attorno ai fori delle viti.",
+                en: "First study on the initial domain: main load paths around the screw holes."
               }
             },
             {
               src: "assets/img/hook/study4_opt.jpg",
               caption: {
-                it: "Studio topologico 4 (finale): ampliamento della zona inferiore e cut-off netto con due puntoni d'appoggio separati.",
-                en: "Final Topology Study 4 with expanded lower domain and crisp density cut-off forming twin lower support struts."
+                it: "Quarto studio: con la zona di appoggio ampliata compaiono due puntoni separati.",
+                en: "Fourth study: with the enlarged support area two separate struts appear."
               }
             },
             {
               src: "assets/img/hook/mesh_overlay.jpg",
               caption: {
-                it: "Sovrapposizione tra la mesh organica SIMP e la prima ricostruzione solida in Power Surfacing.",
-                en: "Overlay of the raw SIMP density mesh and the reconstructed Power Surfacing organic solid."
+                it: "Risultato dell'ottimizzazione sovrapposto alla prima ricostruzione in Power Surfacing.",
+                en: "Optimization result overlaid on the first Power Surfacing reconstruction."
               }
             }
           ]
         },
         {
           id: "verifica",
-          title: { it: "Ricostruzione CAD, verifica FEA e scelte di stampa 3D", en: "CAD Reconstruction, FEA & FDM Build Strategy" },
+          title: { it: "Ricostruzione, verifica e stampa", en: "Reconstruction, check and printing" },
           paragraphs: {
             it: [
-              "La mesh ottimizzata è stata ricalcata in SolidWorks con **Power Surfacing** terminando i puntoni inferiori su superfici piane di appoggio e raccordando le sedi del gancio per agevolare la stampa. La verifica statica finale conferma un ampio margine strutturale: picco di Von Mises **1,973 MPa** (oltre 15× inferiore alla rottura dell'ABS) e deformazione equivalente massima **5,955×10⁻⁴**.",
-              "In **Z-Suite** (Zortrax M200/M300 Plus, Z-ABS, layer 0,20 mm) sono stati confrontati l'appoggio sulla faccia posteriore e la stampa laterale: è stato scelto l'**appoggio sulla base posteriore** con **2 shell e 0% infill** (~5 g, 55 min, supporti snelliti sotto i bridge) per ridurre drasticamente i supporti ed evitare di sollecitare l'adesione tra layer a taglio."
+              "Ho ricalcato la forma ottimizzata in SolidWorks con Power Surfacing, chiudendo i puntoni su superfici piane di appoggio e raccordando le sedi del gancio per facilitare la stampa. La verifica statica dà una tensione massima di 2,0 MPa, più di 15 volte sotto la rottura dell'ABS.",
+              "In Z-Suite (Zortrax M200 Plus, Z-ABS, layer da 0,20 mm) ho confrontato due orientamenti. Ho scelto la stampa appoggiata sulla faccia posteriore, con 2 perimetri e riempimento nullo: circa 5 g e 55 minuti. Così si riducono i supporti e gli strati non vengono caricati a taglio, il punto debole dei pezzi stampati."
             ],
             en: [
-              "The topology mesh was traced in SolidWorks using **Power Surfacing** with flat support pads and print-friendly fillets. Final static FEA confirmed a large safety margin: **1.973 MPa** peak Von Mises stress (>15× below ABS UTS) and **5.955×10⁻⁴** maximum equivalent strain.",
-              "In **Z-Suite** (Zortrax M200/M300 Plus, Z-ABS, 0.20 mm layer height), flat rear-base orientation outperformed sideways printing: using **2 shells and 0% infill** (~5 g, 55 min, trimmed bridge supports) minimized support removal and avoided inter-layer shear loading."
+              "I traced the optimized shape in SolidWorks with Power Surfacing, ending the struts on flat support faces and filleting the hook seats to ease printing. The static check gives a peak stress of 2.0 MPa, more than 15 times below the ABS ultimate strength.",
+              "In Z-Suite (Zortrax M200 Plus, Z-ABS, 0.20 mm layers) I compared two orientations. I chose printing on the rear face, with 2 perimeters and no infill: about 5 g and 55 minutes. This reduces supports and keeps the layers out of shear, the weak point of printed parts."
             ]
           },
           figures: [
             {
               src: "assets/img/gancio/fem_strain.jpg",
               caption: {
-                it: "Verifica FEA finale sul gancio ricostruito: tensione di Von Mises (picco 1,973 MPa).",
-                en: "Final FEA verification on the reconstructed hook: Von Mises stress (1.973 MPa peak)."
+                it: "Verifica finale: tensione di Von Mises, massimo 2,0 MPa.",
+                en: "Final check: Von Mises stress, 2.0 MPa maximum."
               }
             },
             {
               src: "assets/img/hook/strain_final.jpg",
               caption: {
-                it: "Verifica FEA finale: mappa delle deformazioni equivalenti ESTRN (picco 5,955×10⁻⁴).",
-                en: "Final FEA verification: equivalent strain contour ESTRN (5.955×10⁻⁴ peak)."
+                it: "Verifica finale: deformazione equivalente.",
+                en: "Final check: equivalent strain."
               }
             },
             {
               src: "assets/img/gancio/slicing_3d.jpg",
               caption: {
-                it: "Anteprima di stampa in Z-Suite (Zortrax M200 Plus, Z-ABS): orientamento ottimizzato sulla base e supporti semplificati.",
-                en: "Z-Suite build preview (Zortrax M200 Plus, Z-ABS) with optimized flat base orientation and simplified supports."
+                it: "Anteprima di stampa in Z-Suite, appoggiata sulla faccia posteriore.",
+                en: "Print preview in Z-Suite, resting on the rear face."
               }
             },
             {
               src: "assets/img/hook/zsuite_section.jpg",
               caption: {
-                it: "Vista in sezione del G-code in Z-Suite evidenziando la struttura cava ultra-leggera a 2 shell e 0% riempimento.",
-                en: "Cross-sectional G-code preview in Z-Suite illustrating the ultra-lightweight 2-shell, 0%-infill hollow cross-section."
+                it: "Sezione del percorso di stampa: pezzo cavo con 2 perimetri e nessun riempimento.",
+                en: "Section of the toolpath: hollow part with 2 perimeters and no infill."
               }
             }
           ]
@@ -2059,111 +2111,114 @@ window.PORTFOLIO_DATA = {
       ],
       domainLabel: { it: "CAD & Meccanismi · Compliant Mechanisms", en: "CAD & Mechanisms · Compliant Mechanisms" },
       title: {
-        it: "Meccanismi flessibili: modello di Howell, FEM e simulazioni RecurDyn (Discrete & Full Flex)",
-        en: "Compliant Mechanisms: Howell Pseudo-Rigid, FEM & RecurDyn Flex-Multibody"
+        it: "Meccanismi flessibili: modello di Howell, FEM e RecurDyn a confronto",
+        en: "Compliant mechanisms: Howell model, FEM and RecurDyn compared"
       },
       short: {
-        it: "Modellazione e validazione incrociata di meccanismi cedevoli attraverso metodo analitico pseudo-rigido di Howell, analisi FEM a elementi shell (2,5–20 N) e simulazioni multibody flessibili in RecurDyn (Discrete-Flex 48 beam vs Full-Flex).",
-        en: "Cross-validation of compliant mechanisms comparing Howell's analytical pseudo-rigid body model, shell-element FEM (2.5–20 N), and RecurDyn flexible multibody dynamics (48-beam Discrete-Flex vs. Full-Flex)."
+        it: "Lo stesso meccanismo cedevole studiato in tre modi: modello pseudo-rigido di Howell, FEM a elementi shell e simulazioni multibody flessibili in RecurDyn.",
+        en: "The same compliant mechanism studied three ways: Howell's pseudo-rigid model, shell-element FEM and flexible multibody simulations in RecurDyn."
       },
-      tags: ["RecurDyn", "SolidWorks", "MATLAB", "Howell PRBM", "Flexible Multibody"],
+      lead: {
+        it: "Nei meccanismi flessibili il movimento nasce dalla deformazione delle aste, non da cerniere. Ho confrontato tre modi di simularli, dal più rapido al più completo: le traiettorie coincidono, ma stimare le tensioni con una formula semplificata le sovrastima fino a cinque volte.",
+        en: "In compliant mechanisms motion comes from the bending of the links, not from hinges. I compared three ways to simulate them, from fastest to most complete: trajectories agree, but estimating stresses with a simplified formula overestimates them up to five times."
+      },
+      tags: ["RecurDyn", "SolidWorks", "MATLAB", "Howell PRBM"],
       kpis: [
-        { val: "48 beam", lbl: { it: "Discretizzazione Discrete-Flex (EN 10270-1, 206 GPa)", en: "Discrete-Flex beam chain (EN 10270-1, 206 GPa)" } },
-        { val: "136 MPa", lbl: { it: "Stress massimo reale Full-Flex (vs 322–728 MPa analitico)", en: "True Full-Flex peak stress (vs. 322–728 MPa analytical)" } },
-        { val: "10 → 50 °/s", lbl: { it: "Rampa dinamica 60 s per effetti elastici e inerziali", en: "60 s speed ramp capturing elastic & inertial effects" } },
-        { val: { it: "3 metodi", en: "3 methods" }, lbl: { it: "Benchmark Howell PRBM · SolidWorks FEM · RecurDyn", en: "Howell PRBM · SolidWorks FEM · RecurDyn benchmark" } }
+        { val: { it: "3 metodi", en: "3 methods" }, lbl: { it: "Howell, FEM shell e RecurDyn sullo stesso meccanismo", en: "Howell, shell FEM and RecurDyn on the same mechanism" } },
+        { val: "136 MPa", lbl: { it: "tensione massima reale, contro 322–728 MPa stimati a mano", en: "real peak stress, against 322–728 MPa estimated by hand" } },
+        { val: { it: "48 travi", en: "48 beams" }, lbl: { it: "per discretizzare la lamina in Discrete-Flex", en: "to discretize the blade in Discrete-Flex" } }
       ],
       meta: {
-        context: { it: "Corso di Tecniche Avanzate CAD (TAPAC — Progetti 9 & 10 · Voto 30 e lode)", en: "Advanced Methods for CAD (TAPAC — Projects 9 & 10 · Grade 30 cum laude)" },
-        period: { it: "A.A. 2023/2024", en: "A.Y. 2023/2024" },
-        partner: { it: "Università degli Studi di Roma \"Tor Vergata\"", en: "Tor Vergata University of Rome" },
-        role: { it: "Derivazione analitica Howell, modelli SolidWorks/RecurDyn, post-processing MATLAB e analisi critica delle tensioni", en: "Howell analytical derivation, SolidWorks/RecurDyn models, MATLAB post-processing & stress analysis" }
+        context: { it: "Corso di Tecniche Avanzate di Progettazione Assistita dal Calcolatore (TAPAC), esercitazioni 9 e 10", en: "Advanced Computer-Aided Design course (TAPAC), assignments 9 and 10" },
+        period: { it: "2024", en: "2024" },
+        partner: { it: "Università di Roma Tor Vergata", en: "University of Rome Tor Vergata" },
+        role: { it: "Lavoro individuale: calcolo con il modello di Howell, modelli SolidWorks e RecurDyn, elaborazione in MATLAB", en: "Individual work: Howell model calculation, SolidWorks and RecurDyn models, MATLAB processing" }
       },
       sections: [
         {
           id: "howell",
-          title: { it: "Modello pseudo-rigido di Howell vs simulazioni FEM shell (TAPAC 9)", en: "Howell Pseudo-Rigid Body Model vs. Shell FEM (TAPAC 9)" },
+          title: { it: "Modello di Howell contro FEM", en: "Howell model versus FEM" },
           paragraphs: {
             it: [
-              "Nella prima parte (TAPAC 9) un meccanismo cedevole composto da corpo rigido e due aste flessibili in ABS (una incastrata–libera e una incastrata–incastrata) è stato ricondotto a un quadrilatero articolato pseudo-rigido equivalente mediante le formule di **Howell** (*γ* = 0,8517): rigidezza torsionale *K* = 8,633 N·mm/deg a distanza 44,49 mm sul ramo incastrato–libero, e *K* = 19,728 N·mm/deg a 19,279 mm dal telaio su ciascuna delle due cerniere del ramo incastrato–incastrato.",
-              "Il modello multibody 3D con molle torsionali (rampa 0 → 20 N in 10 s, mantenimento fino a 15 s) è stato confrontato con **6 simulazioni FEM a elementi shell** (2,5, 5, 7,5, 10, 15 e 20 N). La **traiettoria del punto medio** mostra un ottimo accordo fino a 20 N, mentre lo spostamento angolare evidenzia uno scostamento ai carichi medio-bassi (che si riduce a 20 N) dovuto al rilascio rotazionale sulla cerniera del ramo sinistro."
+              "Il primo meccanismo è formato da un corpo rigido e da due aste flessibili in ABS, una incastrata da un lato e libera dall'altro, l'altra incastrata a entrambi gli estremi. Con le formule di Howell l'ho trasformato in un quadrilatero articolato equivalente, con cerniere e molle torsionali al posto delle zone che si flettono: 8,6 N·mm/grado sull'asta libera e 19,7 N·mm/grado su ciascuna cerniera dell'asta incastrata.",
+              "Ho confrontato il modello multibody con molle (carico da 0 a 20 N in 10 s) con sei simulazioni FEM a elementi shell, da 2,5 a 20 N. La traiettoria del punto medio coincide bene fino a 20 N. L'angolo di rotazione mostra invece uno scarto ai carichi bassi, che si riduce a 20 N, dovuto alla cerniera del ramo sinistro che rilascia parte della curvatura dell'asta."
             ],
             en: [
-              "In Part 1 (TAPAC 9), a compliant mechanism combining a rigid coupler with two ABS flexural beams (one fixed-free, one fixed-fixed) was converted into an equivalent four-bar pseudo-rigid body model via **Howell's formulation** (*γ* = 0.8517): torsional stiffness *K* = 8.633 N·mm/deg at 44.49 mm on the fixed-free arm, and *K* = 19.728 N·mm/deg at 19.279 mm on each fixed-fixed joint.",
-              "The 3D multibody model with torsional springs (0 → 20 N ramp over 10 s, hold to 15 s) was validated against **6 shell-element FEM simulations** (2.5, 5, 7.5, 10, 15, and 20 N). The **midpoint trajectory** matched closely even at 20 N, while coupler rotation revealed a low-load offset (closing at 20 N) caused by hinge rotation relieving beam curvature on the pinned branch."
+              "The first mechanism consists of a rigid body and two flexible ABS links, one clamped at one end and free at the other, the other clamped at both ends. With Howell's formulas I turned it into an equivalent four-bar linkage, with hinges and torsional springs in place of the bending zones: 8.6 N·mm/degree on the free link and 19.7 N·mm/degree on each hinge of the clamped link.",
+              "I compared the multibody model with springs (load from 0 to 20 N over 10 s) with six shell-element FE simulations, from 2.5 to 20 N. The midpoint trajectory agrees well up to 20 N. The rotation angle instead shows a gap at low loads, shrinking at 20 N, caused by the left-branch hinge releasing part of the link curvature."
             ]
           },
           figures: [
             {
               src: "assets/img/flex/howell_schema.png",
               caption: {
-                it: "Schema cinematico del meccanismo flessibile (asta incastrata–cerniera e asta incastrata–incastrata) analizzato con il metodo di Howell.",
-                en: "Kinematic schematic of the compliant mechanism solved via Howell's pseudo-rigid body method."
+                it: "Schema del meccanismo flessibile studiato con il metodo di Howell.",
+                en: "Layout of the compliant mechanism studied with Howell's method."
               }
             },
             {
               src: "assets/img/flex/prbm_cad.jpg",
               caption: {
-                it: "Modello CAD 3D del quadrilatero articolato pseudo-rigido equivalente con 3 cerniere elastiche torsionali.",
-                en: "3D CAD model of the equivalent pseudo-rigid four-bar mechanism with 3 torsional spring joints."
+                it: "Quadrilatero articolato equivalente, con tre cerniere elastiche.",
+                en: "Equivalent four-bar linkage, with three elastic hinges."
               }
             },
             {
               src: "assets/img/flex/prbm_vs_fem_traj.png",
               caption: {
-                it: "Traiettoria del punto medio del corpo rigido: ottimo accordo tra curva multibody continua (blu) e sonde FEM shell fino a 20 N (arancione).",
-                en: "Midpoint trajectory comparison showing tight agreement between continuous PRBM multibody (blue) and shell FEM probes up to 20 N (orange)."
+                it: "Traiettoria del punto medio: modello di Howell (blu) e FEM (arancione) coincidono fino a 20 N.",
+                en: "Midpoint trajectory: Howell model (blue) and FEM (orange) agree up to 20 N."
               }
             },
             {
               src: "assets/img/flex/fem_5n_disp.jpg",
               caption: {
-                it: "Deformata FEM a elementi shell sotto carico orizzontale di 5 N (spostamento risultante URES max 19,43 mm).",
-                en: "Shell-element FEM deformed shape under 5 N horizontal force (max URES displacement 19.43 mm)."
+                it: "Deformata FEM sotto 5 N orizzontali.",
+                en: "FE deformed shape under 5 N horizontal load."
               }
             }
           ]
         },
         {
           id: "recurdyn",
-          title: { it: "Simulazioni Flex-Multibody in RecurDyn: Discrete-Flex vs Full-Flex (TAPAC 10)", en: "RecurDyn Flex-Multibody: Discrete-Flex vs. Full-Flex (TAPAC 10)" },
+          title: { it: "Lamina flessibile in RecurDyn", en: "Flexible blade in RecurDyn" },
           paragraphs: {
             it: [
-              "Nella seconda parte (TAPAC 10) il meccanismo con lamina elastica in acciaio al carbonio **EN 10270-1 classe SM** (*E* = 206 GPa, *G* = 81,5 GPa, *ρ* = 7,85 kg/dm³) è stato simulato in **RecurDyn** confrontando **Discrete-Flex** (48 elementi beam con molle torsionali) e **Full-Flex** (mesh shell diretta della lamina) in due regimi: quasi-statico (*ω* = 2π/30 rad/s, 1 giro in 30 s) e dinamico con rampa **10 → 50 °/s** in 60 s.",
-              "Traiettorie del baricentro di biella e coppie motrici (inclusa l'inversione di segno quando l'energia elastica immagazzinata spinge il meccanismo e la crescita d'ampiezza dovuta alle forze d'inerzia nella rampa) risultano **praticamente sovrapposte**. Sotto il profilo tensionale emerge però una lezione chiave: il contour **Full-Flex** rileva *σ*_{max} = 136 MPa in entrambi i regimi (*t* = 7,53 s e 8,4 s), mentre la formula semplificata *σ* = (*M* / *I*) · (*h* / 2) applicata alla coppia totale sovrastima fortemente gli stress (322 MPa e 728 MPa) inglobando i contributi inerziali e trascurando il rilascio rotazionale della cerniera."
+              "Il secondo meccanismo è un manovellismo con una lamina in acciaio per molle (EN 10270-1). In RecurDyn l'ho simulato in due modi: Discrete-Flex, con la lamina divisa in 48 travi collegate da molle, e Full-Flex, con la lamina modellata da una mesh shell. Due regimi di moto: quasi statico, un giro in 30 s, e una rampa di velocità da 10 a 50 °/s in 60 s.",
+              "Traiettorie e coppie motrici dei due modelli sono praticamente sovrapposte, compresa l'inversione di segno della coppia quando l'energia elastica accumulata spinge il meccanismo. Sulle tensioni però emerge la differenza: il modello Full-Flex dà una tensione massima di 136 MPa, mentre la formula di flessione applicata alla coppia totale la stima in 322 e 728 MPa, perché include le forze d'inerzia e ignora il rilascio della cerniera."
             ],
             en: [
-              "In Part 2 (TAPAC 10), a compliant crank-rocker with a carbon-steel flexure (**EN 10270-1 SM**, *E* = 206 GPa, *G* = 81.5 GPa, *ρ* = 7.85 kg/dm³) was modeled in **RecurDyn** comparing **Discrete-Flex** (48 beam elements + torsional springs) against **Full-Flex** (directly meshed flexible blade) under both quasi-static rotation (*ω* = 2π/30 rad/s, 30 s/rev) and a 60 s velocity ramp (**10 → 50 °/s**).",
-              "Coupler trajectories and driving torques—clearly capturing torque sign reversal from elastic energy release and dynamic inertial growth along the ramp—**nearly coincide**. For stresses, however, Full-Flex contours give a true peak of *σ*_{max} = 136 MPa (*t* = 7.53 s and 8.4 s), whereas estimating stress analytically via *σ* = (*M* / *I*) · (*h* / 2) from total crank torque grossly overpredicts (322 and 728 MPa) by lumping inertial loads and ignoring hinge rotation relief."
+              "The second mechanism is a crank linkage with a spring-steel blade (EN 10270-1). In RecurDyn I simulated it two ways: Discrete-Flex, with the blade split into 48 beams joined by springs, and Full-Flex, with the blade modelled by a shell mesh. Two motion regimes: quasi-static, one turn in 30 s, and a speed ramp from 10 to 50 °/s over 60 s.",
+              "Trajectories and driving torques of the two models practically overlap, including the torque sign reversal when stored elastic energy pushes the mechanism. Stresses however reveal the difference: the Full-Flex model gives a peak stress of 136 MPa, while the bending formula applied to the total torque estimates 322 and 728 MPa, because it includes inertia forces and ignores the hinge release."
             ]
           },
           figures: [
             {
               src: "assets/img/recurdyn/fullflex_model.jpg",
               caption: {
-                it: "Modello Full-Flex del meccanismo flessibile in ambiente RecurDyn con lamina flessibile meshata in acciaio EN 10270-1.",
-                en: "Full-Flex compliant mechanism model in RecurDyn featuring the meshed EN 10270-1 steel flexible blade."
+                it: "Modello Full-Flex in RecurDyn, con la lamina in acciaio meshata.",
+                en: "Full-Flex model in RecurDyn, with the meshed steel blade."
               }
             },
             {
               src: "assets/img/flex/prbm_vs_fem_angle.png",
               caption: {
-                it: "Confronto dell'angolo di rotazione del corpo massivo tra modello multibody (blu) e sonde FEM (arancione) nel progetto TAPAC 9.",
-                en: "Coupler rotation angle comparison between multibody PRBM (blue) and shell FEM probes (orange) in TAPAC 9."
+                it: "Angolo di rotazione del corpo rigido nel primo meccanismo: modello di Howell (blu) e FEM (arancione).",
+                en: "Rotation angle of the rigid body in the first mechanism: Howell model (blue) and FEM (orange)."
               }
             },
             {
               src: "assets/img/recurdyn/trajectory_plot.png",
               caption: {
-                it: "Traiettoria del baricentro di biella durante la rampa 10–50 °/s in RecurDyn: sovrapposizione quasi perfetta tra Discrete-Flex e Full-Flex.",
-                en: "Coupler center-of-mass trajectory during the 10–50 °/s ramp in RecurDyn showing near-perfect Discrete-Flex vs. Full-Flex agreement."
+                it: "Traiettoria del baricentro della biella durante la rampa: Discrete-Flex e Full-Flex quasi coincidenti.",
+                en: "Coupler centre-of-mass trajectory during the ramp: Discrete-Flex and Full-Flex almost coincide."
               }
             },
             {
               src: "assets/img/recurdyn/torque_plot.png",
               caption: {
-                it: "Coppia motrice nel tempo sotto rampa 10–50 °/s (0–60 s): evidenza dei contributi elastici periodici e dell'amplificazione inerziale crescente.",
-                en: "Crank driving torque across the 60 s velocity ramp illustrating elastic energy recovery and growing inertial amplitude."
+                it: "Coppia motrice durante la rampa: contributo elastico periodico e componente inerziale crescente.",
+                en: "Driving torque during the ramp: periodic elastic contribution and growing inertial component."
               }
             }
           ]
@@ -2188,67 +2243,70 @@ window.PORTFOLIO_DATA = {
       ],
       domainLabel: { it: "Ottimizzazione & FEM · Design Generativo", en: "Optimization & FEM · Generative Design" },
       title: {
-        it: "Ottimizzazione di strutture cellulari di Voronoi tramite pipeline MATLAB → SolidWorks",
-        en: "Iterative Voronoi Cellular Structure Optimization (MATLAB → SolidWorks Pipeline)"
+        it: "Strutture cellulari di Voronoi generate in MATLAB e modellate in SolidWorks",
+        en: "Voronoi cellular structures generated in MATLAB and modelled in SolidWorks"
       },
       short: {
-        it: "Sviluppo di una pipeline MATLAB → SolidWorks per generare e ottimizzare iterativamente in peso una tassellatura strutturale di Voronoi simmetrica (20 vertici, vincolo di spaziatura minima 50 mm) su un dominio 900×900 mm.",
-        en: "Automated MATLAB-to-SolidWorks workflow generating and iteratively weight-optimizing a symmetric 20-seed Voronoi structural tessellation (50 mm minimum spacing constraint) on a 900×900 mm domain."
+        it: "Script MATLAB che genera una tassellatura di Voronoi simmetrica e la porta in SolidWorks, usato per alleggerire in quattro tentativi una piastra di 900 × 900 mm.",
+        en: "MATLAB script that generates a symmetric Voronoi tessellation and brings it into SolidWorks, used to lighten a 900 × 900 mm plate in four attempts."
       },
-      tags: ["MATLAB", "SolidWorks", "Voronoi Tessellation", "Generative Design"],
+      lead: {
+        it: "Una piastra quadrata va riempita con una struttura cellulare di Voronoi usando il minimo materiale. Ho scritto uno script MATLAB che genera la tassellatura e la trasferisce in SolidWorks, e ho cercato in quattro tentativi la disposizione dei punti che dà la struttura più leggera.",
+        en: "A square plate has to be filled with a Voronoi cellular structure using as little material as possible. I wrote a MATLAB script that generates the tessellation and transfers it to SolidWorks, and in four attempts I looked for the point layout that gives the lightest structure."
+      },
+      tags: ["MATLAB", "SolidWorks"],
       kpis: [
-        { val: { it: "4 iterazioni", en: "4 iterations" }, lbl: { it: "Evoluzione topologica mirata alla riduzione peso", en: "Progressive topological weight-minimization steps" } },
-        { val: "10 + 10", lbl: { it: "Vertici generati e specchiati rispetto a y = 450 mm", en: "Seed points mirrored symmetrically across y = 450 mm" } },
-        { val: "≥ 50 mm", lbl: { it: "Vincolo geometrico di distanza minima tra vertici", en: "Minimum inter-vertex spacing constraint" } },
-        { val: "MATLAB → CAD", lbl: { it: "Esportazione automatica coordinate in SolidWorks", en: "Automated vertex export to SolidWorks sketch/solid" } }
+        { val: { it: "4 tentativi", en: "4 attempts" }, lbl: { it: "per trovare la disposizione più leggera", en: "to find the lightest layout" } },
+        { val: { it: "20 punti", en: "20 points" }, lbl: { it: "10 generati e 10 specchiati", en: "10 generated and 10 mirrored" } },
+        { val: "≥ 50 mm", lbl: { it: "distanza minima tra i punti", en: "minimum distance between points" } }
       ],
       meta: {
-        context: { it: "Corso di Tecniche Avanzate CAD (TAPAC — Progetto 4 · Voto 30 e lode)", en: "Advanced Methods for CAD (TAPAC — Project 4 · Grade 30 cum laude)" },
-        period: { it: "A.A. 2023/2024", en: "A.Y. 2023/2024" },
-        partner: { it: "Università degli Studi di Roma \"Tor Vergata\"", en: "Tor Vergata University of Rome" },
-        role: { it: "Progetto individuale: scripting MATLAB per generazione tassellatura Voronoi, esportazione dati e modellazione CAD in SolidWorks", en: "Individual project: MATLAB Voronoi scripting, automated data export & SolidWorks solid modeling" }
+        context: { it: "Corso di Tecniche Avanzate di Progettazione Assistita dal Calcolatore (TAPAC), esercitazione 4", en: "Advanced Computer-Aided Design course (TAPAC), assignment 4" },
+        period: { it: "2024", en: "2024" },
+        partner: { it: "Università di Roma Tor Vergata", en: "University of Rome Tor Vergata" },
+        role: { it: "Lavoro individuale: script MATLAB, esportazione dei dati e modellazione in SolidWorks", en: "Individual work: MATLAB script, data export and SolidWorks modelling" }
       },
       sections: [
         {
           id: "iterazioni",
-          title: { it: "Strategia di posizionamento dei vertici e riduzione progressiva del peso", en: "Seed Placement Strategy & Progressive Weight Reduction" },
+          title: { it: "Dove mettere i punti", en: "Where to place the points" },
           paragraphs: {
             it: [
-              "Sfruttando la simmetria del dominio 900×900 mm con intaglio centrale, lo script MATLAB genera i primi 10 punti seme nella metà superiore e li specchia automaticamente rispetto all'asse *y* = 450 mm, esportando le coordinate dei segmenti della tassellatura di Voronoi per la ricostruzione immediata del reticolo in **SolidWorks**.",
-              "Attraverso **4 iterazioni mirate** (rispettando il vincolo di distanza minima 50 mm tra vertici), si è passati da una distribuzione equispaziata lungo la linea media (Tentativo 1) al raggruppamento compatto in cluster simmetrici (Tentativi 2 e 3), fino alla **configurazione ottima finale (Tentativo 4)**: due cluster compatti da 10 punti posizionati strategicamente verso l'estremità destra del dominio per sfruttare i tre bordi esterni come taglio geometrico dei lati dei poligoni, ottenendo la struttura complessivamente più leggera."
+              "Il dominio è un quadrato di 900 × 900 mm con un intaglio centrale, simmetrico rispetto alla linea orizzontale a 450 mm. Lo script MATLAB genera 10 punti nella metà superiore, li specchia nella metà inferiore, calcola la tassellatura di Voronoi ed esporta i segmenti in SolidWorks, dove il reticolo diventa un solido.",
+              "Il peso della struttura dipende dalla lunghezza totale delle pareti, quindi dalla posizione dei punti, che devono restare ad almeno 50 mm l'uno dall'altro. Sono partito da punti equidistanti lungo la linea media, poi ho provato gruppi compatti. La soluzione più leggera, al quarto tentativo, raccoglie i punti in due gruppi vicini al lato destro: così i tre bordi esterni tagliano i lati dei poligoni e la lunghezza totale delle pareti si riduce."
             ],
             en: [
-              "Exploiting symmetry of the notched 900×900 mm design domain, a custom MATLAB script defines 10 seed points in the upper half and mirrors them across *y* = 450 mm, exporting Voronoi edge matrices directly into **SolidWorks** for rapid solid lattice generation.",
-              "Across **4 targeted iterations** under a 50 mm minimum seed-spacing constraint, the layout evolved from uniform centerline spacing (Attempt 1) through clustered configurations (Attempts 2–3) to the **lightest optimal layout (Attempt 4)**: two compact 10-seed clusters placed strategically near the right boundary so that the three surrounding domain edges clip polygon wall lengths and minimize total structural mass."
+              "The domain is a 900 × 900 mm square with a central notch, symmetric about the horizontal line at 450 mm. The MATLAB script generates 10 points in the upper half, mirrors them into the lower half, computes the Voronoi tessellation and exports the segments to SolidWorks, where the lattice becomes a solid.",
+              "The structure's weight depends on the total wall length, and therefore on where the points are, which must stay at least 50 mm apart. I started with evenly spaced points along the centre line, then tried compact groups. The lightest solution, at the fourth attempt, gathers the points into two groups near the right side: this way the three outer edges cut the polygon sides and total wall length drops."
             ]
           },
           figures: [
             {
               src: "assets/img/voronoi/sud1.png",
               caption: {
-                it: "Iterazione 1: vertici equispaziati lungo la linea media per validare la pipeline MATLAB → SolidWorks.",
-                en: "Iteration 1: evenly spaced seeds along the domain centerline to validate the MATLAB → SolidWorks pipeline."
+                it: "Primo tentativo: punti equidistanti lungo la linea media, per verificare il passaggio da MATLAB a SolidWorks.",
+                en: "First attempt: evenly spaced points along the centre line, to check the MATLAB to SolidWorks transfer."
               }
             },
             {
               src: "assets/img/voronoi/sud2.png",
               caption: {
-                it: "Iterazione 2: raggruppamento locale in cluster simmetrici da 5 punti rispettando il vincolo dei 50 mm.",
-                en: "Iteration 2: localized symmetric 5-point clusters respecting the 50 mm minimum spacing rule."
+                it: "Secondo tentativo: gruppi simmetrici di 5 punti.",
+                en: "Second attempt: symmetric groups of 5 points."
               }
             },
             {
               src: "assets/img/voronoi/sud3.png",
               caption: {
-                it: "Iterazione 3: impacchettamento denso al centro del dominio (scartata perché più pesante della 2ª).",
-                en: "Iteration 3: dense central packing (discarded due to higher total wall length than Iteration 2)."
+                it: "Terzo tentativo: punti concentrati al centro, più pesante del secondo.",
+                en: "Third attempt: points packed in the centre, heavier than the second."
               }
             },
             {
               src: "assets/img/voronoi/sud4.png",
               caption: {
-                it: "Iterazione 4 (ottima finale): due cluster da 10 punti posizionati presso i tre bordi destri per troncare i lati del reticolo e minimizzare il peso.",
-                en: "Iteration 4 (final optimum): dual 10-point clusters positioned near the right edges to clip polygon struts and minimize weight."
+                it: "Quarto tentativo, il più leggero: due gruppi vicini ai bordi di destra.",
+                en: "Fourth attempt, the lightest: two groups near the right edges."
               }
             }
           ]
@@ -2267,38 +2325,37 @@ window.PORTFOLIO_DATA = {
       thumbContain: false,
       domainLabel: { it: "CAD & Meccanismi · Superfici SubD", en: "CAD & Mechanisms · Surface Modeling" },
       title: {
-        it: "Modellazione ergonomica SubD / NURBS (Power Surfacing) & rendering di un trapano avvitatore",
-        en: "Ergonomic Power Drill Modeling via SubD / NURBS Power Surfacing & Rendering"
+        it: "Trapano avvitatore modellato con superfici SubD",
+        en: "Cordless drill modelled with SubD surfaces"
       },
       short: {
-        it: "Modellazione avanzata di superfici organiche ergonomiche con suddivisione SubD e conversione NURBS in SolidWorks (Power Surfacing), integrazione del mandrino meccanico e rendering fotorealistico in ambiente officina.",
-        en: "Advanced organic surface modeling using SubD subdivision and NURBS conversion in SolidWorks (Power Surfacing), mechanical chuck integration, and photorealistic workshop rendering."
+        it: "Scocca ergonomica modellata con superfici di suddivisione (SubD) e convertita in NURBS con Power Surfacing in SolidWorks, con mandrino e rendering.",
+        en: "Ergonomic housing modelled with subdivision surfaces (SubD) and converted to NURBS with Power Surfacing in SolidWorks, with chuck and rendering."
       },
-      tags: ["SolidWorks", "Power Surfacing", "SubD / NURBS", "Rendering"],
-      kpis: [
-        { val: "SubD → NURBS", lbl: { it: "Scocca organica continua convertita in solido CAD", en: "Organic SubD shell converted to solid NURBS CAD" } },
-        { val: { it: "Ergonomia", en: "Ergonomics" }, lbl: { it: "Impugnatura sagomata, feritoie e sedi comandi", en: "Sculpted grip, cooling vents & trigger housings" } },
-        { val: "Hybrid CAD", lbl: { it: "Integrazione superfici libere + meccanica parametrica", en: "Freeform surfacing merged with parametric mechanics" } },
-        { val: { it: "30 e lode", en: "30 cum laude" }, lbl: { it: "Corso Tecniche Avanzate CAD (TAPAC 1)", en: "Advanced Methods for CAD (TAPAC 1)" } }
-      ],
+      lead: {
+        it: "Un utensile portatile mette insieme forme morbide da impugnare e dettagli meccanici precisi. Ho modellato la scocca del trapano con superfici SubD, l'ho convertita in un solido NURBS per aggiungere feritoie, pulsanti e mandrino, e ho realizzato il rendering.",
+        en: "A handheld tool combines soft shapes to grip with precise mechanical details. I modelled the drill housing with SubD surfaces, converted it to a NURBS solid to add vents, buttons and chuck, and produced the rendering."
+      },
+      tags: ["SolidWorks", "Power Surfacing", "SubD / NURBS"],
+      kpis: [],
       meta: {
-        context: { it: "Corso di Tecniche Avanzate CAD (TAPAC — Progetto 1 · Voto 30 e lode)", en: "Advanced Methods for CAD (TAPAC — Project 1 · Grade 30 cum laude)" },
+        context: { it: "Corso di Tecniche Avanzate di Progettazione Assistita dal Calcolatore (TAPAC), esercitazione 1", en: "Advanced Computer-Aided Design course (TAPAC), assignment 1" },
         period: { it: "2024", en: "2024" },
-        partner: { it: "Università degli Studi di Roma \"Tor Vergata\"", en: "Tor Vergata University of Rome" },
-        role: { it: "Modellazione SubD completa, conversione NURBS, modellazione mandrino e composizione rendering fotorealistico", en: "Complete SubD modeling, NURBS conversion, chuck modeling & photorealistic rendering" }
+        partner: { it: "Università di Roma Tor Vergata", en: "University of Rome Tor Vergata" },
+        role: { it: "Lavoro individuale: modellazione SubD, conversione NURBS, mandrino e rendering", en: "Individual work: SubD modelling, NURBS conversion, chuck and rendering" }
       },
       sections: [
         {
           id: "modellazione",
-          title: { it: "Workflow ibrido SubD / NURBS in SolidWorks", en: "Hybrid SubD / NURBS Workflow in SolidWorks" },
+          title: { it: "Superfici libere e dettagli meccanici", en: "Freeform surfaces and mechanical details" },
           paragraphs: {
             it: [
-              "La progettazione di utensili portatili unisce due mondi opposti: superfici esterne ergonomiche a doppia curvatura difficili da parametrizzare con soli schizzi tradizionali e interfacce meccaniche di precisione (mandrino, grilletto, griglie di ventilazione).",
-              "Mediante il plug-in **Power Surfacing** in SolidWorks, il corpo del trapano avvitatore è stato scolpito con mesh di suddivisione (SubD) per garantire transizioni lisce lungo impugnatura, base batteria e carter motore, poi convertito in superfici NURBS solide così da applicare lavorazioni parametriche native (feritoie, sedi pulsanti, accoppiamento al mandrino) e rendering fotorealistico con illuminazione HDRI."
+              "Le superfici di un utensile da impugnare hanno doppia curvatura e sono difficili da definire con i soli schizzi. Accanto a queste servono però dettagli precisi: mandrino, grilletto, feritoie di ventilazione.",
+              "Con il plug-in Power Surfacing in SolidWorks ho scolpito il corpo del trapano con una gabbia di suddivisione (SubD), che garantisce passaggi morbidi tra impugnatura, base della batteria e carter del motore. Poi ho convertito la scocca in superfici NURBS solide, su cui ho aggiunto con le normali funzioni parametriche feritoie, sedi dei pulsanti e attacco del mandrino. Infine ho realizzato il rendering con illuminazione HDRI."
             ],
             en: [
-              "Handheld power-tool design bridges two contrasting CAD worlds: doubly-curved ergonomic shells that are awkward to define purely with sketches, and high-precision mechanical interfaces (chuck, trigger, ventilation slots).",
-              "Using **Power Surfacing** inside SolidWorks, the drill housing was sculpted with Subdivision (SubD) control cages for smooth grip-to-body transitions, then converted into solid NURBS geometry to add native parametric features (cooling vents, switch recesses, chuck mounting) and photorealistic HDRI rendering."
+              "The surfaces of a handheld tool are doubly curved and hard to define with sketches alone. Alongside them, however, precise details are needed: chuck, trigger, cooling vents.",
+              "With the Power Surfacing plug-in in SolidWorks I sculpted the drill body with a subdivision (SubD) cage, which ensures smooth transitions between grip, battery base and motor housing. I then converted the housing into solid NURBS surfaces, on which I added vents, button seats and chuck mount with standard parametric features. Finally I produced the rendering with HDRI lighting."
             ]
           },
           figures: [
@@ -2306,29 +2363,29 @@ window.PORTFOLIO_DATA = {
               src: "assets/img/trapano/render_workshop.jpg",
               cover: true,
               caption: {
-                it: "Rendering fotorealistico finale del trapano avvitatore ambientato su banco da officina con illuminazione HDRI.",
-                en: "Final photorealistic render of the cordless drill staged on a workshop bench with HDRI lighting."
+                it: "Rendering finale su un banco da officina.",
+                en: "Final render on a workshop bench."
               }
             },
             {
               src: "assets/img/drill/view_side.jpg",
               caption: {
-                it: "Vista ortografica laterale del solido NURBS: ergonomia dell'impugnatura, raccordi a curvatura continua e gruppo mandrino.",
-                en: "Side orthographic view of the final NURBS solid showing grip ergonomics, smooth transitions, and chuck assembly."
+                it: "Vista laterale: impugnatura, raccordi continui e mandrino.",
+                en: "Side view: grip, continuous blends and chuck."
               }
             },
             {
               src: "assets/img/drill/view_front.jpg",
               caption: {
-                it: "Vista frontale ortografica con mandrino autoserrante, grilletto e simmetria della scocca.",
-                en: "Front orthographic view highlighting the chuck, trigger, and housing symmetry."
+                it: "Vista frontale con mandrino e grilletto.",
+                en: "Front view with chuck and trigger."
               }
             },
             {
               src: "assets/img/drill/view_top.jpg",
               caption: {
-                it: "Vista dall'alto del carter superiore con selettore meccanico e transizione verso l'impugnatura.",
-                en: "Top orthographic view showing the upper motor housing, selector switch, and grip blend."
+                it: "Vista dall'alto del carter con il selettore.",
+                en: "Top view of the housing with the selector."
               }
             }
           ]
@@ -2347,90 +2404,93 @@ window.PORTFOLIO_DATA = {
       thumbContain: false,
       domainLabel: { it: "Design Computazionale & AM", en: "Computational Design & AM" },
       title: {
-        it: "Airless Basketball: design computazionale di metamateriali (Python + nTopology)",
-        en: "Airless Basketball: Computational Metamaterial Design (Python + nTopology)"
+        it: "Pallone da basket senza aria, generato con Python e nTopology",
+        en: "Airless basketball generated with Python and nTopology"
       },
       short: {
-        it: "Generazione algoritmica in Python (trimesh/NumPy) e modellazione implicita in nTopology di un pallone da basket senza camera d'aria basato su poliedri di Goldberg (ordine 4) con membrane a isole simmetriche per stampa 3D in PEBA/Flex-PLA.",
-        en: "Algorithmic Python (trimesh/NumPy) and nTopology implicit design of a 3D-printed airless basketball built on Order-4 Goldberg dual polyhedra with symmetric island membranes for PEBA/Flex-PLA printing."
+        it: "Pallone da basket stampabile in 3D in cui il rimbalzo viene da un reticolo polimerico invece che dall'aria: geometria generata in Python su un poliedro di Goldberg e modellata in nTopology.",
+        en: "3D-printable basketball whose bounce comes from a polymer lattice instead of air: geometry generated in Python on a Goldberg polyhedron and modelled in nTopology."
+      },
+      lead: {
+        it: "Un pallone senza camera d'aria deve rimbalzare come uno normale solo grazie alla forma del reticolo stampato. Dopo una prima versione in nTopology ho scritto un generatore in Python che costruisce un guscio geodetico doppio, senza giunzioni, pronto per la stampa in materiale flessibile.",
+        en: "A ball without an inner tube must bounce like a normal one purely thanks to the shape of the printed lattice. After a first version in nTopology I wrote a Python generator that builds a seamless double geodesic shell, ready for printing in flexible material."
       },
       tags: ["Python", "nTopology", "MATLAB", "Trimesh / NumPy", "3D Printing (PEBA)"],
       kpis: [
-        { val: { it: "Ordine 4", en: "Order 4" }, lbl: { it: "Topologia duale icosphere / poliedro di Goldberg", en: "Order-4 icosphere dual / Goldberg polyhedron" } },
-        { val: { it: "Ø 236,7 mm", en: "Ø 236.7 mm" }, lbl: { it: "Raggio esterno regolamentare (118,35 / 110,35 mm)", en: "Regulation outer diameter (118.35 / 110.35 mm radii)" } },
-        { val: { it: "0 conflitti", en: "0 conflicts" }, lbl: { it: "Distribuzione simmetrica a isole senza adiacenze", en: "Zero-conflict symmetric island membrane pattern" } },
-        { val: "Watertight", lbl: { it: "Mesh STL chiuse + 6 grafi CSV generati da codice", en: "Watertight STL shells + 6 lattice CSV graphs by code" } }
+        { val: { it: "Ø 236,7 mm", en: "Ø 236.7 mm" }, lbl: { it: "diametro regolamentare", en: "regulation diameter" } },
+        { val: { it: "2 gusci", en: "2 shells" }, lbl: { it: "concentrici collegati da puntoni radiali", en: "concentric, joined by radial struts" } },
+        { val: { it: "2 versioni", en: "2 versions" }, lbl: { it: "da spicchi in CAD a sfera geodetica continua", en: "from CAD panels to a continuous geodesic sphere" } }
       ],
       meta: {
-        context: { it: "Progetto personale di ricerca & manifattura additiva (v1 → v2)", en: "Personal computational design & additive manufacturing project (v1 → v2)" },
+        context: { it: "Progetto personale di design computazionale e stampa 3D", en: "Personal computational design and 3D printing project" },
         period: { it: "2025 – 2026", en: "2025 – 2026" },
         partner: { it: "Progetto individuale", en: "Independent personal project" },
-        role: { it: "Ideazione, script MATLAB/Python di generazione topologica, workflow implicito nTopology e preparazione stampa 3D", en: "Concept, MATLAB/Python topological generator, nTopology implicit workflow & 3D print slicing" }
+        role: { it: "Ideazione, script MATLAB e Python, modello in nTopology e preparazione della stampa", en: "Concept, MATLAB and Python scripts, nTopology model and print preparation" }
       },
       sections: [
         {
           id: "problema",
-          title: { it: "L'idea: replicare il rimbalzo senza aria compressa", en: "The Idea: Engineering Bounce Without Compressed Air" },
+          title: { it: "L'idea", en: "The idea" },
           paragraphs: {
             it: [
-              "Un pallone da basket 'airless' deve riprodurre peso, rigidezza radiale e restituzione elastica di un pallone tradizionale sfruttando esclusivamente la geometria del reticolo polimerico stampato in 3D, eliminando al contempo difetti geometrici sulle giunzioni tra spicchi (seams) e garantendo omogeneità di rimbalzo in ogni direzione.",
-              "Il progetto si è evoluto in due generazioni: nella v1 la mappatura cellulare su spicchi CAD in nTopology, nella v2 un generatore computazionale interamente scritto in Python per ottenere una sfera geodetica duale perfettamente isotropa e priva di discontinuità."
+              "Il pallone deve avere peso, rigidezza e rimbalzo simili a quelli di un pallone gonfiato, uguali in ogni direzione, senza punti deboli sulle giunzioni tra gli spicchi.",
+              "Nella prima versione ho mappato in nTopology una cella reticolare su spicchi disegnati in CAD. Il risultato funzionava, ma le giunzioni tra gli spicchi restavano visibili e il comportamento non era uniforme. Per questo nella seconda versione sono passato a una sfera geodetica generata interamente da codice."
             ],
             en: [
-              "An airless basketball must replicate the mass, radial stiffness, and elastic rebound of an inflated ball purely through the mechanics of a 3D-printed polymer lattice—while eliminating seam artifacts and ensuring isotropic bounce response.",
-              "The project evolved across two generations: v1 explored conformal CAD-face cell mapping in nTopology, whereas v2 moved to a custom Python computational generator producing a seamless, perfectly symmetric dual Goldberg geodesic lattice."
+              "The ball must have weight, stiffness and bounce similar to an inflated ball, equal in every direction, with no weak spots at the panel seams.",
+              "In the first version I mapped a lattice cell in nTopology onto panels drawn in CAD. It worked, but the seams between panels stayed visible and the behaviour was not uniform. That is why in the second version I moved to a geodesic sphere generated entirely by code."
             ]
           },
           figures: [
             {
               src: "assets/img/airless/cad_cell_map.jpg",
               caption: {
-                it: "Versione v1 in nTopology: mappatura conformale di una cella unitaria custom sulla superficie quadrangolata dello spicchio sferico.",
-                en: "Version v1 in nTopology: conformal mapping of a custom unit cell onto the quadrangulated spherical panel."
+                it: "Prima versione in nTopology: la cella mappata sullo spicchio sferico.",
+                en: "First version in nTopology: the cell mapped onto the spherical panel."
               }
             },
             {
               src: "assets/img/airless/cell_screen.jpg",
               caption: {
-                it: "Dettaglio della cella unitaria parametrica progettata per controllare spessore dei legamenti e modulo radiale del guscio.",
-                en: "Detail of the parametric unit cell engineered to tune strut thickness and shell radial compliance."
+                it: "La cella parametrica, con spessore delle aste regolabile.",
+                en: "The parametric cell, with adjustable strut thickness."
               }
             }
           ]
         },
         {
           id: "metodologia",
-          title: { it: "Generazione topologica in Python & fusione implicita in nTopology", en: "Python Topological Generator & nTopology Implicit Fusion" },
+          title: { it: "Il generatore in Python", en: "The Python generator" },
           paragraphs: {
             it: [
-              "A partire dallo studio analitico iniziale in MATLAB sulle aree di esagoni e pentagoni del poliedro di Goldberg, nella v2 è stato sviluppato uno script Python (`genera_tutto.py` basato su `trimesh` e `numpy`) che costruisce una icosphere di ordine 4 e ne ricava automaticamente il grafo duale su due gusci concentrici (*R*_{ext} = 118,35 mm, *R*_{int} = 110,35 mm) collegati da puntoni radiali, esportando 6 file CSV di segmenti pronti per la grafizzazione implicita in nTopology.",
-              "Per modulare localmente rigidezza e risposta elastica evitando la chiusura totale dei fori, lo script sfrutta i vertici dell'icosphere di ordine precedente (ordine 3) come insieme indipendente perfettamente simmetrico: questi diventano 'isole' di membrana esterna (spessore 0,8 mm verso l'interno) alternate allo sfondo di membrane interne, lasciando aperti i 12 pentagoni. L'algoritmo rileva gli spigoli di bordo libero (`edge_counts == 1`) e chiude i prismi producendo mesh STL garantite watertight."
+              "Dopo un primo calcolo in MATLAB delle aree di esagoni e pentagoni, ho scritto uno script Python (trimesh e NumPy) che parte da una icosfera di ordine 4 e ne ricava il poliedro di Goldberg duale su due gusci concentrici, con raggi di 118,35 e 110,35 mm, collegati da puntoni radiali. Lo script esporta i segmenti in sei file CSV che nTopology trasforma in un reticolo solido.",
+              "Per regolare la rigidezza senza chiudere tutti i fori, alcune celle esagonali ricevono una membrana sul guscio esterno e le altre sul guscio interno, mentre i 12 pentagoni restano aperti. Le celle con membrana esterna sono scelte in modo simmetrico e mai adiacenti tra loro. Lo script controlla anche che ogni mesh esportata sia chiusa, condizione necessaria per la stampa."
             ],
             en: [
-              "Building on preliminary MATLAB calculations for Goldberg polygon areas, v2 introduced a dedicated Python script (`genera_tutto.py` using `trimesh` and `numpy`) that generates an Order-4 icosphere and computes its dual lattice across two concentric shells (*R*_{ext} = 118.35 mm, *R*_{int} = 110.35 mm) connected by radial struts, exporting 6 CSV graph files directly into nTopology.",
-              "To tailor structural compliance while preserving open breathability, the script identifies the vertices of the Order-3 icosphere as a mathematically conflict-free independent set: those hexagonal cells become outer membrane islands (0.8 mm inward extrusion) alternating with inner background membranes while keeping the 12 pentagons open. Boundary-edge detection (`edge_counts == 1`) constructs guaranteed watertight STL prisms."
+              "After a first MATLAB calculation of hexagon and pentagon areas, I wrote a Python script (trimesh and NumPy) that starts from an order-4 icosphere and derives the dual Goldberg polyhedron on two concentric shells, with radii of 118.35 and 110.35 mm, joined by radial struts. The script exports the segments to six CSV files that nTopology turns into a solid lattice.",
+              "To tune stiffness without closing every hole, some hexagonal cells get a membrane on the outer shell and the others on the inner shell, while the 12 pentagons stay open. Cells with an outer membrane are chosen symmetrically and never adjacent to each other. The script also checks that every exported mesh is closed, which printing requires."
             ]
           },
           figures: [
             {
               src: "assets/img/airless/ntop_ball.jpg",
               caption: {
-                it: "Modello implicito completo del pallone airless in nTopology: unione booleana continua delle celle esagonali lungo gli spicchi.",
-                en: "Complete implicit airless basketball model in nTopology showing seamless boolean blending across panels."
+                it: "Il pallone completo in nTopology.",
+                en: "The complete ball in nTopology."
               }
             },
             {
               src: "assets/img/airless/adaptive_lattice.jpg",
               caption: {
-                it: "Dettaglio del reticolo sferico adattativo in nTopology con raccordi continui sui nodi per ridurre concentrazioni di sforzo in PEBA/Flex-PLA.",
-                en: "Close-up of the adaptive spherical lattice in nTopology with smooth nodal blends minimizing stress risers in PEBA/Flex-PLA."
+                it: "Dettaglio del reticolo, con raccordi sui nodi per ridurre le concentrazioni di tensione.",
+                en: "Lattice detail, with node blends to reduce stress concentrations."
               }
             },
             {
               src: "assets/img/airless/ntop_union.jpg",
               caption: {
-                it: "Albero parametrico di modellazione implicita in nTopology (Boolean Union continua in ~220 ms) prima dell'esportazione mesh.",
-                en: "Parametric nTopology implicit modeling tree (continuous Boolean Union in ~220 ms) prior to mesh export."
+                it: "Il modello implicito in nTopology prima dell'esportazione della mesh.",
+                en: "The implicit model in nTopology before mesh export."
               }
             }
           ]
@@ -2455,38 +2515,41 @@ window.PORTFOLIO_DATA = {
       ],
       domainLabel: { it: "Progettazione 3D, Acustica & DSP", en: "3D Design, Acoustics & DSP" },
       title: {
-        it: "Diffusore Bluetooth 2.1 / 2.0 Modulare Stampato in 3D con DSP ADAU1701",
-        en: "Modular 2.1 / 2.0 3D-Printed Hi-Fi Bluetooth Speaker with ADAU1701 DSP"
+        it: "Cassa Bluetooth modulare stampata in 3D",
+        en: "Modular 3D-printed Bluetooth speaker"
       },
       short: {
-        it: "Sistema acustico portatile completamente modulare (4 unità a slitta con contatti integrati), stampato in PETG-CF (FDM) + condotto bass reflex curvo in resina SLA, 70 revisioni CAD in Fusion 360 e crossover attivo programmato su DSP Analog Devices.",
-        en: "Fully modular portable Hi-Fi speaker (4 sliding units with integrated power contacts), built in PETG-CF (FDM) + SLA curved bass-reflex duct, 70 Fusion 360 CAD revisions, and active digital crossover on an Analog Devices DSP."
+        it: "Diffusore portatile a quattro moduli che passa da 2.1 a 2.0 in pochi secondi, stampato in PETG-CF e resina, con crossover digitale programmato sul DSP.",
+        en: "Portable four-module speaker that switches from 2.1 to 2.0 in seconds, printed in PETG-CF and resin, with a digital crossover programmed on the DSP."
+      },
+      lead: {
+        it: "Volevo una cassa portatile con altoparlanti hi-fi veri e un subwoofer bass reflex, ma che diventasse compatta per il trasporto. L'ho progettata in Fusion 360 come quattro moduli a incastro, stampati in 3D, e ho programmato il crossover sul DSP della scheda amplificatore.",
+        en: "I wanted a portable speaker with real hi-fi drivers and a bass-reflex subwoofer that could still become compact for travel. I designed it in Fusion 360 as four interlocking 3D-printed modules and programmed the crossover on the amplifier board's DSP."
       },
       tags: ["Fusion 360", "PETG-CF (FDM)", "SLA Resin", "DSP ADAU1701", "SigmaStudio"],
       kpis: [
-        { val: "2.1 ↔ 2.0", lbl: { it: "Architettura modulare a 4 unità senza cavi volanti", en: "4-module sliding architecture, zero external cables" } },
-        { val: "400 W", lbl: { it: "Ampli Classe D 2×100W + 200W · Apt-X + DSP", en: "Class-D 2×100W + 200W amp · Apt-X + DSP" } },
-        { val: "v70 CAD", lbl: { it: "70 iterazioni Fusion 360 · 16 parti a tenuta stagna", en: "70 Fusion 360 iterations · 16 airtight bonded parts" } },
-        { val: "7S LiPo", lbl: { it: "Pacco batterie 26650 (>25 V) con BMS dedicato", en: "7S 26650 battery pack (>25 V) with dedicated BMS" } }
+        { val: "2.1 ↔ 2.0", lbl: { it: "togliendo il modulo subwoofer", en: "by removing the subwoofer module" } },
+        { val: { it: "4 moduli", en: "4 modules" }, lbl: { it: "a slitta, con i contatti elettrici integrati", en: "sliding, with built-in electrical contacts" } },
+        { val: { it: "70 revisioni", en: "70 revisions" }, lbl: { it: "del modello in Fusion 360", en: "of the Fusion 360 model" } }
       ],
       meta: {
-        context: { it: "Progetto personale multidisciplinare (Meccanica, Acustica, Elettronica & AM)", en: "Personal multidisciplinary build (Mechanics, Acoustics, Electronics & AM)" },
+        context: { it: "Progetto personale di meccanica, acustica ed elettronica", en: "Personal mechanics, acoustics and electronics project" },
         period: { it: "2026", en: "2026" },
-        partner: { it: "Progetto familiare (passione Hi-Fi + progettazione meccanica)", en: "Personal / family build (Hi-Fi acoustics + mechanical design)" },
-        role: { it: "Progettazione CAD completa, stampa FDM/SLA, incollaggio strutturale, cablaggio 7S/BMS e programmazione DSP in SigmaStudio", en: "Full CAD design, FDM/SLA fabrication, airtight bonding, 7S/BMS power integration & SigmaStudio DSP programming" }
+        partner: { it: "Progetto personale", en: "Personal project" },
+        role: { it: "Progettazione CAD, stampa FDM e SLA, assemblaggio, cablaggio delle batterie e programmazione del DSP", en: "CAD design, FDM and SLA printing, assembly, battery wiring and DSP programming" }
       },
       sections: [
         {
           id: "architettura",
-          title: { it: "Architettura meccanica modulare 2.0 ↔ 2.1", en: "Modular 2.0 ↔ 2.1 Mechanical Architecture" },
+          title: { it: "Quattro moduli, due configurazioni", en: "Four modules, two configurations" },
           paragraphs: {
             it: [
-              "L'obiettivo era superare i compromessi delle casse Bluetooth commerciali realizzando un diffusore portatile con trasduttori Hi-Fi, volumi acustici rigidi e accordatura bass reflex, capace di cambiare assetto in pochi secondi.",
-              "Il sistema si compone di quattro moduli indipendenti accoppiati tramite guide meccaniche a slitta di precisione, viti di ritenuta e connettori ad alta corrente (stile XT60) annegati direttamente nelle paratie: un modulo superiore 'cervello' (amplificatore, DSP e batterie), due satelliti laterali con full-range in cassa chiusa e il modulo inferiore subwoofer bass reflex. Rimuovendo il blocco subwoofer, i due satelliti si innestano direttamente sul modulo elettronica trasformando il sistema in una configurazione 2.0 compatta da trasporto."
+              "Le casse Bluetooth commerciali sacrificano spesso altoparlanti e volume acustico per stare in uno zaino. Qui ho cercato di avere entrambe le cose rendendo il sistema modulare.",
+              "Ci sono quattro moduli che si agganciano con guide a slitta, viti di fermo e connettori ad alta corrente integrati nelle pareti, senza cavi esterni: in alto amplificatore, DSP e batterie; ai lati due satelliti a cassa chiusa; in basso il subwoofer bass reflex. Togliendo il subwoofer, i satelliti si agganciano direttamente al modulo centrale e la cassa diventa un 2.0 compatto."
             ],
             en: [
-              "The goal was to eliminate the compromises of commercial Bluetooth speakers by building a portable Hi-Fi system with genuine acoustic transducers, rigid enclosures, and a tuned bass-reflex port—while remaining modular.",
-              "The enclosure consists of four independent modules coupled through precision sliding rails, retaining screws, and high-current connectors (XT60-style) embedded directly into the bulkheads: a top electronics/battery unit, two closed-box full-range satellites, and a bottom bass-reflex subwoofer unit. Detaching the subwoofer lets the two satellites lock directly onto the amplifier core for a compact 2.0 travel mode."
+              "Commercial Bluetooth speakers often sacrifice drivers and acoustic volume to fit in a backpack. Here I tried to have both by making the system modular.",
+              "Four modules lock together with sliding rails, retaining screws and high-current connectors built into the walls, with no external cables: amplifier, DSP and batteries on top; two closed-box satellites at the sides; the bass-reflex subwoofer at the bottom. Removing the subwoofer, the satellites lock straight onto the central module and the speaker becomes a compact 2.0."
             ]
           },
           figures: [
@@ -2494,76 +2557,76 @@ window.PORTFOLIO_DATA = {
               src: "assets/img/speaker/full_21.jpg",
               cover: true,
               caption: {
-                it: "Configurazione completa 2.1: corpo strutturale in PETG-CF con inserti estetici in PLA colorato (verde canale sx, rosso subwoofer reflex, blu canale dx).",
-                en: "Full 2.1 configuration: structural PETG-CF body with color-coded PLA soundwave inlays (green left, red reflex subwoofer, blue right)."
+                it: "Configurazione 2.1 completa, con il subwoofer in basso.",
+                en: "Full 2.1 configuration, with the subwoofer at the bottom."
               }
             },
             {
               src: "assets/img/speaker/portable_20.jpg",
               cover: true,
               caption: {
-                it: "Assetto portatile 2.0: i due moduli satelliti LaVoce da 3\" agganciati direttamente al modulo centrale amplificatore/batterie.",
-                en: "Portable 2.0 mode: the two 3\" LaVoce satellite modules locked directly onto the central amplifier & battery module."
+                it: "Configurazione 2.0 da trasporto: i satelliti agganciati al modulo centrale.",
+                en: "Portable 2.0 configuration: the satellites locked onto the central module."
               }
             }
           ]
         },
         {
           id: "materiali",
-          title: { it: "Materiali, manifattura additiva e tenuta stagna", en: "Materials, Additive Manufacturing & Airtight Assembly" },
+          title: { it: "Materiali e tenuta d'aria", en: "Materials and airtightness" },
           paragraphs: {
             it: [
-              "Per scongiurare risonanze parassite tipiche dei cabinet plastici, l'intera struttura nervata è stata progettata in Fusion 360 (evoluta fino alla revisione electronics v70) e stampata in FDM (Bambu Lab P1S) in PETG caricato fibra di carbonio (PETG-CF), aumentando significativamente rigidezza flessionale e smorzamento.",
-              "Il condotto bass reflex curvo a 90° e svasato è stato invece prodotto in resina SLA (Anycubic Photon Mono M7) per garantire pareti interne speculari ed eliminare turbolenze d'aria (chuffing). Ciascun modulo è suddiviso in 4 sotto-parti assemblate con resina epossidica bicomponente attraverso giunzioni maschio-femmina a labirinto dotate di camere di scarico interne per trattenere la colla in eccesso e sigillare ermeticamente i volumi acustici, poi rivestiti internamente con lana di poliestere ad alta densità."
+              "Le pareti di plastica tendono a vibrare e colorare il suono. Per questo la struttura ha nervature interne ed è stampata in FDM in PETG caricato con fibra di carbonio, più rigido del PETG normale.",
+              "Il condotto bass reflex, curvo a 90° e svasato, è stampato in resina SLA per avere pareti interne lisce e ridurre il rumore dell'aria. Ogni modulo è diviso in quattro parti incollate con epossidica bicomponente: le giunzioni a labirinto hanno piccole camere che raccolgono la colla in eccesso e garantiscono la tenuta d'aria. I volumi sono poi riempiti con lana di poliestere."
             ],
             en: [
-              "To prevent cabinet wall resonances, the internally ribbed enclosure was engineered in Fusion 360 (iterated to electronics v70) and FDM-printed (Bambu Lab P1S) in carbon-fiber-reinforced PETG (PETG-CF) for high flexural stiffness and clean matte finish.",
-              "The curved, flared 90° bass-reflex duct was SLA-printed in resin (Anycubic Photon Mono M7) to achieve mirror-smooth internal walls and suppress port turbulence (chuffing). Each module splits into 4 parts bonded with two-part epoxy via tongue-and-groove labyrinth joints with internal overflow pockets—delivering airtight acoustic chambers lined with high-density polyester wool."
+              "Plastic walls tend to vibrate and colour the sound. That is why the structure has internal ribs and is FDM-printed in carbon-fibre-filled PETG, stiffer than plain PETG.",
+              "The bass-reflex port, curved at 90° and flared, is printed in SLA resin for smooth inner walls and less air noise. Each module is split into four parts bonded with two-part epoxy: the labyrinth joints have small pockets that collect excess glue and keep the volume airtight. The chambers are then filled with polyester wool."
             ]
           },
           figures: [
             {
               src: "assets/img/speaker/cad_section.jpg",
               caption: {
-                it: "Sezione CAD in Fusion 360 (electronics v70): vano superiore per elettronica/batterie, condotto reflex curvo in SLA e camere acustiche isolate.",
-                en: "Fusion 360 CAD cross-section (electronics v70): upper electronics/battery bay, curved SLA reflex port, and isolated acoustic volumes."
+                it: "Sezione del modello: vano elettronica in alto, condotto reflex curvo e volumi acustici separati.",
+                en: "Model section: electronics bay on top, curved reflex port and separate acoustic volumes."
               }
             },
             {
               src: "assets/img/speaker/cad_labyrinth.jpg",
               caption: {
-                it: "Dettaglio progettuale delle nervature interne, delle sedi per connettori a slitta e dei profili a labirinto con camere di scarico per la resina epossidica.",
-                en: "Detail of internal stiffening ribs, embedded sliding-connector pockets, and labyrinth epoxy-sealing joints."
+                it: "Nervature interne, sedi dei connettori e giunzioni a labirinto per l'incollaggio.",
+                en: "Internal ribs, connector seats and labyrinth joints for bonding."
               }
             },
             {
               src: "assets/img/speaker/cad_cutaway1.jpg",
               caption: {
-                it: "Vista CAD del layout interno dei volumi acustici e del posizionamento del condotto bass reflex accordato.",
-                en: "CAD cutaway of internal acoustic chambers and tuned bass-reflex duct routing."
+                it: "Disposizione interna dei volumi acustici e del condotto reflex.",
+                en: "Internal layout of the acoustic volumes and the reflex port."
               }
             },
             {
               src: "assets/img/speaker/assembly_drivers.jpg",
               cover: true,
               caption: {
-                it: "Fase di assemblaggio: trasduttore full-range LaVoce Italiana da 3\", subwoofer da 6,5\" long-stroke e condotto bass reflex in resina SLA.",
-                en: "Assembly stage showing the 3\" LaVoce Italiana full-range driver, 6.5\" long-stroke subwoofer, and SLA resin bass-reflex tube."
+                it: "Assemblaggio: altoparlante da 3\", subwoofer da 6,5\" e condotto in resina.",
+                en: "Assembly: 3\" driver, 6.5\" subwoofer and resin port."
               }
             }
           ]
         },
         {
           id: "elettronica",
-          title: { it: "Trasduttori, DSP ADAU1701 & Gestione Energetica", en: "Transducers, ADAU1701 DSP & Power System" },
+          title: { it: "Altoparlanti, amplificatore e DSP", en: "Drivers, amplifier and DSP" },
           paragraphs: {
             it: [
-              "La sezione acustica impiega due full-range LaVoce Italiana FAN030.71 da 3\" (60 W, 8 Ω, magnete al neodimio, 89,5 dB) e un subwoofer da 6,5\" a lunga escursione (100 W, 8 Ω), pilotati da una scheda TSA8800B 2.1 (2×100 W + 200 W Classe D, Bluetooth Apt-X) alimentata da un pacco batterie LiPo 7S con celle 26650 (>25 V nominali) e BMS integrato.",
-              "Tramite programmatore USBi e SigmaStudio è stato programmato il DSP Analog Devices ADAU1701 a bordo scheda, realizzando un crossover attivo 2.1 ad alta pendenza, un mixer digitale di somma L+R in fase per il canale subwoofer e una curva di equalizzazione parametrica calibrata sulla risposta del cabinet."
+              "Due altoparlanti a larga banda LaVoce da 3\" e un subwoofer da 6,5\" sono pilotati da una scheda amplificatrice 2.1 in classe D con Bluetooth, alimentata da un pacco di batterie al litio 7S con BMS.",
+              "Con SigmaStudio ho programmato il DSP ADAU1701 della scheda: crossover attivo tra satelliti e subwoofer, somma dei canali sinistro e destro per il subwoofer ed equalizzazione regolata sulla risposta della cassa."
             ],
             en: [
-              "Audio hardware combines a pair of 3\" LaVoce Italiana FAN030.71 neodymium full-range drivers (60 W, 8 Ω, 89.5 dB) with a 6.5\" long-stroke subwoofer (100 W, 8 Ω), driven by a TSA8800B Class-D 2.1 board (2×100 W + 200 W, Bluetooth Apt-X) powered by a 7S 26650 LiPo pack (>25 V nominal) with dedicated BMS.",
-              "Using a USBi programmer and SigmaStudio, the onboard Analog Devices ADAU1701 DSP was programmed with a steep active 2.1 crossover, an in-phase digital L+R summing mixer for the subwoofer channel, and custom parametric EQ matched to the enclosure acoustics."
+              "Two 3\" LaVoce full-range drivers and a 6.5\" subwoofer are driven by a class-D 2.1 amplifier board with Bluetooth, powered by a 7S lithium battery pack with BMS.",
+              "In SigmaStudio I programmed the board's ADAU1701 DSP: active crossover between satellites and subwoofer, left and right summing for the subwoofer, and equalization tuned to the enclosure response."
             ]
           }
         }
@@ -2585,66 +2648,59 @@ window.PORTFOLIO_DATA = {
       },
       domainLabel: { it: "Embedded & Edge AI", en: "Embedded & Edge AI" },
       title: {
-        it: "Neural Voice Changer Real-Time su Arduino UNO Q (Beatrice v2 ONNX INT8)",
-        en: "Real-Time Neural Voice Changer on Arduino UNO Q (Beatrice v2 ONNX INT8)"
+        it: "Modificatore di voce neurale in tempo reale su Arduino UNO Q",
+        en: "Real-time neural voice changer on Arduino UNO Q"
       },
       short: {
-        it: "Conversione vocale neurale in tempo reale (modelli Darth Vader ITA e ENG) eseguita interamente in edge su Arduino UNO Q, con streaming audio TCP a bassa latenza e interfaccia grafica Python custom.",
-        en: "Real-time neural voice conversion (custom Italian & English Darth Vader models) running edge-side on an Arduino UNO Q via low-latency TCP audio streaming and a custom Python desktop GUI."
+        it: "Una rete neurale di conversione vocale eseguita su Arduino UNO Q, con streaming audio dal PC e un'interfaccia in Python per regolare tutto dal vivo.",
+        en: "A neural voice conversion network running on Arduino UNO Q, with audio streamed from the PC and a Python interface to adjust everything live."
+      },
+      lead: {
+        it: "Ho portato un modello di conversione vocale (Beatrice v2, quantizzato in INT8) su una scheda Arduino UNO Q, per trasformare la voce dal vivo con modelli in italiano e in inglese. Il PC invia l'audio del microfono alla scheda e riproduce la voce convertita.",
+        en: "I brought a voice conversion model (Beatrice v2, quantized to INT8) onto an Arduino UNO Q board, to transform the voice live with Italian and English models. The PC sends microphone audio to the board and plays back the converted voice."
       },
       tags: ["Arduino UNO Q", "Python", "ONNX INT8", "TCP Audio", "NumPy / Tkinter"],
       kpis: [
-        { val: "ONNX INT8", lbl: { it: "Inferenza edge Beatrice v2 su Arduino UNO Q", en: "Edge Beatrice v2 inference on Arduino UNO Q" } },
-        { val: "ITA + ENG", lbl: { it: "Due modelli vocali commutabili live via SSH", en: "Dual ITA/ENG voice checkpoints switched live via SSH" } },
-        { val: "16 → 24 kHz", lbl: { it: "Streaming PCM bidirezionale TCP_NODELAY", en: "Bidirectional PCM streaming over TCP_NODELAY" } },
-        { val: "Soft-Limit", lbl: { it: "Compressione tanh fino a 6× + registrazione A/B", en: "tanh soft-limiter up to 6× gain + dual WAV capture" } }
+        { val: { it: "2 modelli", en: "2 models" }, lbl: { it: "italiano e inglese, commutabili dal vivo", en: "Italian and English, switchable live" } },
+        { val: "16 → 24 kHz", lbl: { it: "audio in ingresso e in uscita", en: "input and output audio" } },
+        { val: "INT8", lbl: { it: "modello quantizzato eseguito sulla scheda", en: "quantized model running on the board" } }
       ],
       meta: {
-        context: { it: "Progetto personale di Edge-AI, audio DSP e sistemi embedded", en: "Personal Edge-AI, audio DSP & embedded systems prototype" },
+        context: { it: "Progetto personale di sistemi embedded e audio", en: "Personal embedded systems and audio project" },
         period: { it: "2026", en: "2026" },
         partner: { it: "Progetto individuale", en: "Independent personal project" },
-        role: { it: "Addestramento/deploy modelli ITA & ENG, protocollo TCP real-time, automazione SSH e GUI desktop Python", en: "Model deployment (ITA & ENG), real-time TCP streaming protocol, SSH orchestration & Python GUI" }
+        role: { it: "Preparazione dei modelli, streaming audio, gestione remota della scheda e interfaccia Python", en: "Model preparation, audio streaming, remote board management and Python interface" }
       },
       sections: [
         {
           id: "architettura",
-          title: { it: "Architettura del sistema Edge-AI", en: "Edge-AI System Architecture" },
+          title: { it: "Come funziona", en: "How it works" },
           paragraphs: {
             it: [
-              "Il progetto nasce dalla volontà di portare un modello di conversione vocale basato su rete neurale (Beatrice v2 quantizzato in ONNX INT8) su hardware embedded (**Arduino UNO Q**), realizzando un voice changer live utilizzabile in tempo reale con doppia lingua — un modello addestrato sul doppiaggio italiano di Darth Vader (10.000 step) e uno sulla voce originale inglese.",
-              "Sul PC host gira un'applicazione client Python (`pc_live_client.py`) con interfaccia grafica Tkinter che gestisce automaticamente il server remoto sulla scheda via SSH (`paramiko`), apre uno stream TCP a bassa latenza (`TCP_NODELAY`), invia blocchi PCM a 16 kHz (20 frame/blocco) e riceve l'audio sintetizzato a 24 kHz."
+              "Sulla scheda gira il modello di conversione vocale. Ho usato due modelli: uno addestrato sulla voce italiana di Darth Vader e uno sulla voce originale inglese.",
+              "Sul PC un'applicazione Python con interfaccia Tkinter avvia da remoto il server sulla scheda via SSH, apre una connessione TCP a bassa latenza, invia l'audio del microfono a 16 kHz in piccoli blocchi e riproduce la voce convertita, che torna a 24 kHz."
             ],
             en: [
-              "This project brings neural voice conversion (quantized Beatrice v2 ONNX INT8) onto embedded hardware (**Arduino UNO Q**), delivering a real-time dual-language live voice changer—supporting both a custom Italian dub checkpoint (10k training steps) and an original English voice model.",
-              "A custom Python Tkinter desktop client (`pc_live_client.py`) orchestrates the remote inference server over SSH (`paramiko`), establishes a `TCP_NODELAY` audio stream sending 16 kHz PCM blocks (20 frames/block), and plays back the 24 kHz synthesized voice in real time."
+              "The voice conversion model runs on the board. I used two models: one trained on Darth Vader's Italian voice and one on the original English voice.",
+              "On the PC a Python application with a Tkinter interface starts the server on the board remotely over SSH, opens a low-latency TCP connection, sends microphone audio at 16 kHz in small blocks and plays back the converted voice, which returns at 24 kHz."
             ]
           }
         },
         {
           id: "funzionalita",
-          title: { it: "Elaborazione del segnale e controllo live", en: "Signal Processing & Live Controls" },
+          title: { it: "Controlli dal vivo", en: "Live controls" },
           bullets: {
             it: [
-              "Cambio istantaneo del checkpoint vocale (Italiano / Inglese) e del pitch shift (−8,0 ÷ +2,0 semitoni) con riavvio orchestrato via SSH del processo server sulla UNO Q.",
-              "Condizionamento audio in tempo reale in NumPy con pre-amplificazione microfono, VU meter in dB live, monitoraggio del tempo di round-trip (ms) e soft-limiter basato su tangente iperbolica (`tanh`) fino a 6× per evitare clipping digitale.",
-              "Registrazione sincrona a doppia traccia WAV (voce originale 16 kHz + voce convertita 24 kHz) per confronti A/B immediati."
+              "Cambio del modello vocale e del tono (da −8 a +2 semitoni) senza fermare l'applicazione.",
+              "Guadagno del microfono, indicatore di livello in dB e misura del tempo di andata e ritorno dell'audio.",
+              "Limitatore morbido che permette di amplificare fino a 6 volte senza distorsione.",
+              "Registrazione contemporanea della voce originale e di quella convertita, per confrontarle."
             ],
             en: [
-              "Live switching between Italian and English neural checkpoints plus dynamic pitch shift (−8.0 to +2.0 semitones) orchestrated remotely over SSH.",
-              "Real-time NumPy DSP chain featuring input pre-gain, live dB VU meter, round-trip inference latency telemetry (ms), and a hyperbolic-tangent (`tanh`) soft-limiter up to 6× gain without hard clipping.",
-              "Synchronized dual-track WAV recording (16 kHz dry input + 24 kHz converted voice) for immediate A/B evaluation."
-            ]
-          }
-        },
-        {
-          id: "valore",
-          title: { it: "Cosa dimostra questo progetto", en: "Engineering Value" },
-          paragraphs: {
-            it: [
-              "Pur essendo nato come progetto personale creativo, evidenzia competenze molto ricercate anche in ambito industriale e di ricerca: scrittura di software Python multithread, networking a bassa latenza, integrazione hardware/embedded e gestione di modelli AI quantizzati."
-            ],
-            en: [
-              "Although created as a fun personal build, it demonstrates cross-disciplinary skills highly valued in R&D: multithreaded Python engineering, low-latency socket streaming, Linux/embedded integration, and edge deployment of quantized neural networks."
+              "Switching voice model and pitch (from −8 to +2 semitones) without stopping the application.",
+              "Microphone gain, level meter in dB and round-trip audio time measurement.",
+              "Soft limiter allowing up to 6× gain without distortion.",
+              "Simultaneous recording of the original and converted voice, to compare them."
             ]
           }
         }

@@ -578,36 +578,27 @@
     const reports = pr.reports || [];
 
     if (heroEl) {
-      const reportBtns = reports.length
-        ? `<div class="case-report-actions">
-            ${reports
-              .map(
-                (r, idx) =>
-                  `<a class="btn ${idx === 0 ? "btn-primary" : "btn-outline"}" href="${esc(r.file)}" target="_blank" rel="noopener">${DOC_ICON_SVG} ${esc(t(r.label))}</a>`
-              )
-              .join("")}
-          </div>`
-        : "";
-      const toolsRow = pr.tags && pr.tags.length
-        ? `<div class="case-tools-row">${pr.tags.map((tg) => renderChip(tg)).join("")}</div>`
-        : "";
+      const metaLine = [pr.year, originText, pr.meta && pr.meta.partnerShort ? t(pr.meta.partnerShort) : null]
+        .filter(Boolean)
+        .map((s) => `<span>${esc(s)}</span>`)
+        .join("");
       heroEl.innerHTML = `
         <a class="back-link" href="${esc(withLang("index.html#progetti"))}">${esc(ui.cta.allProjects)}</a>
-        <div class="case-eyebrow">${esc(pr.year)} · ${esc(originText)} · ${esc(t(pr.domainLabel))}</div>
+        <p class="case-meta-line">${metaLine}</p>
         <h1>${esc(t(pr.title))}</h1>
-        <p class="case-lead">${esc(t(pr.short))}</p>
-        ${toolsRow}
-        ${reportBtns}
+        <p class="case-lead">${formatInline(t(pr.lead || pr.short))}</p>
       `;
     }
 
     if (kpiEl) {
-      kpiEl.innerHTML = pr.kpis
+      const kpis = pr.kpis || [];
+      kpiEl.style.setProperty("--kpi-count", Math.max(1, kpis.length));
+      kpiEl.innerHTML = kpis
         .map(
           (k) => `
         <div class="kpi-card">
           <span class="val">${esc(t(k.val))}</span>
-          <span class="lbl">${esc(t(k.lbl))}</span>
+          <span class="lbl">${formatInline(t(k.lbl))}</span>
         </div>`
         )
         .join("");
@@ -663,37 +654,35 @@
 
     if (asideEl) {
       const cl = ui.caseLabels;
-      const asideReportsCard = reports.length
-        ? `<div class="aside-card">
-            <h3>${esc(cl.reportsTitle || (currentLang === "en" ? "Technical Report" : "Relazione PDF"))}</h3>
-            <div class="aside-report-list">
-              ${reports
-                .map(
-                  (r) =>
-                    `<a class="aside-report-link" href="${esc(r.file)}" target="_blank" rel="noopener"><span>${DOC_ICON_SVG} ${esc(t(r.label))}</span><span>↗</span></a>`
-                )
-                .join("")}
-            </div>
+      const asideReports = reports.length
+        ? `<div class="aside-block">
+            ${reports
+              .map(
+                (r) =>
+                  `<a class="aside-report-link" href="${esc(r.file)}" target="_blank" rel="noopener">${DOC_ICON_SVG}<span>${esc(t(r.label))}</span></a>`
+              )
+              .join("")}
           </div>`
         : "";
+      const metaRow = (label, val) => (val ? `<div><dt>${esc(label)}</dt><dd>${esc(t(val))}</dd></div>` : "");
+      const toolsList = (pr.tags || [])
+        .map((tg) => {
+          const logo = TOOL_LOGOS[tg];
+          return `<li>${logo ? `<img src="${esc(logo)}" alt="" loading="lazy" />` : `<span class="tool-dot" aria-hidden="true"></span>`}${esc(tg)}</li>`;
+        })
+        .join("");
       asideEl.innerHTML = `
-        ${asideReportsCard}
-        <div class="aside-card">
-          <h3>${esc(cl.metaTitle)}</h3>
+        ${asideReports}
+        <div class="aside-block">
           <dl class="meta-dl">
-            <div><dt>${esc(cl.context)}</dt><dd>${esc(t(pr.meta.context))}</dd></div>
-            <div><dt>${esc(cl.period)}</dt><dd>${esc(t(pr.meta.period))}</dd></div>
-            <div><dt>${esc(cl.partner)}</dt><dd>${esc(t(pr.meta.partner))}</dd></div>
-            <div><dt>${esc(cl.role)}</dt><dd>${esc(t(pr.meta.role))}</dd></div>
-            <div>
-              <dt>${esc(cl.tools)}</dt>
-              <dd style="margin-top:6px;">
-                <div class="chips">${pr.tags.map((tg) => renderChip(tg)).join("")}</div>
-              </dd>
-            </div>
+            ${metaRow(cl.context, pr.meta.context)}
+            ${metaRow(cl.period, pr.meta.period)}
+            ${metaRow(cl.partner, pr.meta.partner)}
+            ${metaRow(cl.role, pr.meta.role)}
           </dl>
         </div>
-        <div class="aside-card">
+        ${toolsList ? `<div class="aside-block"><h3>${esc(cl.tools)}</h3><ul class="tool-list">${toolsList}</ul></div>` : ""}
+        <nav class="aside-block" aria-label="${esc(cl.tocTitle)}">
           <h3>${esc(cl.tocTitle)}</h3>
           <ul class="toc-list">
             ${pr.sections
@@ -703,7 +692,7 @@
               )
               .join("")}
           </ul>
-        </div>
+        </nav>
       `;
     }
   }
