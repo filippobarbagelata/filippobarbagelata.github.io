@@ -13,24 +13,28 @@ window.PORTFOLIO_DATA = {
     linkedin: "https://www.linkedin.com/in/filippo-barbagelata/",
     photo: "assets/img/profile.jpg",
     cvPdf: {
-      it: "assets/cv/CV_Filippo_Barbagelata_IT.pdf",
-      en: "assets/cv/CV_Filippo_Barbagelata_EN.pdf"
+      it: "cv.html?lang=it",
+      en: "cv.html?lang=en"
     },
     location: {
       it: "Roma, Italia",
       en: "Rome, Italy"
     },
     role: {
-      it: "Ingegnere Meccanico · Simulazione FEM/CFD, Ottimizzazione & Manifattura Additiva",
-      en: "Mechanical Engineer · FEM/CFD Simulation, Structural Optimization & Additive Manufacturing"
+      it: "Ingegnere meccanico · simulazione, ottimizzazione e stampa 3D",
+      en: "Mechanical engineer · simulation, optimization and 3D printing"
     },
     degreeBadge: {
-      it: "Laurea Magistrale in Ingegneria Meccanica · 110/110 e lode · Università di Roma Tor Vergata",
-      en: "MSc in Mechanical Engineering · 110/110 summa cum laude · Tor Vergata University of Rome"
+      it: "Laurea magistrale in Ingegneria meccanica, 110/110 e lode, Università di Roma Tor Vergata",
+      en: "MSc in Mechanical Engineering, 110/110 cum laude, University of Rome Tor Vergata"
     },
     pitch: {
-      it: "Progetto, ottimizzo e valido sistemi meccanici complessi unendo simulazione termo-strutturale e fluidodinamica (ANSYS, nTopology, modeFRONTIER, MATLAB, Python) alla prototipazione rapida 3D. Dalla progettazione di metamateriali per reattori a fusione Tokamak all'ottimizzazione di componenti automotive e turbomacchine, fino a sistemi elettromeccanici ed edge-AI costruiti da zero.",
-      en: "I design, optimize, and validate complex mechanical systems by combining thermo-structural & CFD simulation (ANSYS, nTopology, modeFRONTIER, MATLAB, Python) with hands-on 3D prototyping. From spinodal metamaterials for Tokamak fusion reactors to automotive piston & cryogenic turbine optimization, alongside custom mechatronic and edge-AI hardware prototypes."
+      it: "Mi occupo di progettazione meccanica e di simulazione: calcolo strutturale e termico, fluidodinamica, ottimizzazione. Qui raccolgo le mie tesi, i progetti dei corsi svolti con aziende e laboratori e quelli che costruisco per passione, dal modello di calcolo al pezzo stampato.",
+      en: "I work on mechanical design and simulation: structural and thermal analysis, fluid dynamics, optimization. Here I collect my theses, course projects carried out with companies and labs, and the things I build for fun, from the simulation model to the printed part."
+    },
+    cvAbout: {
+      it: "Ingegnere meccanico, lavoro nella progettazione e verifica di strutture in acciaio. Mi occupo di simulazione strutturale, termica e fluidodinamica, di ottimizzazione e di stampa 3D, anche attraverso progetti universitari svolti con aziende e laboratori.",
+      en: "Mechanical engineer working on the design and verification of steel structures. My work covers structural, thermal and fluid simulation, optimization and 3D printing, including university projects carried out with companies and labs."
     },
     heroTags: [
       "FEM & Optimization",
@@ -58,11 +62,11 @@ window.PORTFOLIO_DATA = {
         contact: "Contatti"
       },
       cta: {
-        viewProjects: "Esplora i progetti",
-        downloadCv: "Scarica CV (PDF)",
+        viewProjects: "Vedi i progetti",
+        downloadCv: "Curriculum",
         linkedin: "LinkedIn",
         emailMe: "Scrivimi una mail",
-        readCaseStudy: "Leggi il caso studio →",
+        readCaseStudy: "Leggi il progetto →",
         allProjects: "← Tutti i progetti",
         contactMe: "Contattami →",
         openPdf: "Apri certificato PDF ↗",
@@ -73,44 +77,44 @@ window.PORTFOLIO_DATA = {
         themeToLight: "Attiva tema chiaro"
       },
       sections: {
-        featuredEyebrow: "Tesi Magistrale 2026 · Progetto in evidenza",
+        featuredEyebrow: "Tesi magistrale",
         expEyebrow: "Esperienze & Collaborazioni",
-        expTitle: "Esperienza professionale, team e ricerca applicata",
-        expSub: "Esperienza aziendale nella progettazione strutturale, attività sul campo in Formula SAE e progetti di ricerca applicata sviluppati con partner industriali e laboratori universitari.",
+        expTitle: "Esperienze",
+        expSub: "Lavoro, Formula SAE e progetti universitari svolti con aziende e laboratori.",
         projEyebrow: "Portfolio Tecnico",
-        projTitle: "Progetti accademici e personali",
-        projSub: "Una selezione dei lavori più significativi tra tesi, collaborazioni aziendali, simulazione computazionale e prototipazione 3D personale. Clicca su ogni scheda per aprire il caso studio completo.",
+        projTitle: "Progetti",
+        projSub: "Tesi, progetti dei corsi e lavori personali. Ogni scheda apre la descrizione completa, con le relazioni in PDF dove disponibili.",
         certEyebrow: "Credenziali Verificate & Lingue",
-        certTitle: "Certificazioni software e linguistiche",
-        certSub: "Certificazioni ufficiali Dassault Systèmes, micro-credenziali Rome Technopole / Tor Vergata, MathWorks e IELTS Academic C1.",
+        certTitle: "Certificazioni",
+        certSub: "SolidWorks, MathWorks, il corso FEM di Rome Technopole e l'IELTS Academic.",
         bgEyebrow: "Formazione & Competenze",
-        bgTitle: "Percorso accademico e competenze tecniche",
-        bgSub: "Solida preparazione in costruzione di macchine, meccanica computazionale e progettazione assistita, integrata da strumenti di programmazione e manifattura additiva.",
-        timelineTitle: "Formazione & Tappe principali",
-        skillsTitle: "Software & Competenze tecniche",
-        softTitle: "Competenze trasversali & Lingue",
+        bgTitle: "Formazione e competenze",
+        bgSub: "Il percorso di studi e i programmi che uso più spesso.",
+        timelineTitle: "Percorso",
+        skillsTitle: "Software",
+        softTitle: "Lingue e altre competenze",
         contactTitle: "Contatti",
-        contactLead: "Per informazioni sui progetti presentati, scambi tecnici o contatti professionali.",
+        contactLead: "Per domande sui progetti o per uno scambio tecnico, scrivimi.",
         contactAvailability: "Appartenente alle Categorie Protette (ex L. 68/99)",
-        contactPrivacyNote: "Roma, Italia · Contatti diretti via email e LinkedIn."
+        contactPrivacyNote: "Roma, Italia"
       },
       filters: {
         all: "Tutti",
         "fem-opt": "Ottimizzazione & FEM",
         "thermo-cfd": "Termica & CFD",
         "cad-mbd": "CAD & Meccanismi",
-        "maker-am": "Hobbistici & Maker",
+        "maker-am": "Personali",
         originAll: "Tutti",
         originAcademic: "Accademici",
-        originHobby: "Hobbistici",
+        originHobby: "Personali",
         certAll: "Tutte",
         certCad: "CAD & Additive",
         certSim: "Simulazione & Coding",
         certLang: "Lingue",
-        showingCount: (n, total) => `Visualizzati ${n} di ${total} progetti`,
+        showingCount: (n, total) => `${n} di ${total} progetti`,
         noMatch: "Nessun progetto corrisponde alla combinazione di filtri selezionata.",
         badgeAcademic: "Accademico",
-        badgeHobby: "Hobbistico"
+        badgeHobby: "Personale"
       },
       caseLabels: {
         reportsTitle: "Relazione PDF",
@@ -134,7 +138,7 @@ window.PORTFOLIO_DATA = {
         skills: "Software & Strumenti",
         legalNote: "Appartenente alle categorie protette ex L. 68/99 · Patente A, B"
       },
-      footer: "© 2026 Filippo Barbagelata · Portfolio di Ingegneria Meccanica"
+      footer: "© 2026 Filippo Barbagelata"
     },
 
     en: {
@@ -150,11 +154,11 @@ window.PORTFOLIO_DATA = {
         contact: "Contact"
       },
       cta: {
-        viewProjects: "Explore projects",
-        downloadCv: "Download CV (PDF)",
+        viewProjects: "See the projects",
+        downloadCv: "CV",
         linkedin: "LinkedIn",
         emailMe: "Send me an email",
-        readCaseStudy: "Read full case study →",
+        readCaseStudy: "Read the project →",
         allProjects: "← All projects",
         contactMe: "Contact me →",
         openPdf: "Open PDF certificate ↗",
@@ -165,26 +169,26 @@ window.PORTFOLIO_DATA = {
         themeToLight: "Switch to light mode"
       },
       sections: {
-        featuredEyebrow: "Master's Thesis 2026 · Featured Project",
+        featuredEyebrow: "Master's thesis",
         expEyebrow: "Experience & Industry Collaborations",
-        expTitle: "Professional experience, teamwork & applied research",
-        expSub: "Structural engineering experience in the energy sector alongside hands-on Formula SAE chassis engineering and applied research collaborations with industrial partners.",
+        expTitle: "Experience",
+        expSub: "Work, Formula SAE and university projects carried out with companies and labs.",
         projEyebrow: "Engineering Portfolio",
-        projTitle: "Academic & Personal Projects",
-        projSub: "Selected work spanning MSc & BSc theses, industry collaborations, computational mechanics, and personal 3D/embedded engineering prototypes. Click any card for the full case study.",
+        projTitle: "Projects",
+        projSub: "Theses, course projects and personal builds. Each card opens the full write-up, with PDF reports where available.",
         certEyebrow: "Verified Credentials & Languages",
-        certTitle: "Software & Language Certifications",
-        certSub: "Official Dassault Systèmes SolidWorks certifications, Rome Technopole / Tor Vergata FEM micro-credential, MathWorks certificates, and IELTS Academic Band 8 (C1).",
+        certTitle: "Certifications",
+        certSub: "SolidWorks, MathWorks, the Rome Technopole FEM course and IELTS Academic.",
         bgEyebrow: "Education & Skills",
-        bgTitle: "Academic background & technical skills",
-        bgSub: "Strong foundation in machine design, computational mechanics, and CAE workflows, backed by scripting and additive manufacturing experience.",
-        timelineTitle: "Education & Milestones",
-        skillsTitle: "Software & Technical Skills",
-        softTitle: "Soft Skills & Languages",
+        bgTitle: "Education and skills",
+        bgSub: "My studies and the software I use most.",
+        timelineTitle: "Timeline",
+        skillsTitle: "Software",
+        softTitle: "Languages and other skills",
         contactTitle: "Contact",
-        contactLead: "For inquiries regarding the projects presented, technical discussions, or professional networking.",
+        contactLead: "For questions about the projects or a technical exchange, write to me.",
         contactAvailability: "",
-        contactPrivacyNote: "Rome, Italy · Direct professional contact details."
+        contactPrivacyNote: "Rome, Italy"
       },
       filters: {
         all: "All",
@@ -224,9 +228,9 @@ window.PORTFOLIO_DATA = {
         projects: "Selected Projects",
         certifications: "Certifications & Languages",
         skills: "Software & Engineering Stack",
-        legalNote: "Driving licence: A, B · EU citizen"
+        legalNote: "Driving licence: A, B"
       },
-      footer: "© 2026 Filippo Barbagelata · Mechanical Engineering Portfolio"
+      footer: "© 2026 Filippo Barbagelata"
     }
   },
 
@@ -296,8 +300,8 @@ window.PORTFOLIO_DATA = {
       title: { it: "Certificazione IELTS Academic — Band 8 (Livello C1)", en: "IELTS Academic Certification — Band 8 (CEFR C1)" },
       sub: { it: "Competenze linguistiche accademiche e tecniche avanzate", en: "Advanced academic & technical English proficiency" },
       desc: {
-        it: "Punteggio complessivo Band 8, idoneo a contesti internazionali R&D e programmi di dottorato all'estero.",
-        en: "Overall Band 8 score, exceeding English proficiency benchmarks for international R&D teams and PhD programs."
+        it: "Punteggio complessivo Band 8, corrispondente al livello C1.",
+        en: "Overall Band 8 score, corresponding to CEFR level C1."
       }
     },
     {
@@ -395,8 +399,8 @@ window.PORTFOLIO_DATA = {
         en: "IELTS Academic — Overall Band 8.0 (CEFR C1 Level)"
       },
       desc: {
-        it: "Punteggio complessivo Band 8.0 (Listening 9.0 · Reading 8.0 · Speaking 7.5 · Writing 7.0), pienamente idoneo per dottorati di ricerca all'estero e team R&D internazionali.",
-        en: "Overall Band 8.0 score (Listening 9.0 · Reading 8.0 · Speaking 7.5 · Writing 7.0), exceeding requirements for international PhD programs and R&D engineering teams."
+        it: "Punteggio complessivo Band 8.0 (Listening 9.0 · Reading 8.0 · Speaking 7.5 · Writing 7.0), corrispondente al livello C1.",
+        en: "Overall Band 8.0 score (Listening 9.0 · Reading 8.0 · Speaking 7.5 · Writing 7.0), corresponding to CEFR level C1."
       },
       badge: { it: "Band 8.0 · C1", en: "Band 8.0 · C1" },
       pdf: "assets/certs/ielts-academic-c1.pdf"

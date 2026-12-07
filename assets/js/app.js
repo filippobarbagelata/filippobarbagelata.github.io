@@ -263,7 +263,7 @@
           </div>
           <div class="featured-body">
             <h3>${esc(t(feat.title))}</h3>
-            <p>${esc(t(feat.short))}</p>
+            <p>${formatInline(t(feat.lead || feat.short))}</p>
             <div class="featured-kpis">
               ${topKpis
                 .map(
@@ -736,7 +736,7 @@
       <div class="cv-body">
         <div class="cv-block">
           <h2>${esc(ui.cv.about)}</h2>
-          <p style="margin:0;color:var(--ink-soft);font-size:0.94rem;">${esc(t(p.pitch))}</p>
+          <p style="margin:0;color:var(--ink-soft);font-size:0.94rem;">${esc(t(p.cvAbout || p.pitch))}</p>
           <p style="margin:8px 0 0;color:var(--accent-strong);font-size:0.86rem;font-weight:600;">${esc(ui.cv.legalNote)}</p>
         </div>
 
