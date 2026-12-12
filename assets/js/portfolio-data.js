@@ -58,7 +58,7 @@ window.PORTFOLIO_DATA = {
         experience: "Esperienze",
         projects: "Progetti",
         certifications: "Certificazioni",
-        profile: "Percorso & Skill",
+        profile: "Formazione",
         contact: "Contatti"
       },
       cta: {
@@ -80,7 +80,7 @@ window.PORTFOLIO_DATA = {
         featuredEyebrow: "Tesi magistrale",
         expEyebrow: "Esperienze & Collaborazioni",
         expTitle: "Esperienze",
-        expSub: "Lavoro, Formula SAE e progetti universitari svolti con aziende e laboratori.",
+        expSub: "Il lavoro e la Formula SAE durante l'università.",
         projEyebrow: "Portfolio Tecnico",
         projTitle: "Progetti",
         projSub: "Tesi, progetti dei corsi e lavori personali. Ogni scheda apre la descrizione completa, con le relazioni in PDF dove disponibili.",
@@ -90,7 +90,7 @@ window.PORTFOLIO_DATA = {
         bgEyebrow: "Formazione & Competenze",
         bgTitle: "Formazione e competenze",
         bgSub: "Il percorso di studi e i programmi che uso più spesso.",
-        timelineTitle: "Percorso",
+        timelineTitle: "Lauree",
         skillsTitle: "Software",
         softTitle: "Lingue e altre competenze",
         contactTitle: "Contatti",
@@ -150,7 +150,7 @@ window.PORTFOLIO_DATA = {
         experience: "Experience",
         projects: "Projects",
         certifications: "Certifications",
-        profile: "Background & Skills",
+        profile: "Education",
         contact: "Contact"
       },
       cta: {
@@ -172,7 +172,7 @@ window.PORTFOLIO_DATA = {
         featuredEyebrow: "Master's thesis",
         expEyebrow: "Experience & Industry Collaborations",
         expTitle: "Experience",
-        expSub: "Work, Formula SAE and university projects carried out with companies and labs.",
+        expSub: "Work, and Formula SAE during university.",
         projEyebrow: "Engineering Portfolio",
         projTitle: "Projects",
         projSub: "Theses, course projects and personal builds. Each card opens the full write-up, with PDF reports where available.",
@@ -182,7 +182,7 @@ window.PORTFOLIO_DATA = {
         bgEyebrow: "Education & Skills",
         bgTitle: "Education and skills",
         bgSub: "My studies and the software I use most.",
-        timelineTitle: "Timeline",
+        timelineTitle: "Degrees",
         skillsTitle: "Software",
         softTitle: "Languages and other skills",
         contactTitle: "Contact",
@@ -241,44 +241,40 @@ window.PORTFOLIO_DATA = {
   experiences: [
     {
       icon: "EGP",
-      period: { it: "Ott 2026 – Presente", en: "Oct 2026 – Present" },
-      role: {
-        it: "Progettista Strutturale — Engineering & Construction",
-        en: "Structural Design Engineer — Engineering & Construction"
-      },
+      period: { it: "Ott 2026 – oggi", en: "Oct 2026 – present" },
+      role: { it: "Progettista strutturale", en: "Structural design engineer" },
       org: {
-        it: "Enel Green Power · Roma",
-        en: "Enel Green Power · Rome, Italy"
+        it: "Enel Green Power · Engineering & Construction · Roma",
+        en: "Enel Green Power · Engineering & Construction · Rome"
       },
       desc: {
-        it: "Progettazione, predimensionamento e verifica strutturale di opere in acciaio per impianti rinnovabili (solare, eolico, BESS) secondo Eurocodici e NTC 2018, modellazione e calcolo agli elementi finiti (FEM), analisi dei carichi dinamici del vento su tracker solari e revisione tecnica di relazioni di calcolo ed elaborati di fornitori.",
-        en: "Structural design, sizing, and verification of steel structures for utility-scale renewable plants (Solar, Wind, BESS) under Eurocodes and NTC 2018, finite element modeling (FEA), wind dynamic load assessment for solar trackers, and technical design review of supplier calculation reports and engineering drawings."
+        it: "Progetto e verifico strutture in acciaio per impianti solari, eolici e di accumulo, secondo Eurocodici e NTC 2018. Lavoro con modelli agli elementi finiti, studio gli effetti del vento sui tracker solari e controllo le relazioni di calcolo dei fornitori.",
+        en: "I design and check steel structures for solar, wind and battery storage plants, to Eurocodes and NTC 2018. I work with finite element models, study wind effects on solar trackers and review suppliers' calculation reports."
       },
-      tools: ["Structural FEA", "Steel Structures", "Eurocodes & NTC 2018", "Wind Dynamics", "Design Review"]
-    },
-    {
-      icon: "R&D",
-      logoImg: "assets/img/logos/torvergata.png",
-      period: { it: "2024 – 2026", en: "2024 – 2026" },
-      role: { it: "Progetti di ricerca applicata e collaborazioni industriali", en: "Applied Research & Industry Collaborations" },
-      org: { it: "Università di Roma Tor Vergata · Piaggio · OMIQ srl", en: "Tor Vergata University of Rome · Piaggio · OMIQ srl" },
-      desc: {
-        it: "Sviluppo della tesi magistrale su componenti in-vessel per reattori Tokamak (normativa ITER SDC-IC) e progetti applicativi ad alto contenuto computazionale in collaborazione con Piaggio (ottimizzazione pistone 150cc) e OMIQ srl (turbina radiale criogenica per elio).",
-        en: "Developed an MSc thesis on Tokamak fusion in-vessel components (ITER SDC-IC framework) alongside computationally intensive engineering projects in collaboration with Piaggio (150cc piston optimization) and OMIQ srl (cryogenic helium radial turbine)."
-      },
-      tools: ["nTopology", "modeFRONTIER", "ANSYS CFX / APDL", "RBF Morph", "MATLAB", "Python"]
+      tools: [
+        { it: "Calcolo FEM", en: "FEA" },
+        { it: "Strutture in acciaio", en: "Steel structures" },
+        { it: "Eurocodici e NTC 2018", en: "Eurocodes and NTC 2018" },
+        { it: "Carichi da vento", en: "Wind loads" },
+        { it: "Revisione di progetti", en: "Design review" }
+      ]
     },
     {
       icon: "FSAE",
       logoImg: "assets/img/logos/stv.png",
       period: { it: "2022 – 2023", en: "2022 – 2023" },
-      role: { it: "Reparto Telaio — Membro del team tecnico", en: "Chassis Department — Technical Team Member" },
+      role: { it: "Reparto telaio, team tecnico", en: "Chassis department, technical team" },
       org: { it: "Scuderia Tor Vergata · Formula SAE", en: "Scuderia Tor Vergata · Formula SAE" },
       desc: {
-        it: "Analisi della resistenza strutturale degli attacchi delle sospensioni sul telaio tramite modellazione CAD e simulazioni FEM, seguendo poi direttamente in officina le fasi operative di realizzazione e assemblaggio del telaio.",
-        en: "Performed structural strength assessments of chassis suspension mounting points using CAD modeling and FEA, and followed the hands-on fabrication and assembly of the chassis directly in the workshop."
+        it: "Ho verificato con il calcolo FEM gli attacchi delle sospensioni al telaio e ho seguito in officina la costruzione e il montaggio del telaio.",
+        en: "I checked the suspension mounts on the chassis with FEA and followed the fabrication and assembly of the chassis in the workshop."
       },
-      tools: ["ANSYS Workbench", "SolidWorks", "Structural FEA", "Workshop Fabrication"]
+      tools: [
+        "ANSYS Workbench",
+        "SolidWorks",
+        { it: "Calcolo FEM", en: "FEA" },
+        { it: "Lavoro in officina", en: "Workshop fabrication" }
+      ]
     }
   ],
 
@@ -287,57 +283,21 @@ window.PORTFOLIO_DATA = {
      ======================================================================== */
   timeline: [
     {
-      date: { it: "Ott 2026 – Presente", en: "Oct 2026 – Present" },
-      title: { it: "Progettista Strutturale — Enel Green Power", en: "Structural Design Engineer — Enel Green Power" },
-      sub: { it: "Engineering & Construction · Roma", en: "Engineering & Construction · Rome, Italy" },
-      desc: {
-        it: "Progettazione e verifica strutturale FEM di opere metalliche per impianti rinnovabili (Solar, Wind, BESS) secondo Eurocodici e NTC 2018, valutazione carichi dinamici del vento su tracker solari e validazione tecnica di progetti fornitori.",
-        en: "Structural design and FEA verification of steel structures for renewable plants (Solar, Wind, BESS) under Eurocodes and NTC 2018, solar-tracker wind dynamic loads, and technical validation of supplier designs."
-      }
-    },
-    {
-      date: { it: "Aprile 2026", en: "April 2026" },
-      title: { it: "Certificazione IELTS Academic — Band 8 (Livello C1)", en: "IELTS Academic Certification — Band 8 (CEFR C1)" },
-      sub: { it: "Competenze linguistiche accademiche e tecniche avanzate", en: "Advanced academic & technical English proficiency" },
-      desc: {
-        it: "Punteggio complessivo Band 8, corrispondente al livello C1.",
-        en: "Overall Band 8 score, corresponding to CEFR level C1."
-      }
-    },
-    {
       date: { it: "2023 – Mar 2026", en: "2023 – Mar 2026" },
-      title: { it: "Laurea Magistrale in Ingegneria Meccanica — 110/110 e lode", en: "MSc in Mechanical Engineering — 110/110 summa cum laude" },
-      sub: { it: "Università degli Studi di Roma \"Tor Vergata\" · 120 CFU", en: "Tor Vergata University of Rome · 120 ECTS" },
+      title: { it: "Laurea magistrale in Ingegneria meccanica — 110/110 e lode", en: "MSc in Mechanical Engineering — 110/110 cum laude" },
+      sub: { it: "Università di Roma Tor Vergata", en: "University of Rome Tor Vergata" },
       desc: {
-        it: "30 e lode in Prototipazione Virtuale, Metodi Avanzati CAD e Ingegneria delle Strutture Meccaniche; 30/30 in Additive Manufacturing for Aerospace, Fluid Machinery Design e Robotics Lab. Tesi in Costruzione di Macchine sui PFC Tokamak con metamateriali spinodali.",
-        en: "30 cum laude in Virtual Prototyping, Advanced CAD Methods, and Mechanical Structure Engineering; 30/30 in Additive Manufacturing for Aerospace, Fluid Machinery Design, and Robotics Lab. MSc thesis on spinodal metamaterials for Tokamak PFCs."
-      }
-    },
-    {
-      date: { it: "Luglio 2024", en: "July 2024" },
-      title: { it: "Tripla Certificazione SolidWorks Associate", en: "Triple SolidWorks Associate Certification" },
-      sub: { it: "Dassault Systèmes · CSWA · CSWA-S · CSWA-AM", en: "Dassault Systèmes · CSWA · CSWA-S · CSWA-AM" },
-      desc: {
-        it: "Conseguite le certificazioni ufficiali CAD Design, Simulation e Additive Manufacturing Associate.",
-        en: "Earned official Associate credentials across CAD Design, Structural Simulation, and Additive Manufacturing."
-      }
-    },
-    {
-      date: { it: "2022 – 2023", en: "2022 – 2023" },
-      title: { it: "Scuderia Tor Vergata — Formula SAE (Reparto Telaio)", en: "Scuderia Tor Vergata — Formula SAE (Chassis Dept.)" },
-      sub: { it: "Verifica strutturale attacchi sospensioni & costruzione in officina", en: "Suspension mount FEA & hands-on chassis fabrication" },
-      desc: {
-        it: "Analisi strutturale FEM degli attacchi sospensioni in ANSYS/SolidWorks e supporto diretto alla realizzazione del telaio.",
-        en: "Evaluated suspension bracket strength via ANSYS/SolidWorks FEA and participated directly in workshop chassis manufacturing."
+        it: "Tesi in Costruzione di macchine sui metamateriali spinodali per i componenti affacciati al plasma di un reattore Tokamak. 30 e lode in Prototipazione virtuale, Metodi avanzati CAD e Ingegneria delle strutture meccaniche; 30 in Additive Manufacturing for Aerospace, Fluid Machinery Design e Robotics Lab.",
+        en: "Thesis in Machine Design on spinodal metamaterials for the plasma-facing components of a Tokamak reactor. 30 cum laude in Virtual Prototyping, Advanced CAD Methods and Mechanical Structure Engineering; 30/30 in Additive Manufacturing for Aerospace, Fluid Machinery Design and Robotics Lab."
       }
     },
     {
       date: { it: "2019 – Feb 2023", en: "2019 – Feb 2023" },
-      title: { it: "Laurea Triennale in Ingegneria Meccanica — 109/110", en: "BSc in Mechanical Engineering — 109/110" },
-      sub: { it: "Università degli Studi di Roma \"Tor Vergata\" · 180 CFU", en: "Tor Vergata University of Rome · 180 ECTS" },
+      title: { it: "Laurea triennale in Ingegneria meccanica — 109/110", en: "BSc in Mechanical Engineering — 109/110" },
+      sub: { it: "Università di Roma Tor Vergata", en: "University of Rome Tor Vergata" },
       desc: {
-        it: "30 e lode in Disegno Meccanico e Scienza dei Materiali/Metallurgia; 30/30 in Vibrazioni Meccaniche e Impianti Industriali. Tesi in MATLAB sul dimensionamento termo-idraulico rapido di una RPU.",
-        en: "30 cum laude in Mechanical Drawing and Materials Science & Metallurgy; 30/30 in Mechanical Vibrations and Manufacturing Systems. BSc thesis on MATLAB rapid thermo-hydraulic sizing of an RPU."
+        it: "Tesi sul dimensionamento rapido in MATLAB del dissipatore di un'unità avionica. 30 e lode in Disegno meccanico e in Scienza dei materiali e metallurgia; 30 in Vibrazioni meccaniche e Impianti industriali.",
+        en: "Thesis on fast MATLAB sizing of the heat sink of an avionics unit. 30 cum laude in Mechanical Drawing and in Materials Science and Metallurgy; 30/30 in Mechanical Vibrations and Manufacturing Systems."
       }
     }
   ],
@@ -567,8 +527,8 @@ window.PORTFOLIO_DATA = {
         en: "Tungsten spinodal metamaterials for plasma-facing components of a Tokamak reactor"
       },
       short: {
-        it: "Tesi di Laurea Magistrale (110/110 e lode): pipeline automatica per ridurre la conduttività termica di celle spinodali in tungsteno e verifica strutturale secondo ITER SDC-IC.",
-        en: "Master's Thesis (110/110 cum laude): automated pipeline to lower the thermal conductivity of tungsten spinodal cells, with structural verification to ITER SDC-IC."
+        it: "Tesi magistrale (110/110 e lode): progetto automatico di uno strato di tungsteno poroso che protegge dal calore del plasma i componenti di un reattore a fusione.",
+        en: "Master's thesis (110/110 cum laude): automated design of a porous tungsten layer that shields fusion reactor components from plasma heat."
       },
       lead: {
         it: "Un sottile strato di tungsteno poroso può proteggere il dissipatore in rame di un reattore a fusione dal calore del plasma. Ho costruito una pipeline automatica che progetta celle spinodali con la minima conduttività termica e ho verificato il componente completo secondo le norme ITER.",
@@ -726,8 +686,8 @@ window.PORTFOLIO_DATA = {
         en: "Cryogenic radial helium turbine for hydrogen liquefaction"
       },
       short: {
-        it: "Dimensionamento 1D in MATLAB e CFD 3D (CFturbo, ANSYS CFX, Simerics MP+) di un turboespansore a 150.000 giri/min, con apice palare modificato contro i trafilamenti.",
-        en: "1D MATLAB sizing and 3D CFD (CFturbo, ANSYS CFX, Simerics MP+) of a 150,000 rpm turboexpander, with a modified blade tip against leakage."
+        it: "Con OMIQ srl abbiamo dimensionato e simulato in CFD una turbina a elio da 150.000 giri/min, studiando un nuovo apice delle pale contro i trafilamenti.",
+        en: "With OMIQ srl we sized and simulated in CFD a 150,000 rpm helium turbine, studying a new blade tip against leakage."
       },
       lead: {
         it: "Nei piccoli impianti di liquefazione dell'idrogeno, il turboespansore a elio è il cuore del ciclo e i trafilamenti all'apice delle pale pesano per circa il 40% delle perdite. Con OMIQ srl abbiamo dimensionato la turbina in MATLAB, l'abbiamo ottimizzata in CFD e abbiamo provato un apice palare con cavità e winglet.",
@@ -859,8 +819,8 @@ window.PORTFOLIO_DATA = {
         en: "Fatigue-driven optimization of a Piaggio 150cc engine piston"
       },
       short: {
-        it: "Confronto tra ottimizzazione topologica, di forma e mesh morphing RBF Morph (BGM) su un pistone in lega di alluminio Piaggio, con codice MATLAB custom per verifica a fatica multi-loadcase secondo Goodman e normativa FKM.",
-        en: "Benchmark of topology, shape, and RBF Morph (BGM) optimization on a Piaggio 150cc aluminum piston, paired with custom MATLAB multi-loadcase fatigue verification (Goodman, Wöhler, FKM)."
+        it: "Verifica a fatica del pistone di uno scooter Piaggio su tutto il ciclo motore e confronto tra tre metodi di ottimizzazione: il migliore dimezza il picco di tensione.",
+        en: "Fatigue check of a Piaggio scooter piston over the full engine cycle and comparison of three optimization methods: the best one halves the peak stress."
       },
       lead: {
         it: "Il pistone del Liberty 150cc lavora a fatica sotto pressione dei gas e forze d'inerzia fino a 9000 giri/min. Abbiamo scritto un codice MATLAB per verificarlo su tutto il ciclo motore e confrontato tre metodi di ottimizzazione: il migliore ha dimezzato il picco di tensione senza cambiare la massa.",
@@ -1024,8 +984,8 @@ window.PORTFOLIO_DATA = {
         en: "Print-in-place hinge for the solar panels of a 1U CubeSat"
       },
       short: {
-        it: "Cerniera parametrica stampata in FDM in un unico pezzo già assemblato, con molla a torsione inserita durante la stampa, provata con cella di carico e con un rilascio a memoria di forma.",
-        en: "Parametric hinge printed by FDM as a single pre-assembled part, with a torsion spring inserted mid-print, tested with a load cell and a shape-memory release."
+        it: "Una cerniera stampata in 3D che esce già montata, con la molla inserita durante la stampa, provata in laboratorio fino all'apertura del pannello solare.",
+        en: "A 3D-printed hinge that comes out already assembled, with the spring inserted during printing, tested in the lab up to the opening of the solar panel."
       },
       lead: {
         it: "Una cerniera che esce dalla stampante già montata, con la molla al suo interno, e che quando è chiusa non sporge dal volume di un CubeSat 1U. L'abbiamo progettata in SolidWorks, stampata senza supporti interni e provata fino al dispiegamento del pannello solare.",
@@ -1174,8 +1134,8 @@ window.PORTFOLIO_DATA = {
         en: "Fast heat sink sizing for an avionics unit, in MATLAB and COMSOL"
       },
       short: {
-        it: "Tesi Triennale (109/110): codice MATLAB per dimensionare le alette di raffreddamento di una Receiver Processing Unit aeronautica da 0 a 11.000 m, validato con simulazioni 3D in COMSOL.",
-        en: "BSc Thesis (109/110): MATLAB code to size the cooling fins of an airborne Receiver Processing Unit from 0 to 11,000 m, validated with 3D COMSOL simulations."
+        it: "Tesi triennale: un codice MATLAB che sceglie in pochi secondi alette e ventilatore di un'unità elettronica di bordo, validato con simulazioni 3D in COMSOL.",
+        en: "BSc thesis: a MATLAB code that picks fins and fan for an on-board electronics unit in seconds, validated with 3D COMSOL simulations."
       },
       lead: {
         it: "Un'unità elettronica di bordo dissipa 175 W e va raffreddata ad aria a qualunque quota, dove l'aria è sempre più rarefatta. Ho scritto un codice MATLAB che in pochi secondi trova le alette e il ventilatore adatti, e l'ho validato con un modello 3D in COMSOL: le temperature coincidono entro pochi gradi.",
@@ -1362,8 +1322,8 @@ window.PORTFOLIO_DATA = {
         en: "Reverse engineering of a Kawasaki TD-18 brushcutter"
       },
       short: {
-        it: "Smontaggio e ricostruzione in SolidWorks di un decespugliatore 2 tempi degli anni '80, tavole con tolleranze UNI ISO e SKF, simulazione dell'innesto della frizione centrifuga e rendering.",
-        en: "Teardown and SolidWorks reconstruction of a 1980s two-stroke brushcutter, drawings with UNI ISO and SKF tolerances, centrifugal clutch engagement simulation and rendering."
+        it: "Abbiamo smontato e ricostruito in SolidWorks un decespugliatore degli anni '80, con tavole quotate, simulazione della frizione e rendering.",
+        en: "We took apart and rebuilt in SolidWorks a 1980s brushcutter, with dimensioned drawings, clutch simulation and renderings."
       },
       lead: {
         it: "Abbiamo smontato pezzo per pezzo un vero decespugliatore degli anni '80, l'abbiamo misurato e ricostruito in SolidWorks. Dal modello abbiamo ricavato le tavole costruttive con le tolleranze, simulato l'innesto della frizione centrifuga e realizzato i rendering.",
@@ -1569,8 +1529,8 @@ window.PORTFOLIO_DATA = {
         en: "M10 bolted joint: simplified connector or real thread?"
       },
       short: {
-        it: "Tre modelli FEM dello stesso giunto M10 serrato a 20 N·m: connettore vite, connettore con rosetta e filettatura 3D completa con precarico ottenuto per contrazione termica.",
-        en: "Three FE models of the same M10 joint tightened to 20 N·m: bolt connector, connector with washer, and full 3D thread with preload from thermal contraction."
+        it: "Tre modelli FEM dello stesso bullone M10: il connettore semplificato descrive bene le piastre, ma solo il filetto reale mostra il picco di tensione sui primi filetti.",
+        en: "Three FE models of the same M10 bolt: the simplified connector describes the plates well, but only the real thread shows the stress peak on the first threads."
       },
       lead: {
         it: "Nelle simulazioni i bulloni si modellano quasi sempre con un connettore semplificato. Ho confrontato questo approccio con un modello che riproduce davvero la filettatura M10: il connettore descrive bene le piastre, ma non vede il picco di tensione sui primi filetti in presa.",
@@ -1701,8 +1661,8 @@ window.PORTFOLIO_DATA = {
         en: "Parametric optimization and modal analysis of an arch structure"
       },
       short: {
-        it: "Tre studi di ottimizzazione in SolidWorks, sempre più fini, su una struttura ad arco in ABS-PC caricata a 500 N: massa da 138,4 a 95,8 g, con verifica statica e frequenze proprie.",
-        en: "Three increasingly fine optimization studies in SolidWorks on an ABS-PC arch structure loaded at 500 N: mass from 138.4 to 95.8 g, with static check and natural frequencies."
+        it: "Un arco in plastica che deve reggere 500 N, ottimizzato in tre passaggi: la massa scende del 31% e le frequenze proprie restano alte.",
+        en: "A plastic arch that must carry 500 N, optimized in three passes: mass drops by 31% and the natural frequencies stay high."
       },
       lead: {
         it: "Una struttura ad arco in plastica deve reggere 500 N pesando il meno possibile. Ho descritto il suo profilo con tre parametri e li ho ottimizzati in tre passaggi, dal più grossolano al più fine: la massa scende del 31% e le prime frequenze proprie restano sopra i 790 Hz.",
@@ -1835,8 +1795,8 @@ window.PORTFOLIO_DATA = {
         en: "TPMS lattice: from the CAD model to the Gibson-Ashby law"
       },
       short: {
-        it: "Ricostruzione in SolidWorks di una superficie minima triplamente periodica definita da un'equazione, e prove FEM di compressione su 5 spessori di parete per ricavare i parametri di Gibson-Ashby.",
-        en: "SolidWorks reconstruction of a triply periodic minimal surface defined by an equation, and FE compression tests on 5 wall thicknesses to extract the Gibson-Ashby parameters."
+        it: "Un reticolo TPMS ricostruito in SolidWorks a partire da un'equazione e provato a compressione con il FEM, per capire come peso e rigidezza cambiano con lo spessore.",
+        en: "A TPMS lattice rebuilt in SolidWorks from an equation and tested in compression with FEM, to see how weight and stiffness change with wall thickness."
       },
       lead: {
         it: "Una superficie minima triplamente periodica (TPMS) è definita da un'equazione, non da uno schizzo. L'ho ricostruita in SolidWorks con superfici a curvatura controllata, ne ho fatto un reticolo e l'ho caratterizzato a compressione: il rapporto tra peso e rigidezza migliora nettamente oltre 0,4 mm di spessore.",
@@ -1990,8 +1950,8 @@ window.PORTFOLIO_DATA = {
         en: "Topology optimization and 3D printing of a hook"
       },
       short: {
-        it: "Quattro studi di ottimizzazione topologica in SolidWorks, ricostruzione della forma con Power Surfacing, verifica FEM e preparazione della stampa in Z-ABS.",
-        en: "Four topology optimization studies in SolidWorks, shape reconstruction with Power Surfacing, FE check and print preparation in Z-ABS."
+        it: "Un gancio da parete a cui l'ottimizzazione topologica ha dato la forma, ricostruito in CAD e stampato in 3D: pesa 5 g.",
+        en: "A wall hook shaped by topology optimization, rebuilt in CAD and 3D printed: it weighs 5 g."
       },
       lead: {
         it: "Un gancio da parete stampato in 3D, progettato lasciando che sia l'ottimizzazione topologica a decidere dove serve materiale. Dopo quattro studi ho ricostruito la forma organica in CAD, l'ho verificata e preparata per la stampa: pesa 5 g e lavora a meno di un quindicesimo della resistenza dell'ABS.",
@@ -2119,8 +2079,8 @@ window.PORTFOLIO_DATA = {
         en: "Compliant mechanisms: Howell model, FEM and RecurDyn compared"
       },
       short: {
-        it: "Lo stesso meccanismo cedevole studiato in tre modi: modello pseudo-rigido di Howell, FEM a elementi shell e simulazioni multibody flessibili in RecurDyn.",
-        en: "The same compliant mechanism studied three ways: Howell's pseudo-rigid model, shell-element FEM and flexible multibody simulations in RecurDyn."
+        it: "Lo stesso meccanismo flessibile simulato in tre modi, dal modello semplificato al multibody in RecurDyn: le traiettorie coincidono, le tensioni no.",
+        en: "The same compliant mechanism simulated three ways, from the simplified model to RecurDyn multibody: trajectories agree, stresses do not."
       },
       lead: {
         it: "Nei meccanismi flessibili il movimento nasce dalla deformazione delle aste, non da cerniere. Ho confrontato tre modi di simularli, dal più rapido al più completo: le traiettorie coincidono, ma stimare le tensioni con una formula semplificata le sovrastima fino a cinque volte.",
@@ -2251,8 +2211,8 @@ window.PORTFOLIO_DATA = {
         en: "Voronoi cellular structures generated in MATLAB and modelled in SolidWorks"
       },
       short: {
-        it: "Script MATLAB che genera una tassellatura di Voronoi simmetrica e la porta in SolidWorks, usato per alleggerire in quattro tentativi una piastra di 900 × 900 mm.",
-        en: "MATLAB script that generates a symmetric Voronoi tessellation and brings it into SolidWorks, used to lighten a 900 × 900 mm plate in four attempts."
+        it: "Uno script MATLAB che genera strutture cellulari di Voronoi e le porta in SolidWorks, usato per alleggerire una piastra quadrata.",
+        en: "A MATLAB script that generates Voronoi cellular structures and brings them into SolidWorks, used to lighten a square plate."
       },
       lead: {
         it: "Una piastra quadrata va riempita con una struttura cellulare di Voronoi usando il minimo materiale. Ho scritto uno script MATLAB che genera la tassellatura e la trasferisce in SolidWorks, e ho cercato in quattro tentativi la disposizione dei punti che dà la struttura più leggera.",
@@ -2333,8 +2293,8 @@ window.PORTFOLIO_DATA = {
         en: "Cordless drill modelled with SubD surfaces"
       },
       short: {
-        it: "Scocca ergonomica modellata con superfici di suddivisione (SubD) e convertita in NURBS con Power Surfacing in SolidWorks, con mandrino e rendering.",
-        en: "Ergonomic housing modelled with subdivision surfaces (SubD) and converted to NURBS with Power Surfacing in SolidWorks, with chuck and rendering."
+        it: "La scocca di un trapano avvitatore modellata con superfici SubD e completata in SolidWorks con feritoie, pulsanti, mandrino e rendering.",
+        en: "A cordless drill housing modelled with SubD surfaces and finished in SolidWorks with vents, buttons, chuck and rendering."
       },
       lead: {
         it: "Un utensile portatile mette insieme forme morbide da impugnare e dettagli meccanici precisi. Ho modellato la scocca del trapano con superfici SubD, l'ho convertita in un solido NURBS per aggiungere feritoie, pulsanti e mandrino, e ho realizzato il rendering.",
@@ -2412,8 +2372,8 @@ window.PORTFOLIO_DATA = {
         en: "Airless basketball generated with Python and nTopology"
       },
       short: {
-        it: "Pallone da basket stampabile in 3D in cui il rimbalzo viene da un reticolo polimerico invece che dall'aria: geometria generata in Python su un poliedro di Goldberg e modellata in nTopology.",
-        en: "3D-printable basketball whose bounce comes from a polymer lattice instead of air: geometry generated in Python on a Goldberg polyhedron and modelled in nTopology."
+        it: "Un pallone da basket senza aria che rimbalza grazie a un reticolo stampato in 3D, con la geometria generata da un mio script Python.",
+        en: "An airless basketball that bounces thanks to a 3D-printed lattice, with the geometry generated by my own Python script."
       },
       lead: {
         it: "Un pallone senza camera d'aria deve rimbalzare come uno normale solo grazie alla forma del reticolo stampato. Dopo una prima versione in nTopology ho scritto un generatore in Python che costruisce un guscio geodetico doppio, senza giunzioni, pronto per la stampa in materiale flessibile.",
@@ -2523,8 +2483,8 @@ window.PORTFOLIO_DATA = {
         en: "Modular 3D-printed Bluetooth speaker"
       },
       short: {
-        it: "Diffusore portatile a quattro moduli che passa da 2.1 a 2.0 in pochi secondi, stampato in PETG-CF e resina, con crossover digitale programmato sul DSP.",
-        en: "Portable four-module speaker that switches from 2.1 to 2.0 in seconds, printed in PETG-CF and resin, with a digital crossover programmed on the DSP."
+        it: "Una cassa portatile in quattro moduli stampati in 3D, che da 2.1 diventa 2.0 in pochi secondi, con il crossover programmato sul DSP.",
+        en: "A portable speaker in four 3D-printed modules that turns from 2.1 into 2.0 in seconds, with the crossover programmed on the DSP."
       },
       lead: {
         it: "Volevo una cassa portatile con altoparlanti hi-fi veri e un subwoofer bass reflex, ma che diventasse compatta per il trasporto. L'ho progettata in Fusion 360 come quattro moduli a incastro, stampati in 3D, e ho programmato il crossover sul DSP della scheda amplificatore.",
@@ -2647,7 +2607,7 @@ window.PORTFOLIO_DATA = {
       thumb: null,
       thumbKicker: "ARDUINO UNO Q · ONNX INT8 · TCP",
       thumbTitle: {
-        it: "Neural Voice Changer Real-Time",
+        it: "Modificatore di voce in tempo reale",
         en: "Real-Time Neural Voice Changer"
       },
       domainLabel: { it: "Embedded & Edge AI", en: "Embedded & Edge AI" },
@@ -2656,8 +2616,8 @@ window.PORTFOLIO_DATA = {
         en: "Real-time neural voice changer on Arduino UNO Q"
       },
       short: {
-        it: "Una rete neurale di conversione vocale eseguita su Arduino UNO Q, con streaming audio dal PC e un'interfaccia in Python per regolare tutto dal vivo.",
-        en: "A neural voice conversion network running on Arduino UNO Q, with audio streamed from the PC and a Python interface to adjust everything live."
+        it: "Una rete neurale che trasforma la voce dal vivo, eseguita su una scheda Arduino UNO Q e controllata da un'interfaccia Python.",
+        en: "A neural network that transforms the voice live, running on an Arduino UNO Q board and controlled from a Python interface."
       },
       lead: {
         it: "Ho portato un modello di conversione vocale (Beatrice v2, quantizzato in INT8) su una scheda Arduino UNO Q, per trasformare la voce dal vivo con modelli in italiano e in inglese. Il PC invia l'audio del microfono alla scheda e riproduce la voce convertita.",

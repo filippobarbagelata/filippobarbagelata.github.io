@@ -2460,10 +2460,16 @@ body[data-page="home"] .tl-item {
 body[data-page="home"] .tl-item:first-child { padding-top: 4px; }
 body[data-page="home"] .tl-item h4 { font-size: 1rem; }
 body[data-page="home"] .skills-box { border: none; padding: 0; background: none; }
-body[data-page="home"] .skill-track { display: none; }
+body[data-page="home"] .skill-track {
+  height: 4px;
+  margin-left: 33px;
+  border: none;
+  border-radius: 0;
+  background: var(--track-bg);
+}
 body[data-page="home"] .skill-list { gap: 0; }
 body[data-page="home"] .skill-row { padding: 10px 0; }
-body[data-page="home"] .skill-row .skill-top { margin-bottom: 0; }
+body[data-page="home"] .skill-row .skill-top { margin-bottom: 8px; }
 body[data-page="home"] .skill-logo-box { border: none; }
 body[data-page="home"] .skill-name { font-weight: 600; }
 body[data-page="home"] .soft-title {
@@ -2532,4 +2538,10 @@ body[data-page="home"] #tesi .eyebrow {
   border-bottom: none;
   padding-bottom: 0;
   margin-bottom: 36px;
+}
+
+/* Two experiences side by side */
+body[data-page="home"] .exp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+@media (max-width: 980px) {
+  body[data-page="home"] .exp-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
